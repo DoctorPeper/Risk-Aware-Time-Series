@@ -1,0 +1,161 @@
+dataset,tau,Stage,Reference,Metric,seeds,Relative change (%),Improves,Improves in k/n seeds
+kospo_daily,1.5,S2,S1,MAE,5,-58.523043088010276,True,5/5
+kospo_daily,1.5,S2,S1,Shock MAE,5,8.641311055697418,False,0/5
+kospo_daily,1.5,S3,S2,MAE,5,3.4334420554539937,False,0/5
+kospo_daily,1.5,S3,S2,Shock MAE,5,-2.2545640826112803,True,5/5
+kospo_daily,1.5,S4,S3,MAE,5,0.4498043886023721,False,2/5
+kospo_daily,1.5,S4,S3,Shock MAE,5,0.5550862364776499,False,2/5
+kospo_daily,1.5,S5,S4,MAE,5,10.642872349658877,False,0/5
+kospo_daily,1.5,S5,S4,Shock MAE,5,1.2136358019406104,False,0/5
+kospo_daily,1.5,S6,S5,MAE,5,-11.489608447694211,True,5/5
+kospo_daily,1.5,S6,S5,Shock MAE,5,6.998759287742094,False,0/5
+kospo_daily,2.0,S2,S1,MAE,5,-58.523043088010276,True,5/5
+kospo_daily,2.0,S2,S1,Shock MAE,5,12.950084607285609,False,0/5
+kospo_daily,2.0,S3,S2,MAE,5,-0.06305345753696548,True,3/5
+kospo_daily,2.0,S3,S2,Shock MAE,5,-1.705490134789045,True,5/5
+kospo_daily,2.0,S4,S3,MAE,5,7.349278680937889,False,0/5
+kospo_daily,2.0,S4,S3,Shock MAE,5,1.5418149134480708,False,0/5
+kospo_daily,2.0,S5,S4,MAE,5,9.054386676705429,False,0/5
+kospo_daily,2.0,S5,S4,Shock MAE,5,2.9411142241814687,False,0/5
+kospo_daily,2.0,S6,S5,MAE,5,-13.027960114424047,True,5/5
+kospo_daily,2.0,S6,S5,Shock MAE,5,6.089839612264669,False,0/5
+kospo_daily,2.5,S2,S1,MAE,5,-58.523043088010276,True,5/5
+kospo_daily,2.5,S2,S1,Shock MAE,5,16.694444697895957,False,0/5
+kospo_daily,2.5,S3,S2,MAE,5,0.35735643433215836,False,2/5
+kospo_daily,2.5,S3,S2,Shock MAE,5,-0.8953160432481603,True,5/5
+kospo_daily,2.5,S4,S3,MAE,5,4.8889149359342134,False,0/5
+kospo_daily,2.5,S4,S3,Shock MAE,5,2.2838580323709157,False,0/5
+kospo_daily,2.5,S5,S4,MAE,5,5.429328477291609,False,0/5
+kospo_daily,2.5,S5,S4,Shock MAE,5,0.48669160650811805,False,1/5
+kospo_daily,2.5,S6,S5,MAE,5,-8.482652028831696,True,5/5
+kospo_daily,2.5,S6,S5,Shock MAE,5,4.156664498008833,False,0/5
+kospo_daily,3.0,S2,S1,MAE,5,-58.523043088010276,True,5/5
+kospo_daily,3.0,S2,S1,Shock MAE,5,21.240811384887387,False,0/5
+kospo_daily,3.0,S3,S2,MAE,5,0.20732707992740995,False,3/5
+kospo_daily,3.0,S3,S2,Shock MAE,5,-0.49220277937339924,True,4/5
+kospo_daily,3.0,S4,S3,MAE,5,6.293308486862373,False,0/5
+kospo_daily,3.0,S4,S3,Shock MAE,5,3.5095652506947523,False,0/5
+kospo_daily,3.0,S5,S4,MAE,5,6.052368791656694,False,0/5
+kospo_daily,3.0,S5,S4,Shock MAE,5,0.12033417682231465,False,3/5
+kospo_daily,3.0,S6,S5,MAE,5,-9.2537229503216,True,5/5
+kospo_daily,3.0,S6,S5,Shock MAE,5,5.1092528294676205,False,0/5
+abilene_hourly,1.5,S2,S1,MAE,5,-7.279706989523974,True,5/5
+abilene_hourly,1.5,S2,S1,Shock MAE,5,-17.871583977002476,True,5/5
+abilene_hourly,1.5,S3,S2,MAE,5,0.7088429745573186,False,2/5
+abilene_hourly,1.5,S3,S2,Shock MAE,5,-5.967668704466365,True,4/5
+abilene_hourly,1.5,S4,S3,MAE,5,-0.967467676213647,True,4/5
+abilene_hourly,1.5,S4,S3,Shock MAE,5,5.001742222042604,False,0/5
+abilene_hourly,1.5,S5,S4,MAE,5,0.8217421868298578,False,2/5
+abilene_hourly,1.5,S5,S4,Shock MAE,5,3.7582334565141498,False,0/5
+abilene_hourly,1.5,S6,S5,MAE,5,0.8869178090221499,False,0/5
+abilene_hourly,1.5,S6,S5,Shock MAE,5,6.0599894614852134,False,0/5
+abilene_hourly,2.0,S2,S1,MAE,5,-7.279706989523974,True,5/5
+abilene_hourly,2.0,S2,S1,Shock MAE,5,-15.91489748989667,True,5/5
+abilene_hourly,2.0,S3,S2,MAE,5,1.309209823515436,False,0/5
+abilene_hourly,2.0,S3,S2,Shock MAE,5,-2.0719264206390826,True,5/5
+abilene_hourly,2.0,S4,S3,MAE,5,0.6848943037307977,False,1/5
+abilene_hourly,2.0,S4,S3,Shock MAE,5,7.373442557997394,False,0/5
+abilene_hourly,2.0,S5,S4,MAE,5,1.4777771751498214,False,1/5
+abilene_hourly,2.0,S5,S4,Shock MAE,5,4.607816955075213,False,0/5
+abilene_hourly,2.0,S6,S5,MAE,5,1.4899821197939176,False,0/5
+abilene_hourly,2.0,S6,S5,Shock MAE,5,6.798258164023236,False,0/5
+abilene_hourly,2.5,S2,S1,MAE,5,-7.279706989523974,True,5/5
+abilene_hourly,2.5,S2,S1,Shock MAE,5,-4.458185364014663,True,5/5
+abilene_hourly,2.5,S3,S2,MAE,5,2.973375719597911,False,0/5
+abilene_hourly,2.5,S3,S2,Shock MAE,5,-0.14591488074505699,True,2/5
+abilene_hourly,2.5,S4,S3,MAE,5,1.19728678257536,False,1/5
+abilene_hourly,2.5,S4,S3,Shock MAE,5,4.4177371519309565,False,1/5
+abilene_hourly,2.5,S5,S4,MAE,5,-1.7152092625863795,True,4/5
+abilene_hourly,2.5,S5,S4,Shock MAE,5,1.8121535340851733,False,2/5
+abilene_hourly,2.5,S6,S5,MAE,5,2.6900153216048204,False,0/5
+abilene_hourly,2.5,S6,S5,Shock MAE,5,6.344331547172753,False,0/5
+abilene_hourly,3.0,S2,S1,MAE,5,-7.279706989523974,True,5/5
+abilene_hourly,3.0,S2,S1,Shock MAE,5,-2.3203636849005562,True,5/5
+abilene_hourly,3.0,S3,S2,MAE,5,2.552454690095944,False,0/5
+abilene_hourly,3.0,S3,S2,Shock MAE,5,0.2971618637370631,False,2/5
+abilene_hourly,3.0,S4,S3,MAE,5,3.379267955129237,False,0/5
+abilene_hourly,3.0,S4,S3,Shock MAE,5,3.277077504460846,False,0/5
+abilene_hourly,3.0,S5,S4,MAE,5,2.181817216569998,False,0/5
+abilene_hourly,3.0,S5,S4,Shock MAE,5,1.165620864163889,False,2/5
+abilene_hourly,3.0,S6,S5,MAE,5,1.519501384746926,False,0/5
+abilene_hourly,3.0,S6,S5,Shock MAE,5,-1.0110254964395662,True,4/5
+geant_hourly,1.5,S2,S1,MAE,5,-11.288939347206343,True,5/5
+geant_hourly,1.5,S2,S1,Shock MAE,5,-3.349294203681706,True,5/5
+geant_hourly,1.5,S3,S2,MAE,5,0.7039452208261773,False,3/5
+geant_hourly,1.5,S3,S2,Shock MAE,5,0.3309747351883769,False,1/5
+geant_hourly,1.5,S4,S3,MAE,5,-0.7723455919841586,True,4/5
+geant_hourly,1.5,S4,S3,Shock MAE,5,0.555190400053561,False,2/5
+geant_hourly,1.5,S5,S4,MAE,5,-4.326982794719511,True,5/5
+geant_hourly,1.5,S5,S4,Shock MAE,5,3.971435394412818,False,0/5
+geant_hourly,1.5,S6,S5,MAE,5,-1.247410851660578,True,5/5
+geant_hourly,1.5,S6,S5,Shock MAE,5,0.7426549689834224,False,0/5
+geant_hourly,2.0,S2,S1,MAE,5,-11.288939347206343,True,5/5
+geant_hourly,2.0,S2,S1,Shock MAE,5,-3.076309419659026,True,5/5
+geant_hourly,2.0,S3,S2,MAE,5,0.7850020589986009,False,3/5
+geant_hourly,2.0,S3,S2,Shock MAE,5,2.4163105984679802,False,0/5
+geant_hourly,2.0,S4,S3,MAE,5,0.5003737255677443,False,2/5
+geant_hourly,2.0,S4,S3,Shock MAE,5,-0.46458073412880013,True,3/5
+geant_hourly,2.0,S5,S4,MAE,5,-5.163580848965737,True,5/5
+geant_hourly,2.0,S5,S4,Shock MAE,5,4.049302313723204,False,0/5
+geant_hourly,2.0,S6,S5,MAE,5,-1.7199962846671843,True,5/5
+geant_hourly,2.0,S6,S5,Shock MAE,5,0.7834727053422157,False,0/5
+geant_hourly,2.5,S2,S1,MAE,5,-11.288939347206343,True,5/5
+geant_hourly,2.5,S2,S1,Shock MAE,5,-4.523275597048956,True,5/5
+geant_hourly,2.5,S3,S2,MAE,5,-0.43521781482446403,True,3/5
+geant_hourly,2.5,S3,S2,Shock MAE,5,2.322593690664956,False,0/5
+geant_hourly,2.5,S4,S3,MAE,5,0.5493960438787868,False,1/5
+geant_hourly,2.5,S4,S3,Shock MAE,5,-0.3389677734510767,True,3/5
+geant_hourly,2.5,S5,S4,MAE,5,-5.341771407638254,True,5/5
+geant_hourly,2.5,S5,S4,Shock MAE,5,5.218123619688223,False,0/5
+geant_hourly,2.5,S6,S5,MAE,5,-1.386302921886741,True,5/5
+geant_hourly,2.5,S6,S5,Shock MAE,5,1.0373086237778066,False,0/5
+geant_hourly,3.0,S2,S1,MAE,5,-11.288939347206343,True,5/5
+geant_hourly,3.0,S2,S1,Shock MAE,5,-3.6348627175726067,True,5/5
+geant_hourly,3.0,S3,S2,MAE,5,-1.571595957544103,True,3/5
+geant_hourly,3.0,S3,S2,Shock MAE,5,2.5903535729967646,False,0/5
+geant_hourly,3.0,S4,S3,MAE,5,2.0272297899326097,False,0/5
+geant_hourly,3.0,S4,S3,Shock MAE,5,0.5409795652762329,False,1/5
+geant_hourly,3.0,S5,S4,MAE,5,-5.516335427615148,True,5/5
+geant_hourly,3.0,S5,S4,Shock MAE,5,5.163835279893238,False,0/5
+geant_hourly,3.0,S6,S5,MAE,5,-1.3674939209457395,True,5/5
+geant_hourly,3.0,S6,S5,Shock MAE,5,0.9158765660522842,False,0/5
+cesnet_hourly,1.5,S2,S1,MAE,5,-1.9567062813981326,True,5/5
+cesnet_hourly,1.5,S2,S1,Shock MAE,5,-1.4144523225240675,True,4/5
+cesnet_hourly,1.5,S3,S2,MAE,5,-0.4942985781504631,True,3/5
+cesnet_hourly,1.5,S3,S2,Shock MAE,5,-1.9059456387662,True,4/5
+cesnet_hourly,1.5,S4,S3,MAE,5,-0.2401341596792723,True,4/5
+cesnet_hourly,1.5,S4,S3,Shock MAE,5,-0.5245637371727574,True,3/5
+cesnet_hourly,1.5,S5,S4,MAE,5,1.025360651270548,False,2/5
+cesnet_hourly,1.5,S5,S4,Shock MAE,5,-0.5449602921297542,True,4/5
+cesnet_hourly,1.5,S6,S5,MAE,5,1.672501662687809,False,0/5
+cesnet_hourly,1.5,S6,S5,Shock MAE,5,13.422818072328436,False,0/5
+cesnet_hourly,2.0,S2,S1,MAE,5,-1.9567062813981326,True,5/5
+cesnet_hourly,2.0,S2,S1,Shock MAE,5,-1.2230184872153618,True,4/5
+cesnet_hourly,2.0,S3,S2,MAE,5,-0.07645403638662629,True,2/5
+cesnet_hourly,2.0,S3,S2,Shock MAE,5,-1.4351419211247034,True,5/5
+cesnet_hourly,2.0,S4,S3,MAE,5,-0.08384625763571271,True,2/5
+cesnet_hourly,2.0,S4,S3,Shock MAE,5,0.09448301226445432,False,3/5
+cesnet_hourly,2.0,S5,S4,MAE,5,0.30267303180619615,False,3/5
+cesnet_hourly,2.0,S5,S4,Shock MAE,5,-0.8318249595579955,True,3/5
+cesnet_hourly,2.0,S6,S5,MAE,5,1.8307664779962693,False,0/5
+cesnet_hourly,2.0,S6,S5,Shock MAE,5,14.329392234906555,False,0/5
+cesnet_hourly,2.5,S2,S1,MAE,5,-1.9567062813981326,True,5/5
+cesnet_hourly,2.5,S2,S1,Shock MAE,5,0.4131752752701612,False,1/5
+cesnet_hourly,2.5,S3,S2,MAE,5,0.9850488694827587,False,0/5
+cesnet_hourly,2.5,S3,S2,Shock MAE,5,-0.6709232464635972,True,4/5
+cesnet_hourly,2.5,S4,S3,MAE,5,-1.70261044254398,True,4/5
+cesnet_hourly,2.5,S4,S3,Shock MAE,5,-0.16967852179554163,True,4/5
+cesnet_hourly,2.5,S5,S4,MAE,5,1.2504162666484309,False,1/5
+cesnet_hourly,2.5,S5,S4,Shock MAE,5,0.01377957033827427,False,3/5
+cesnet_hourly,2.5,S6,S5,MAE,5,1.4414991835415027,False,0/5
+cesnet_hourly,2.5,S6,S5,Shock MAE,5,9.48302939976506,False,0/5
+cesnet_hourly,3.0,S2,S1,MAE,5,-1.9567062813981326,True,5/5
+cesnet_hourly,3.0,S2,S1,Shock MAE,5,5.603978929504961,False,0/5
+cesnet_hourly,3.0,S3,S2,MAE,5,0.541109229528988,False,1/5
+cesnet_hourly,3.0,S3,S2,Shock MAE,5,-0.7542427219632586,True,5/5
+cesnet_hourly,3.0,S4,S3,MAE,5,-0.4228140794467202,True,3/5
+cesnet_hourly,3.0,S4,S3,Shock MAE,5,1.7021876209649665,False,2/5
+cesnet_hourly,3.0,S5,S4,MAE,5,-0.8615762818923922,True,3/5
+cesnet_hourly,3.0,S5,S4,Shock MAE,5,0.8874643726619484,False,3/5
+cesnet_hourly,3.0,S6,S5,MAE,5,2.0163462172893873,False,0/5
+cesnet_hourly,3.0,S6,S5,Shock MAE,5,17.84185262951806,False,0/5

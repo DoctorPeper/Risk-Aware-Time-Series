@@ -1,0 +1,43 @@
+\begin{table*}[!t]
+\centering
+\caption{Per-series replication of each component across every evaluable series in the benchmark.}
+\label{tab:ext_crossseries}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrlrrrr}
+\toprule
+Contrast & Dataset & $n$ series & Improves $k/n$ & Sign test $p$ & Median gain (\%) & IQR (\%) & Wilcoxon $p$ \\
+\midrule
+$\Delta$-series (S2-S1), global MAE & abilene\_hourly & 9 & 8/9 & 0.039 & 7.280 & 7.264 & 0.012 \\
+$\Delta$-series (S2-S1), global MAE & cesnet\_hourly & 58 & 33/58 & 0.358 & 0.529 & 4.995 & 0.072 \\
+$\Delta$-series (S2-S1), global MAE & geant\_hourly & 10 & 8/10 & 0.109 & 6.858 & 10.560 & 0.020 \\
+$\Delta$-series (S2-S1), global MAE & kospo\_daily & 7 & 5/7 & 0.453 & 1.290 & 29.342 & 0.469 \\
+$\Delta$-series (S2-S1), global MAE & ALL & 84 & 54/84 & 0.012 & 1.331 & 5.770 & 0.00053 \\
+$\Delta$-series (S2-S1), shock-only MAE & abilene\_hourly & 9 & 6/9 & 0.508 & 2.933 & 11.593 & 0.301 \\
+$\Delta$-series (S2-S1), shock-only MAE & cesnet\_hourly & 58 & 34/58 & 0.237 & 1.454 & 4.694 & 0.151 \\
+$\Delta$-series (S2-S1), shock-only MAE & geant\_hourly & 10 & 5/10 & 1.000 & 1.463 & 4.492 & 0.375 \\
+$\Delta$-series (S2-S1), shock-only MAE & kospo\_daily & 7 & 0/7 & 0.016 & -11.154 & 9.773 & 0.016 \\
+$\Delta$-series (S2-S1), shock-only MAE & ALL & 84 & 45/84 & 0.586 & 0.873 & 5.830 & 0.435 \\
+Shock-aware loss (S3-S2), global MAE & abilene\_hourly & 9 & 1/9 & 0.039 & -1.041 & 1.221 & 0.020 \\
+Shock-aware loss (S3-S2), global MAE & cesnet\_hourly & 58 & 14/58 & 0.0001 & -1.121 & 2.403 & 4.33e-06 \\
+Shock-aware loss (S3-S2), global MAE & geant\_hourly & 10 & 1/10 & 0.021 & -0.712 & 0.417 & 0.006 \\
+Shock-aware loss (S3-S2), global MAE & kospo\_daily & 7 & 2/7 & 0.453 & -0.499 & 0.754 & 0.109 \\
+Shock-aware loss (S3-S2), global MAE & ALL & 84 & 18/84 & 1.33e-07 & -0.821 & 2.039 & 5.43e-09 \\
+Shock-aware loss (S3-S2), shock-only MAE & abilene\_hourly & 9 & 8/9 & 0.039 & 1.166 & 1.386 & 0.012 \\
+Shock-aware loss (S3-S2), shock-only MAE & cesnet\_hourly & 58 & 45/58 & 3.01e-05 & 0.995 & 1.695 & 5.6e-06 \\
+Shock-aware loss (S3-S2), shock-only MAE & geant\_hourly & 10 & 7/10 & 0.344 & 1.135 & 2.129 & 0.275 \\
+Shock-aware loss (S3-S2), shock-only MAE & kospo\_daily & 7 & 6/7 & 0.125 & 1.705 & 2.563 & 0.297 \\
+Shock-aware loss (S3-S2), shock-only MAE & ALL & 84 & 66/84 & 1.33e-07 & 1.024 & 1.820 & 1.85e-07 \\
+Shock-prob head (S4-S3), global MAE & abilene\_hourly & 9 & 3/9 & 0.508 & -0.758 & 2.219 & 0.164 \\
+Shock-prob head (S4-S3), global MAE & cesnet\_hourly & 58 & 16/58 & 0.000862 & -1.365 & 2.917 & 0.000218 \\
+Shock-prob head (S4-S3), global MAE & geant\_hourly & 10 & 5/10 & 1.000 & -0.163 & 1.652 & 1.000 \\
+Shock-prob head (S4-S3), global MAE & kospo\_daily & 7 & 4/7 & 1.000 & 0.002 & 0.395 & 0.938 \\
+Shock-prob head (S4-S3), global MAE & ALL & 84 & 28/84 & 0.003 & -0.914 & 2.325 & 8.53e-05 \\
+Shock-prob head (S4-S3), shock-only MAE & abilene\_hourly & 9 & 5/9 & 1.000 & 0.639 & 2.251 & 0.570 \\
+Shock-prob head (S4-S3), shock-only MAE & cesnet\_hourly & 58 & 18/58 & 0.005 & -0.538 & 2.363 & 0.009 \\
+Shock-prob head (S4-S3), shock-only MAE & geant\_hourly & 10 & 5/10 & 1.000 & -0.137 & 2.751 & 0.922 \\
+Shock-prob head (S4-S3), shock-only MAE & kospo\_daily & 7 & 0/7 & 0.016 & -1.142 & 0.419 & 0.016 \\
+Shock-prob head (S4-S3), shock-only MAE & ALL & 84 & 28/84 & 0.003 & -0.538 & 2.280 & 0.004 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Does the shock-eligibility screen select the series on which the $\Delta$-series representation helps? The global contrast needs no shock subset, so it can be recomputed on the series the screen excluded and on all registered series together.}
+\label{tab:ext_global_all}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlrrr}
+\toprule
+Population & Series & Improves $k/n$ & Sign test $p$ & Median gain (\%) & Wilcoxon $p$ \\
+\midrule
+Shock-eligible (>= 10 shock targets) & 84 & 54/84 & 0.012 & 1.331 & 0.00053 \\
+Excluded by the shock screen & 25 & 22/25 & 0.000157 & 5.829 & 0.00043 \\
+All registered series & 109 & 76/109 & 4.66e-05 & 2.122 & 1.17e-06 \\
+  all series, abilene\_hourly & 12 & 10/12 & 0.039 & 3.675 & 0.007 \\
+  all series, cesnet\_hourly & 60 & 35/60 & 0.245 & 0.699 & 0.045 \\
+  all series, geant\_hourly & 23 & 21/23 & 6.6e-05 & 8.316 & 2.38e-06 \\
+  all series, kospo\_daily & 14 & 10/14 & 0.180 & 1.503 & 0.463 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize Only S1 and S2 are trained for the excluded series: they carry few or no evaluable shock targets, so their shock-region numbers would not be meaningful and are not computed.\end{minipage}
+\end{table*}

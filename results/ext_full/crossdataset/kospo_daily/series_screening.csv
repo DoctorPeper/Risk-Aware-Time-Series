@@ -1,0 +1,15 @@
+dataset,Region,Traffic,N,MeanLevel,TestWindows,TestShocks,ArtifactsExcluded,Included
+kospo_daily,Jinju,Input,757,1339.2062087186264,150,10,0,True
+kospo_daily,Jinju_ERP_Center,Output,757,1334.4436856010566,150,17,0,True
+kospo_daily,Jinju_ERP_Center,Input,754,555.8671352785145,150,14,0,True
+kospo_daily,Jinju,Output,756,496.1939153439153,150,7,0,False
+kospo_daily,Yeosu,Output,761,380.9675295663601,151,26,0,True
+kospo_daily,Yeosu,Input,761,212.9261629434954,151,5,0,False
+kospo_daily,Samcheon,Input,758,182.91295514511876,150,24,0,True
+kospo_daily,Yeongheung,Input,761,182.9119973718791,151,3,0,False
+kospo_daily,Samcheon,Output,759,168.76583662714097,151,24,0,True
+kospo_daily,Yeongheung,Output,761,167.44455978975031,151,7,0,False
+kospo_daily,Yeongdong,Output,698,118.349111747851,138,7,0,False
+kospo_daily,Bundang,Input,633,107.07183254344392,125,0,0,False
+kospo_daily,Bundang,Output,685,94.17283211678831,136,24,0,True
+kospo_daily,Yeongdong,Input,678,87.66741887905604,134,5,0,False

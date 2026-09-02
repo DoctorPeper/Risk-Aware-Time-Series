@@ -1,0 +1,8 @@
+dataset,label,resolution,unit,Series,Obs per series,Test windows,Shock rate tau=2 (%),Test shocks tau=2 (median),Test shocks tau=2 (total),Series with >=5 test shocks,CV (median),Delta kurtosis (median),Lag1 AC level (median),Lag1 AC Delta (median),Artifacts interpolated
+kospo_daily,KOSPO (enterprise backbone),daily,GB,14,757,150,6.11,8.5,173,12,0.535,1.38,0.302,-0.364,0
+abilene_daily,Abilene (daily),daily,GB,12,168,32,5.59,0.0,18,1,0.357,5.95,0.806,-0.081,0
+abilene_hourly,Abilene (hourly),hourly,GB,12,4032,805,3.79,23.5,444,10,0.476,38.35,0.923,-0.071,2
+geant_daily,GEANT (daily),daily,GB,23,116,22,3.21,0.0,2,0,0.41,12.22,0.616,-0.318,23
+geant_hourly,GEANT (hourly),hourly,GB,23,2698,538,3.48,7.0,284,12,0.447,31.42,0.933,-0.051,98
+cesnet_daily,CESNET (daily),daily,GB,60,280,55,4.55,1.0,88,4,0.417,0.83,0.638,-0.101,0
+cesnet_hourly,CESNET (hourly),hourly,GB,60,6717,1342,4.49,33.0,2242,60,0.759,16.88,0.68,-0.283,134

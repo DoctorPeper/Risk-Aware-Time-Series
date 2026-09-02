@@ -1,0 +1,11 @@
+Metric,Stage,Reference,Datasets,Improves in k/n datasets,Sign-test p,Datasets with within-dataset p<0.05,Mean relative change (%),Per-dataset relative change (%)
+MAE,S2,S1,4,4/4,0.125,4,-19.69,kospo_daily:-58.0; abilene_hourly:-8.3; geant_hourly:-9.3; cesnet_hourly:-3.1
+MAE,S3,S2,4,2/4,1.0,1,0.506,kospo_daily:-0.1; abilene_hourly:+1.5; geant_hourly:+0.7; cesnet_hourly:-0.0
+MAE,S4,S3,4,0/4,0.125,1,2.125,kospo_daily:+6.8; abilene_hourly:+1.0; geant_hourly:+0.4; cesnet_hourly:+0.3
+MAE,S5,S4,4,2/4,1.0,3,1.679,kospo_daily:+9.3; abilene_hourly:+2.1; geant_hourly:-4.2; cesnet_hourly:-0.5
+MAE,S6,S5,4,2/4,1.0,4,-2.87,kospo_daily:-13.2; abilene_hourly:+1.3; geant_hourly:-1.6; cesnet_hourly:+2.0
+Shock MAE,S2,S1,4,3/4,0.625,3,-1.989,kospo_daily:+12.9; abilene_hourly:-17.9; geant_hourly:-2.7; cesnet_hourly:-0.3
+Shock MAE,S3,S2,4,3/4,0.625,3,-0.727,kospo_daily:-1.8; abilene_hourly:-1.5; geant_hourly:+1.7; cesnet_hourly:-1.3
+Shock MAE,S4,S3,4,1/4,0.625,1,2.195,kospo_daily:+1.7; abilene_hourly:+6.7; geant_hourly:+0.4; cesnet_hourly:-0.1
+Shock MAE,S5,S4,4,1/4,0.625,4,3.085,kospo_daily:+2.7; abilene_hourly:+6.7; geant_hourly:+4.0; cesnet_hourly:-1.1
+Shock MAE,S6,S5,4,0/4,0.125,4,7.058,kospo_daily:+6.6; abilene_hourly:+6.5; geant_hourly:+0.7; cesnet_hourly:+14.4

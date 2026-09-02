@@ -1,0 +1,79 @@
+# Reproduction services.
+#
+#   docker compose run --rm audit       verify the paper's numbers (no GPU, no data)
+#   docker compose run --rm builddata   rebuild the public benchmarks from the archives
+#   docker compose run --rm ext         the full study, as reported (about 9.3 h)
+#
+# `data.csv` holds the confidential enterprise series and is mounted read-only
+# rather than copied into the image; omit that mount to run the three public
+# networks alone.
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+x-data: &data
+  volumes:
+    - ./results:/workspace/results
+    - ./dataset:/workspace/dataset:ro
+    - ./data.csv:/workspace/data.csv:ro
+
+services:
+  # ---- verification: reads only the shipped CSVs -------------------------
+  audit:
+    build: .
+    image: risk-aware-network:latest
+    volumes:
+      - ./results:/workspace/results
+      - ./paper:/workspace/paper
+    command: >
+      bash -c "python tools/audit_numbers.py --results results/ext_full &&
+               python tools/make_paper_tables.py --results results/ext_full
+               --out paper/tables"
+
+  # ---- benchmark construction: needs write access to ./dataset -----------
+  builddata:
+    build: .
+    image: risk-aware-network:latest
+    volumes:
+      - ./dataset:/workspace/dataset
+      - ./results:/workspace/results
+    command: >
+      python tools/build_public_datasets.py --source all --freq hourly
+      --cesnet-top 60
+
+  # ---- Table 2: benchmark description and shock screening (no GPU) -------
+  profile:
+    build: .
+    image: risk-aware-network:latest
+    <<: *data
+    command: python tools/dataset_profile.py --out results/ext_full/profile
+
+  # ---- the study as reported ---------------------------------------------
+  ext:
+    build: .
+    image: risk-aware-network:latest
+    <<: [*data, *gpu]
+    command: >
+      python run_extension_pipeline.py --preset full --out results/ext_full
+
+  # ---- reduced budget, for a first pass or a re-check --------------------
+  extquick:
+    build: .
+    image: risk-aware-network:latest
+    <<: [*data, *gpu]
+    command: >
+      python run_extension_pipeline.py --preset quick --out results/ext_quick
+
+  # ---- does it run at all? (minutes, one network) ------------------------
+  extsmoke:
+    build: .
+    image: risk-aware-network:latest
+    <<: [*data, *gpu]
+    command: >
+      python run_extension_pipeline.py --preset smoke --out results/ext_smoke

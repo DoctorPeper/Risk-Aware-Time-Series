@@ -1,0 +1,109 @@
+# =====================================================================
+#  CONFIDENTIAL DATA -- never commit
+# =====================================================================
+# The backbone traffic measurements are confidential (see the Data
+# Availability Statement in the paper).
+data.csv
+data/
+raw/
+
+# Prediction dumps store the ground-truth traffic levels alongside the
+# forecasts (y_true_level, base). Committing them would publish the raw
+# series that data.csv is excluded to protect.
+*.npz
+
+# =====================================================================
+#  PUBLISHED OUTPUTS -- these ARE committed
+# =====================================================================
+# results/ext_full/**/*.csv    aggregated metrics reported in the paper
+# results/ext_full/figures/    the figures, as PNG and vector PDF
+#
+# Only the reported run is tracked. Re-runs at other budgets, and smoke tests,
+# are scratch: they would otherwise accumulate alongside the artifacts the
+# paper's numbers are audited against, and a reader could not tell which
+# directory `tools/audit_numbers.py` is quoting.
+results/ext_quick/
+results/ext_smoke/
+results/_*/
+
+# =====================================================================
+#  PYTHON
+# =====================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# =====================================================================
+#  MODELS / CACHE
+# =====================================================================
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+
+# =====================================================================
+#  EDITORS / OS
+# =====================================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================================================
+#  DOCKER
+# =====================================================================
+.env
+
+# =====================================================================
+#  ARCHIVES / SCRATCH -- not part of the reproduction package
+# =====================================================================
+_to_delete/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# =====================================================================
+#  PUBLIC BENCHMARK DATA -- rebuildable, never committed
+# =====================================================================
+# The Abilene / GEANT / CESNET archives and everything unpacked from them
+# are large (hundreds of MB) and freely redistributable from their original
+# sources, so the repository carries the BUILDER rather than the data:
+#
+#   python tools/build_public_datasets.py --source all --freq hourly
+#
+# regenerates every CSV under dataset/ from the archives. The builder also
+# reproduces the previously distributed daily aggregates exactly, so the
+# provenance of the series is verifiable without shipping them.
+#
+# Note also that the built series carry a `Maximum Value` column, which
+# check_before_push.py correctly treats as a raw traffic level: committing
+# them would trip that guard, as it should.
+dataset/*.csv
+dataset/*.bz2
+dataset/*.xz
+dataset/abilene_extract/
+dataset/geant_clean/
+dataset/cesnet_extract/
+
+# =====================================================================
+#  LATEX BUILD ARTIFACTS
+# =====================================================================
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.log

@@ -1,0 +1,110 @@
+dataset,label,Region,Traffic,Window,Delta gain (%),S1 headroom (MASE-1),Population
+abilene_hourly,Abilene (hourly),ATLA-M5,Input,24,-2.7994739212859843,1.3032079795590834,eligible
+abilene_hourly,Abilene (hourly),DNVRng,Input,24,8.247140122857457,0.9801847371756078,eligible
+abilene_hourly,Abilene (hourly),HSTNng,Input,24,1.7622366707362225,0.8170193292319409,eligible
+abilene_hourly,Abilene (hourly),IPLSng,Input,24,3.372842124640911,0.829009996372586,eligible
+abilene_hourly,Abilene (hourly),KSCYng,Input,24,3.97744077673575,0.9191583396040311,eligible
+abilene_hourly,Abilene (hourly),LOSAng,Input,24,42.24284697890008,2.410855116365797,eligible
+abilene_hourly,Abilene (hourly),SNVAng,Input,24,10.636494237585042,0.8160449498717626,eligible
+abilene_hourly,Abilene (hourly),STTLng,Input,24,32.63499946985045,5.480986868692194,eligible
+abilene_hourly,Abilene (hourly),WASHng,Input,24,7.279706989523974,0.8595461766446416,eligible
+cesnet_hourly,CESNET (hourly),inst_0,Input,24,0.3821136420247558,0.5307170812854475,eligible
+cesnet_hourly,CESNET (hourly),inst_1,Input,24,4.337366784178243,0.6157007291018186,eligible
+cesnet_hourly,CESNET (hourly),inst_10,Input,24,2.3197043687184578,0.5830304742271522,eligible
+cesnet_hourly,CESNET (hourly),inst_101,Input,24,-1.1228243814477608,0.5870098105663558,eligible
+cesnet_hourly,CESNET (hourly),inst_104,Input,24,-0.4185221815785546,0.7621075202886238,eligible
+cesnet_hourly,CESNET (hourly),inst_105,Input,24,9.460179808994129,0.472160492580522,eligible
+cesnet_hourly,CESNET (hourly),inst_106,Input,24,-0.90270573769509,0.7419754143394164,eligible
+cesnet_hourly,CESNET (hourly),inst_108,Input,24,-2.54119834825052,0.7824965023010986,eligible
+cesnet_hourly,CESNET (hourly),inst_109,Input,24,0.3382129604559742,0.7508315705260012,eligible
+cesnet_hourly,CESNET (hourly),inst_113,Input,24,-0.6440816638496221,0.754722198181643,eligible
+cesnet_hourly,CESNET (hourly),inst_119,Input,24,-3.483869022205719,0.7367716105325842,eligible
+cesnet_hourly,CESNET (hourly),inst_123,Input,24,0.3220446300157131,0.739124684289238,eligible
+cesnet_hourly,CESNET (hourly),inst_125,Input,24,-1.511472966767588,0.7979854142750143,eligible
+cesnet_hourly,CESNET (hourly),inst_126,Input,24,-1.2721620507491525,0.7542945086424621,eligible
+cesnet_hourly,CESNET (hourly),inst_137,Input,24,5.71988041375431,0.5280827902079379,eligible
+cesnet_hourly,CESNET (hourly),inst_156,Input,24,-3.084244864026703,0.7519204663016007,eligible
+cesnet_hourly,CESNET (hourly),inst_164,Input,24,-2.740847047240146,0.5919607552170429,eligible
+cesnet_hourly,CESNET (hourly),inst_168,Input,24,-1.3641526659989198,0.7210807243758419,eligible
+cesnet_hourly,CESNET (hourly),inst_175,Input,24,-7.29198220792359,0.6634985865028709,eligible
+cesnet_hourly,CESNET (hourly),inst_179,Input,24,4.47190129698312,0.6787827219608114,eligible
+cesnet_hourly,CESNET (hourly),inst_193,Input,24,10.42328023284468,0.7580462622201105,eligible
+cesnet_hourly,CESNET (hourly),inst_2,Input,24,1.956706281398124,0.7040602524045566,eligible
+cesnet_hourly,CESNET (hourly),inst_209,Input,24,2.1217909412184195,0.700715747970748,eligible
+cesnet_hourly,CESNET (hourly),inst_22,Input,24,1.158148479617504,0.6638448173477801,eligible
+cesnet_hourly,CESNET (hourly),inst_225,Input,24,7.748602903249255,0.6868417619896823,eligible
+cesnet_hourly,CESNET (hourly),inst_23,Input,24,2.202488387552974,0.5512036368922418,eligible
+cesnet_hourly,CESNET (hourly),inst_230,Input,24,-2.0480849446560674,0.665049715738109,eligible
+cesnet_hourly,CESNET (hourly),inst_27,Input,24,-1.4836328510645358,0.7079574320437901,eligible
+cesnet_hourly,CESNET (hourly),inst_3,Input,24,0.1792828648526122,0.51091864512724,eligible
+cesnet_hourly,CESNET (hourly),inst_31,Input,24,6.209535547863224,0.6745132722161744,eligible
+cesnet_hourly,CESNET (hourly),inst_32,Input,24,-4.1391681884033,0.743207154090974,eligible
+cesnet_hourly,CESNET (hourly),inst_33,Input,24,-0.0171357835756416,0.7135244476008731,eligible
+cesnet_hourly,CESNET (hourly),inst_34,Input,24,6.490357551929053,0.6627652528109017,eligible
+cesnet_hourly,CESNET (hourly),inst_39,Input,24,-6.07981337630344,0.4912962737935683,eligible
+cesnet_hourly,CESNET (hourly),inst_48,Input,24,-0.317009422237347,0.6021056991353624,eligible
+cesnet_hourly,CESNET (hourly),inst_50,Input,24,-1.8933240193956364,0.5499772095910107,eligible
+cesnet_hourly,CESNET (hourly),inst_52,Input,24,-4.895610495441864,0.6551083164548739,eligible
+cesnet_hourly,CESNET (hourly),inst_55,Input,24,-0.0379451349724267,0.6216240972084713,eligible
+cesnet_hourly,CESNET (hourly),inst_56,Input,24,0.6766327967148583,0.7483054508396154,eligible
+cesnet_hourly,CESNET (hourly),inst_57,Input,24,4.2028899492835405,0.5577891780799813,eligible
+cesnet_hourly,CESNET (hourly),inst_59,Input,24,0.7638519143600326,0.6677549777949451,eligible
+cesnet_hourly,CESNET (hourly),inst_60,Input,24,-3.444854654096193,0.9006417026221312,eligible
+cesnet_hourly,CESNET (hourly),inst_61,Input,24,3.1922240876019714,0.7140330410056139,eligible
+cesnet_hourly,CESNET (hourly),inst_67,Input,24,4.124205496868023,0.5510245870201003,eligible
+cesnet_hourly,CESNET (hourly),inst_68,Input,24,6.882839802866858,0.6306813311390751,eligible
+cesnet_hourly,CESNET (hourly),inst_69,Input,24,-0.872742323778612,0.5931843460124259,eligible
+cesnet_hourly,CESNET (hourly),inst_74,Input,24,2.690581630656704,0.6128691937914802,eligible
+cesnet_hourly,CESNET (hourly),inst_75,Input,24,3.069700509811353,0.590916599706225,eligible
+cesnet_hourly,CESNET (hourly),inst_78,Input,24,3.5502521468301587,0.717522166054031,eligible
+cesnet_hourly,CESNET (hourly),inst_80,Input,24,-4.448591331664085,0.7645724940258718,eligible
+cesnet_hourly,CESNET (hourly),inst_87,Input,24,3.5123123301081383,0.6659440094694228,eligible
+cesnet_hourly,CESNET (hourly),inst_89,Input,24,18.628344138219934,0.9295266148784131,eligible
+cesnet_hourly,CESNET (hourly),inst_9,Input,24,3.741332291586136,0.6598609320326142,eligible
+cesnet_hourly,CESNET (hourly),inst_90,Input,24,2.792667593949289,0.7090563678415662,eligible
+cesnet_hourly,CESNET (hourly),inst_93,Input,24,-3.067326224549001,0.5467876618009161,eligible
+cesnet_hourly,CESNET (hourly),inst_94,Input,24,0.721585849732146,0.647623323282836,eligible
+cesnet_hourly,CESNET (hourly),inst_97,Input,24,1.6895852048455045,0.8821340678800522,eligible
+cesnet_hourly,CESNET (hourly),inst_98,Input,24,4.181453404395528,0.4957828103052902,eligible
+geant_hourly,GEANT (hourly),node_1,Input,24,11.288939347206338,0.9185621434783452,eligible
+geant_hourly,GEANT (hourly),node_13,Input,24,7.674402857517306,1.008302211592234,eligible
+geant_hourly,GEANT (hourly),node_15,Input,24,-0.9405739375532702,0.7054398830176144,eligible
+geant_hourly,GEANT (hourly),node_19,Input,24,0.2952795310060825,0.8871249863785705,eligible
+geant_hourly,GEANT (hourly),node_20,Input,24,-0.311325429682695,0.7981356919333805,eligible
+geant_hourly,GEANT (hourly),node_21,Input,24,14.92286333969747,1.413278287676988,eligible
+geant_hourly,GEANT (hourly),node_22,Input,24,1.1808164294366996,0.806738702170579,eligible
+geant_hourly,GEANT (hourly),node_4,Input,24,25.649869784767525,1.5676648309332468,eligible
+geant_hourly,GEANT (hourly),node_6,Input,24,10.439429280884951,0.9691209720904772,eligible
+geant_hourly,GEANT (hourly),node_7,Input,24,6.04090901490741,0.8854023011051483,eligible
+kospo_daily,KOSPO (enterprise backbone),Bundang,Output,7,1.2904508729837931,1.2355154787405536,eligible
+kospo_daily,KOSPO (enterprise backbone),Jinju,Input,7,58.52304308801028,2.006513005688683,eligible
+kospo_daily,KOSPO (enterprise backbone),Jinju_ERP_Center,Input,7,-11.881380794091218,0.929284293323722,eligible
+kospo_daily,KOSPO (enterprise backbone),Jinju_ERP_Center,Output,7,46.33286396110307,2.142818872808921,eligible
+kospo_daily,KOSPO (enterprise backbone),Samcheon,Input,7,0.9021832162852538,0.9947139798840768,eligible
+kospo_daily,KOSPO (enterprise backbone),Samcheon,Output,7,1.3721003696228522,1.078858723504645,eligible
+kospo_daily,KOSPO (enterprise backbone),Yeosu,Output,7,-17.79792649749401,1.1372190470818837,eligible
+abilene_hourly,Abilene (hourly),ATLAng,Input,24,-1.6695407192698624,0.6292327352769993,excluded
+abilene_hourly,Abilene (hourly),CHINng,Input,24,1.2260349020322725,0.4527395222635378,excluded
+abilene_hourly,Abilene (hourly),NYCMng,Input,24,3.289207161022314,0.6168946006266035,excluded
+cesnet_hourly,CESNET (hourly),inst_49,Input,24,8.587681613490128,0.5107566783267901,excluded
+cesnet_hourly,CESNET (hourly),inst_53,Input,24,0.8244655479365494,0.4894063256822075,excluded
+geant_hourly,GEANT (hourly),node_10,Input,24,19.777625448503958,0.3647848761750783,excluded
+geant_hourly,GEANT (hourly),node_11,Input,24,33.476401994511725,0.8174028232330258,excluded
+geant_hourly,GEANT (hourly),node_12,Input,24,16.065529429951003,0.5835180419306335,excluded
+geant_hourly,GEANT (hourly),node_14,Input,24,1.4936350285479956,0.6991126753831204,excluded
+geant_hourly,GEANT (hourly),node_16,Input,24,6.1203901485160825,1.037022665594284,excluded
+geant_hourly,GEANT (hourly),node_17,Input,24,15.359575991805427,0.5950994501556746,excluded
+geant_hourly,GEANT (hourly),node_18,Input,24,4.202696336271065,0.7396748791195492,excluded
+geant_hourly,GEANT (hourly),node_2,Input,24,2.713378370144901,0.6541799700556826,excluded
+geant_hourly,GEANT (hourly),node_23,Input,24,7.901457456219704,0.8436251843714573,excluded
+geant_hourly,GEANT (hourly),node_3,Input,24,9.730783149229643,0.7685532060282471,excluded
+geant_hourly,GEANT (hourly),node_5,Input,24,8.316082534414662,0.5889969872015896,excluded
+geant_hourly,GEANT (hourly),node_8,Input,24,12.163626888818259,0.6287392514958583,excluded
+geant_hourly,GEANT (hourly),node_9,Input,24,10.99046438587462,0.6270479416742429,excluded
+kospo_daily,KOSPO (enterprise backbone),Bundang,Input,7,6.564078166037494,0.7351375621535648,excluded
+kospo_daily,KOSPO (enterprise backbone),Jinju,Output,7,-4.599119224401384,0.8776109343866727,excluded
+kospo_daily,KOSPO (enterprise backbone),Yeongdong,Input,7,5.82864190729609,0.7195802517210735,excluded
+kospo_daily,KOSPO (enterprise backbone),Yeongdong,Output,7,1.8540655718658376,0.7991627136624933,excluded
+kospo_daily,KOSPO (enterprise backbone),Yeongheung,Input,7,2.318823238238284,0.6707759403846232,excluded
+kospo_daily,KOSPO (enterprise backbone),Yeongheung,Output,7,-18.659984692006717,0.7008653069411862,excluded
+kospo_daily,KOSPO (enterprise backbone),Yeosu,Input,7,1.634706264726595,0.7719145961215426,excluded

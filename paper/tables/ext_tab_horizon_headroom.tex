@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\centering
+\caption{Does headroom still predict the $\Delta$-series gain at longer horizons? Within/between-network decomposition of the rank correlation between the level model's headroom and the realized gain, computed separately at each horizon.}
+\label{tab:ext_horizon_headroom}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$H$ & Series & pooled $\rho$ & pooled $p$ & within $\rho$ & within $p$ & between $\rho$ \\
+\midrule
+1.000 & 84.000 & 0.158 & 0.151 & 0.405 & 0.000135 & 1.000 \\
+6.000 & 84.000 & 0.135 & 0.222 & 0.270 & 0.013 & -0.400 \\
+24.000 & 84.000 & 0.076 & 0.490 & 0.253 & 0.020 & -0.600 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize The within column is the powered test: it removes every between-network difference and keeps only variation among series sharing a source.\end{minipage}
+\end{table*}

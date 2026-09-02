@@ -1,0 +1,33 @@
+{
+  "datasets": [
+    "kospo_daily",
+    "abilene_hourly",
+    "geant_hourly",
+    "cesnet_hourly"
+  ],
+  "horizons": [
+    1,
+    6,
+    24
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cs_seeds": [
+    0,
+    1,
+    2
+  ],
+  "tau": 2.0,
+  "blocks": [
+    "ladder",
+    "arch",
+    "series"
+  ],
+  "min_shocks": 10,
+  "max_series": null
+}

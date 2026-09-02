@@ -1,0 +1,5 @@
+dataset,S1 MASE-1 (headroom),S2 MASE-1,Delta MAE reduction (%),Delta reduction std,seeds
+abilene_hourly,0.865,0.793,8.24,3.44,10
+cesnet_hourly,0.709,0.688,3.01,2.86,10
+geant_hourly,0.898,0.814,9.1,4.85,10
+kospo_daily,1.995,0.838,57.88,2.69,10

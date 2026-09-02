@@ -1,0 +1,29 @@
+dataset,label,resolution,tau,series,total_test_shocks,median_test_shocks,series_ge5,shock_rate
+kospo_daily,KOSPO (enterprise backbone),daily,1.5,14,344,21.5,14,13.65730378762773
+abilene_daily,Abilene (daily),daily,1.5,12,30,0.5,3,9.281437125748502
+abilene_hourly,Abilene (hourly),hourly,1.5,12,800,52.0,10,7.349292979409576
+geant_daily,GEANT (daily),daily,1.5,23,6,0.0,0,4.990548204158791
+geant_hourly,GEANT (hourly),hourly,1.5,23,584,15.0,17,6.906224307201238
+cesnet_daily,CESNET (daily),daily,1.5,60,204,3.0,24,11.397849462365592
+cesnet_hourly,CESNET (hourly),hourly,1.5,60,4242,68.0,60,8.320226841223512
+kospo_daily,KOSPO (enterprise backbone),daily,2.0,14,173,8.5,12,6.111861138705648
+abilene_daily,Abilene (daily),daily,2.0,12,18,0.0,1,5.5888223552894205
+abilene_hourly,Abilene (hourly),hourly,2.0,12,444,23.5,10,3.7873149756057227
+geant_daily,GEANT (daily),daily,2.0,23,2,0.0,0,3.213610586011342
+geant_hourly,GEANT (hourly),hourly,2.0,23,284,7.0,12,3.48212990279054
+cesnet_daily,CESNET (daily),daily,2.0,60,88,1.0,4,4.551971326164875
+cesnet_hourly,CESNET (hourly),hourly,2.0,60,2242,33.0,60,4.485854465618748
+kospo_daily,KOSPO (enterprise backbone),daily,2.5,14,107,7.5,8,2.725776336783691
+abilene_daily,Abilene (daily),daily,2.5,12,14,0.0,1,3.3932135728542914
+abilene_hourly,Abilene (hourly),hourly,2.5,12,278,10.0,9,2.251302406350782
+geant_daily,GEANT (daily),daily,2.5,23,0,0.0,0,2.570888468809074
+geant_hourly,GEANT (hourly),hourly,2.5,23,171,3.0,10,2.0247940545856107
+cesnet_daily,CESNET (daily),daily,2.5,60,28,0.0,0,1.6129032258064515
+cesnet_hourly,CESNET (hourly),hourly,2.5,60,1305,19.0,57,2.5999314957378012
+kospo_daily,KOSPO (enterprise backbone),daily,3.0,14,55,4.5,7,1.131002889913176
+abilene_daily,Abilene (daily),daily,3.0,12,12,0.0,1,2.095808383233533
+abilene_hourly,Abilene (hourly),hourly,3.0,12,192,6.0,8,1.531877945919127
+geant_daily,GEANT (daily),daily,3.0,23,0,0.0,0,2.041587901701323
+geant_hourly,GEANT (hourly),hourly,3.0,23,90,1.0,5,1.283229353065403
+cesnet_daily,CESNET (daily),daily,3.0,60,12,0.0,0,0.6451612903225805
+cesnet_hourly,CESNET (hourly),hourly,3.0,60,829,12.0,51,1.6109380528732884

@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\caption{Does each component replicate across datasets? Each stage is compared with the stage immediately preceding it.}
+\label{tab:ext_replication}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrlrr}
+\toprule
+Metric & Stage & Reference & Datasets & Improves $k/n$ & Sign test $p$ & Mean rel.\ change (\%) \\
+\midrule
+MAE & S2 & S1 & 4 & 4/4 & 0.125 & -19.690 \\
+MAE & S3 & S2 & 4 & 2/4 & 1.000 & 0.506 \\
+MAE & S4 & S3 & 4 & 0/4 & 0.125 & 2.125 \\
+MAE & S5 & S4 & 4 & 2/4 & 1.000 & 1.679 \\
+MAE & S6 & S5 & 4 & 2/4 & 1.000 & -2.870 \\
+Shock MAE & S2 & S1 & 4 & 3/4 & 0.625 & -1.989 \\
+Shock MAE & S3 & S2 & 4 & 3/4 & 0.625 & -0.727 \\
+Shock MAE & S4 & S3 & 4 & 1/4 & 0.625 & 2.195 \\
+Shock MAE & S5 & S4 & 4 & 1/4 & 0.625 & 3.085 \\
+Shock MAE & S6 & S5 & 4 & 0/4 & 0.125 & 7.058 \\
+\bottomrule
+\end{tabular}
+\end{table*}

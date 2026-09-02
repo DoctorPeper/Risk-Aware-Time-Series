@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or these artifacts, please cite the article below."
+title: "Risk-Aware Network Traffic Forecasting under Rare Shock Events: Conditional Benefits of Delta-Series Representation and Uncertainty-Aware Learning"
+type: software
+license: MIT
+authors:
+  - family-names: Park
+    given-names: Seok Woo
+    affiliation: "Department of Artificial Intelligence Convergence, Kunsan National University"
+    email: p_sw@kunsan.ac.kr
+  - family-names: Srinivasan
+    given-names: Thiruvenkadam
+    affiliation: "School of Electrical Engineering, Vellore Institute of Technology"
+    email: thiruvenkadam.s@vit.ac.in
+  - family-names: Kim
+    given-names: Hyung-Jin
+    affiliation: "Department of IT Applied System Engineering, Jeonbuk National University"
+    email: kim@jbnu.ac.kr
+  - family-names: Ra
+    given-names: In-Ho
+    affiliation: "Department of Artificial Intelligence Convergence, Kunsan National University"
+    email: ihra@kunsan.ac.kr
+preferred-citation:
+  type: article
+  title: "Risk-Aware Network Traffic Forecasting under Rare Shock Events: Conditional Benefits of Delta-Series Representation and Uncertainty-Aware Learning"
+  journal: Technologies
+  year: 2025
+  notes: "Submitted"
+  authors:
+    - family-names: Park
+      given-names: Seok Woo
+    - family-names: Srinivasan
+      given-names: Thiruvenkadam
+    - family-names: Kim
+      given-names: Hyung-Jin
+    - family-names: Ra
+      given-names: In-Ho
+keywords:
+  - network traffic forecasting
+  - rare shock events
+  - delta-series representation
+  - predictive uncertainty
+  - multi-horizon forecasting

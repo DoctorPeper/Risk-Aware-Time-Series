@@ -1,0 +1,29 @@
+{
+  "datasets": [
+    "kospo_daily",
+    "abilene_hourly",
+    "geant_hourly",
+    "cesnet_hourly"
+  ],
+  "taus": [
+    1.5,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stages": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ]
+}

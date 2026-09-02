@@ -1,0 +1,13 @@
+dataset,Region,Traffic,N,MeanLevel,TestWindows,TestShocks,ArtifactsExcluded,Included
+abilene_hourly,WASHng,Input,4032,2.8823459260689486,802,32,0,True
+abilene_hourly,LOSAng,Input,4032,2.01667677743688,802,24,0,True
+abilene_hourly,NYCMng,Input,4032,1.6672507357557043,802,1,0,False
+abilene_hourly,CHINng,Input,4032,1.585212578613343,802,6,0,False
+abilene_hourly,DNVRng,Input,4032,1.0714953245890377,802,74,0,True
+abilene_hourly,IPLSng,Input,4032,1.0410954447125496,802,23,0,True
+abilene_hourly,STTLng,Input,4032,0.6991615456617064,802,149,0,True
+abilene_hourly,ATLAng,Input,4032,0.6499225667914187,802,0,0,False
+abilene_hourly,KSCYng,Input,4032,0.3995902631504216,802,35,0,True
+abilene_hourly,SNVAng,Input,4032,0.39085857673759916,802,11,0,True
+abilene_hourly,HSTNng,Input,4032,0.3497870414833829,802,15,0,True
+abilene_hourly,ATLA-M5,Input,4032,0.020042354471974205,802,74,0,True

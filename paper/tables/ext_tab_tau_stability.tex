@@ -1,0 +1,35 @@
+\begin{table*}[!t]
+\centering
+\caption{Sign stability of each component's effect on SHOCK-REGION MAE across shock thresholds $\tau \in \{1.5, 2.0, 2.5, 3.0\}$. Each stage is compared with the stage immediately preceding it.}
+\label{tab:ext_tau_stability}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrl}
+\toprule
+Network & Stage & Improves $k/n$ & Stable & Relative change by $\tau$ (\%) \\
+\midrule
+kospo\_daily & S2 & 0/4 & 1 & 1.5:+8.6; 2.0:+13.0; 2.5:+16.7; 3.0:+21.2 \\
+kospo\_daily & S3 & 4/4 & 1 & 1.5:-2.3; 2.0:-1.7; 2.5:-0.9; 3.0:-0.5 \\
+kospo\_daily & S4 & 0/4 & 1 & 1.5:+0.6; 2.0:+1.5; 2.5:+2.3; 3.0:+3.5 \\
+kospo\_daily & S5 & 0/4 & 1 & 1.5:+1.2; 2.0:+2.9; 2.5:+0.5; 3.0:+0.1 \\
+kospo\_daily & S6 & 0/4 & 1 & 1.5:+7.0; 2.0:+6.1; 2.5:+4.2; 3.0:+5.1 \\
+abilene\_hourly & S2 & 4/4 & 1 & 1.5:-17.9; 2.0:-15.9; 2.5:-4.5; 3.0:-2.3 \\
+abilene\_hourly & S3 & 3/4 & 0 & 1.5:-6.0; 2.0:-2.1; 2.5:-0.1; 3.0:+0.3 \\
+abilene\_hourly & S4 & 0/4 & 1 & 1.5:+5.0; 2.0:+7.4; 2.5:+4.4; 3.0:+3.3 \\
+abilene\_hourly & S5 & 0/4 & 1 & 1.5:+3.8; 2.0:+4.6; 2.5:+1.8; 3.0:+1.2 \\
+abilene\_hourly & S6 & 1/4 & 0 & 1.5:+6.1; 2.0:+6.8; 2.5:+6.3; 3.0:-1.0 \\
+geant\_hourly & S2 & 4/4 & 1 & 1.5:-3.3; 2.0:-3.1; 2.5:-4.5; 3.0:-3.6 \\
+geant\_hourly & S3 & 0/4 & 1 & 1.5:+0.3; 2.0:+2.4; 2.5:+2.3; 3.0:+2.6 \\
+geant\_hourly & S4 & 2/4 & 0 & 1.5:+0.6; 2.0:-0.5; 2.5:-0.3; 3.0:+0.5 \\
+geant\_hourly & S5 & 0/4 & 1 & 1.5:+4.0; 2.0:+4.0; 2.5:+5.2; 3.0:+5.2 \\
+geant\_hourly & S6 & 0/4 & 1 & 1.5:+0.7; 2.0:+0.8; 2.5:+1.0; 3.0:+0.9 \\
+cesnet\_hourly & S2 & 2/4 & 0 & 1.5:-1.4; 2.0:-1.2; 2.5:+0.4; 3.0:+5.6 \\
+cesnet\_hourly & S3 & 4/4 & 1 & 1.5:-1.9; 2.0:-1.4; 2.5:-0.7; 3.0:-0.8 \\
+cesnet\_hourly & S4 & 2/4 & 0 & 1.5:-0.5; 2.0:+0.1; 2.5:-0.2; 3.0:+1.7 \\
+cesnet\_hourly & S5 & 2/4 & 0 & 1.5:-0.5; 2.0:-0.8; 2.5:+0.0; 3.0:+0.9 \\
+cesnet\_hourly & S6 & 0/4 & 1 & 1.5:+13.4; 2.0:+14.3; 2.5:+9.5; 3.0:+17.8 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize Magnitudes are expected to move with $\tau$, because the subset they are computed on changes size; stability of sign is the meaningful criterion. The corresponding global-MAE rows are in \texttt{tau\_component\_effects.csv}.\end{minipage}
+\end{table*}

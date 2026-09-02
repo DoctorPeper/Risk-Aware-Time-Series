@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Original-series versus $\Delta$-series, pooled over the window grid and over the architectures that do not themselves implement the reformulation. Mean $\pm$ standard deviation over seeds.}
+\label{tab:ext_delta_by_dataset}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllllrl}
+\toprule
+Network & MAE (orig) & MAE ($\Delta$) & Reduction (\%) & Shock MAE (orig) & Shock MAE ($\Delta$) & Shock reduction (\%) & Seeds & Better $k/n$ \\
+\midrule
+abilene\_hourly & 0.1536 ± 0.0015 & 0.1509 ± 0.0002 & 1.7054 ± 0.9625 & 0.5450 ± 0.0050 & 0.5413 ± 0.0024 & 0.4687 ± 0.8642 & 10 & 41/50 \\
+cesnet\_hourly & 17.4314 ± 0.1372 & 16.8863 ± 0.0507 & 3.0935 ± 0.7783 & 87.2198 ± 0.3256 & 90.2059 ± 0.1861 & -3.4395 ± 0.4147 & 10 & 44/50 \\
+geant\_hourly & 45.2134 ± 2.0610 & 39.0762 ± 0.2673 & 12.8378 ± 2.8820 & 262.5561 ± 0.9855 & 263.3709 ± 1.0097 & -0.3225 ± 0.6276 & 10 & 50/50 \\
+kospo\_daily & 243.2979 ± 29.0817 & 73.2532 ± 0.9733 & 66.2770 ± 4.5320 & 328.1294 ± 19.2859 & 405.7935 ± 1.3868 & -26.2497 ± 3.6737 & 10 & 50/50 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize MASE reductions are omitted: within a network MASE is MAE divided by a constant, so their relative change is identical to MAE's. The rightmost column counts architecture $\times$ seed combinations in which the $\Delta$-series representation actually reduced MAE, which is the quantity a replication claim rests on.\end{minipage}
+\end{table*}

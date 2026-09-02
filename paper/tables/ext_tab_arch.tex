@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\centering
+\caption{Original-series versus $\Delta$-series by architecture, averaged over the window grid. NLinear on the original series already forecasts a change and reconstructs the level, so it performs the reformulation with a single linear layer.}
+\label{tab:ext_arch}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllr}
+\toprule
+Network & Model & MAE (original) & MAE ($\Delta$) & Reduction (\%) & Seeds \\
+\midrule
+abilene\_hourly & DLinear & 0.1575 ± 0.0041 & 0.1550 ± 0.0002 & 1.5638 ± 2.3181 & 10 \\
+abilene\_hourly & GRU & 0.1571 ± 0.0029 & 0.1501 ± 0.0006 & 4.4118 ± 1.9471 & 10 \\
+abilene\_hourly & Informer & 0.1507 ± 0.0011 & 0.1494 ± 0.0010 & 0.8082 ± 0.9362 & 10 \\
+abilene\_hourly & LSTM & 0.1528 ± 0.0015 & 0.1492 ± 0.0006 & 2.3753 ± 1.2417 & 10 \\
+abilene\_hourly & NLinear & 0.1585 ± 0.0006 & 0.1711 ± 0.0002 & -8.0067 ± 0.4116 & 10 \\
+abilene\_hourly & Transformer & 0.1498 ± 0.0010 & 0.1508 ± 0.0006 & -0.6321 ± 0.7331 & 10 \\
+cesnet\_hourly & DLinear & 17.2206 ± 0.0339 & 16.9232 ± 0.0135 & 1.7269 ± 0.1708 & 10 \\
+cesnet\_hourly & GRU & 17.4513 ± 0.1759 & 16.7286 ± 0.0806 & 4.1345 ± 0.8406 & 10 \\
+cesnet\_hourly & Informer & 17.5348 ± 0.4709 & 16.9353 ± 0.1503 & 3.3547 ± 2.8053 & 10 \\
+cesnet\_hourly & LSTM & 17.6340 ± 0.1570 & 16.7587 ± 0.1225 & 4.9567 ± 1.0823 & 10 \\
+cesnet\_hourly & NLinear & 17.1493 ± 0.0411 & 21.0042 ± 0.0334 & -22.4791 ± 0.2457 & 10 \\
+cesnet\_hourly & Transformer & 17.3162 ± 0.3626 & 17.0854 ± 0.0827 & 1.2946 ± 2.0571 & 10 \\
+geant\_hourly & DLinear & 45.8694 ± 10.3300 & 40.2663 ± 0.4309 & 9.6749 ± 12.5535 & 10 \\
+geant\_hourly & GRU & 43.0228 ± 1.1044 & 39.0820 ± 0.4982 & 9.1158 ± 2.1858 & 10 \\
+geant\_hourly & Informer & 47.9546 ± 2.3141 & 38.4464 ± 0.5955 & 19.6466 ± 4.3422 & 10 \\
+geant\_hourly & LSTM & 43.6125 ± 0.9870 & 38.7711 ± 0.4086 & 11.0508 ± 2.5949 & 10 \\
+geant\_hourly & NLinear & 41.4437 ± 0.4205 & 45.1754 ± 0.1785 & -9.0130 ± 1.0408 & 10 \\
+geant\_hourly & Transformer & 45.6075 ± 2.0801 & 38.8154 ± 0.7808 & 14.7011 ± 4.9142 & 10 \\
+kospo\_daily & DLinear & 206.6357 ± 139.8231 & 77.8319 ± 5.0248 & 53.0090 ± 20.2950 & 10 \\
+kospo\_daily & GRU & 161.9938 ± 8.4566 & 68.9534 ± 0.4506 & 57.3258 ± 2.3333 & 10 \\
+kospo\_daily & Informer & 314.9902 ± 4.4844 & 72.9092 ± 1.2738 & 76.8487 ± 0.5451 & 10 \\
+kospo\_daily & LSTM & 230.8656 ± 6.8007 & 70.8438 ± 0.3760 & 69.2914 ± 0.8617 & 10 \\
+kospo\_daily & NLinear & 91.9105 ± 8.7710 & 100.0967 ± 3.6463 & -9.5538 ± 8.0921 & 10 \\
+kospo\_daily & Transformer & 302.0041 ± 7.3549 & 75.7278 ± 1.9625 & 74.9101 ± 0.9348 & 10 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize A small gap between NLinear-on-levels and the $\Delta$-series recurrent models means the reformulation, not the network, is producing the gain.\end{minipage}
+\end{table*}

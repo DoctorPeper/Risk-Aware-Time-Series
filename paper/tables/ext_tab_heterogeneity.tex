@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\caption{Pre-specified OLS of the realized $\Delta$-series MAE reduction on standardized, pre-training series descriptors. Each coefficient is the change in the gain, in percentage points, per one standard deviation of that descriptor.}
+\label{tab:ext_heterogeneity}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Descriptor & $\beta$ & s.e. & $t$ & $p$ \\
+\midrule
+(intercept) & 3.970 & 0.904 & 4.392 & 3.37e-05 \\
+S1 headroom (MASE-1) & 6.604 & 0.910 & 7.259 & 2.12e-10 \\
+Lag1 AC (level) & 2.792 & 0.910 & 3.069 & 0.003 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize Series within a network are not independent, so these $p$ values rank the descriptors rather than calibrate evidence. Table~\ref{tab:ext_decomposition} carries the test the claim rests on.\end{minipage}
+\end{table}

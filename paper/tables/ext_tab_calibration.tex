@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\caption{Diagnostics for the predictive distribution of stage $S_5$, computed post hoc on the stored forecasts of every network and seed. $\rho$ and the AUC are rank statistics and so are unaffected by the scale of $\hat\sigma$; the coverage and $\mathrm{sd}(z)$ columns test its scale directly.}
+\label{tab:ext_calibration}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Network & Scope & $n$ & $\rho(\hat\sigma,|e|)$ & AUC$(\hat\sigma;\,\mathrm{shock})$ & $\bar{\sigma}_{\mathrm{shock}}/\bar{\sigma}_{\mathrm{normal}}$ & $\mathrm{sd}(z)$ & Cov. 90\% & Cov. 95\% & NLL gain \\
+\midrule
+Abilene (hourly) & Global & 802 & 0.191 & 0.802 & 1.436 & 1.025 & 0.922 & 0.957 & 0.023 \\
+Abilene (hourly) & Shock-only & 32 & -0.214 & -- & -- & 2.692 & 0.575 & 0.675 & -2.364 \\
+CESNET (hourly) & Global & 1339 & 0.224 & 0.921 & 2.206 & 0.815 & 0.964 & 0.984 & 0.135 \\
+CESNET (hourly) & Shock-only & 37 & 0.061 & -- & -- & 2.475 & 0.597 & 0.700 & -2.148 \\
+GEANT (hourly) & Global & 535 & 0.441 & 0.678 & 1.404 & 0.970 & 0.949 & 0.961 & 0.092 \\
+GEANT (hourly) & Shock-only & 25 & 0.210 & -- & -- & 3.633 & 0.240 & 0.340 & -5.913 \\
+KOSPO (enterprise backbone) & Global & 150 & 0.185 & 0.509 & 1.003 & 2.083 & 0.902 & 0.926 & -1.330 \\
+KOSPO (enterprise backbone) & Shock-only & 10 & -0.608 & -- & -- & 6.843 & 0.150 & 0.270 & -19.296 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize $z_t=(y_t-\hat\mu_t)/\hat\sigma_t$; a correctly scaled Gaussian gives $\mathrm{sd}(z)=1$ and coverage equal to the nominal level, so values below the nominal level are over-confidence. The NLL gain is measured against a homoscedastic reference whose constant variance is fitted on the evaluation targets themselves, which makes it a conservative comparison.\end{minipage}
+\end{table*}

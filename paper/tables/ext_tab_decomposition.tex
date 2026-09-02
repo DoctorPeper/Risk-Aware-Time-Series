@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Within- versus between-network decomposition of each descriptor's association with the realized $\Delta$-series gain. $\rho_{\text{within}}$ removes every between-network difference and is the powered test.}
+\label{tab:ext_decomposition}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrlrlr}
+\toprule
+Descriptor & $n$ & $\rho_{\text{pooled}}$ & $p$ & $\rho_{\text{within}}$ & $p$ & $\rho_{\text{between}}$ \\
+\midrule
+S1 headroom (MASE-1) & 84 & 0.220 & 0.044 & 0.448 & 1.93e-05 & 1.000 \\
+$\Delta$ kurtosis & 84 & 0.204 & 0.062 & 0.249 & 0.022 & 0.200 \\
+Shock rate (\%) & 84 & -0.241 & 0.027 & -0.199 & 0.070 & -0.400 \\
+CV & 84 & -0.088 & 0.425 & 0.129 & 0.240 & -1.000 \\
+Lag1 AC (level) & 84 & 0.308 & 0.004 & 0.126 & 0.254 & 0.400 \\
+Lag1 AC ($\Delta$) & 84 & 0.170 & 0.123 & -0.022 & 0.840 & 0.400 \\
+log10 N & 84 & -0.314 & 0.004 & -0.006 & 0.954 & -0.400 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize A descriptor whose pooled correlation comes only from between-network offsets has an effective sample size of four, not thirty-eight; one that survives demeaning does not.\end{minipage}
+\end{table*}

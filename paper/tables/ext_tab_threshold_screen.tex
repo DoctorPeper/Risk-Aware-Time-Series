@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Evaluable shock-labelled test targets (left group) and the number of series carrying at least five of them (right group), as a function of the shock threshold $\tau$.}
+\label{tab:ext_threshold_screen}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Dataset & Res. & S 1.5 & S 2 & S 2.5 & S 3 & E 1.5 & E 2 & E 2.5 & E 3 \\
+\midrule
+Abilene (daily) & daily & 30.000 & 18.000 & 14.000 & 12.000 & 3.000 & 1.000 & 1.000 & 1.000 \\
+Abilene (hourly) & hourly & 800.000 & 444.000 & 278.000 & 192.000 & 10.000 & 10.000 & 9.000 & 8.000 \\
+CESNET (daily) & daily & 204.000 & 88.000 & 28.000 & 12.000 & 24.000 & 4.000 & 0.000 & 0.000 \\
+CESNET (hourly) & hourly & 4.24e+03 & 2.24e+03 & 1.3e+03 & 829.000 & 60.000 & 60.000 & 57.000 & 51.000 \\
+GEANT (daily) & daily & 6.000 & 2.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+GEANT (hourly) & hourly & 584.000 & 284.000 & 171.000 & 90.000 & 17.000 & 12.000 & 10.000 & 5.000 \\
+KOSPO (enterprise backbone) & daily & 344.000 & 173.000 & 107.000 & 55.000 & 14.000 & 12.000 & 8.000 & 7.000 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize Column groups: ``S~$\tau$'' is the total number of evaluable shock-labelled test targets at that threshold; ``E~$\tau$'' is the number of series carrying at least five of them. No G\'EANT series and one Abilene series clears five at any threshold when those traces are aggregated to one day.\end{minipage}
+\end{table*}

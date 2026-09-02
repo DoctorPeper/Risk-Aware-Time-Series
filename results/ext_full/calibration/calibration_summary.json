@@ -1,0 +1,17 @@
+{
+  "n_dumps": 40,
+  "datasets": [
+    "abilene_hourly",
+    "cesnet_hourly",
+    "geant_hourly",
+    "kospo_daily"
+  ],
+  "target_scaling": {
+    "abilene_hourly": 0.2584325671195984,
+    "cesnet_hourly": 32.74044418334961,
+    "geant_hourly": 80.80474853515625,
+    "kospo_daily": 114.72644805908203
+  },
+  "global_spearman_mean": 0.26025947288494694,
+  "global_auc_mean": 0.7275222472933456
+}

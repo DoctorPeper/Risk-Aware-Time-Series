@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Benchmark used in the extended study. Shock statistics use $\tau=2$ and the per-dataset main input window; shock labels are estimated on the model-development period only.}
+\label{tab:ext_benchmark}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Res. & Series & Obs. & Test win. & Shock rate (\%) & Test shocks & Series $\geq 5$ & Interp. \\
+\midrule
+KOSPO (enterprise backbone) & daily & 14 & 757 & 150 & 6.110 & 173 & 12 & 0 \\
+Abilene (daily) & daily & 12 & 168 & 32 & 5.590 & 18 & 1 & 0 \\
+Abilene (hourly) & hourly & 12 & 4032 & 805 & 3.790 & 444 & 10 & 2 \\
+GEANT (daily) & daily & 23 & 116 & 22 & 3.210 & 2 & 0 & 23 \\
+GEANT (hourly) & hourly & 23 & 2698 & 538 & 3.480 & 284 & 12 & 98 \\
+CESNET (daily) & daily & 60 & 280 & 55 & 4.550 & 88 & 4 & 0 \\
+CESNET (hourly) & hourly & 60 & 6717 & 1342 & 4.490 & 2242 & 60 & 134 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize ``Interp.'' counts observations replaced by interpolation under the measurement-artifact rules of Section~III; those targets are excluded from every reported metric.\end{minipage}
+\end{table*}

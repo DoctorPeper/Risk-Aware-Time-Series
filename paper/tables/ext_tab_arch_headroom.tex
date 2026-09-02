@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Headroom versus realized $\Delta$-series gain across architectures, within each network. The data are held fixed and only the model varies, so an association here cannot be a property of the traffic.}
+\label{tab:ext_arch_headroom}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Network & Archs & headroom min & max & gain min (\%) & max (\%) & $\rho$ & $p$ \\
+\midrule
+abilene\_hourly & 5 & 0.866 & 0.910 & -0.628 & 4.444 & 0.700 & 0.188 \\
+cesnet\_hourly & 5 & 0.720 & 0.737 & 1.332 & 4.963 & 0.800 & 0.104 \\
+geant\_hourly & 5 & 0.883 & 0.984 & 9.160 & 19.828 & 0.900 & 0.037 \\
+kospo\_daily & 5 & 1.962 & 3.816 & 57.435 & 76.853 & 1.000 & 1.4e-24 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize NLinear is excluded: its original-series configuration already performs the reformulation, so its headroom is not that of a level model. Networks whose gain varies by less than three percentage points across architectures have no outcome variation to correlate.\end{minipage}
+\end{table*}

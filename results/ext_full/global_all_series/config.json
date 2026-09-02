@@ -1,0 +1,22 @@
+{
+  "datasets": [
+    "kospo_daily",
+    "abilene_hourly",
+    "geant_hourly",
+    "cesnet_hourly"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tau": 2.0,
+  "min_shocks": 10,
+  "stages": [
+    "S1",
+    "S2"
+  ],
+  "eligible_source": "results/ext_full/crossseries"
+}
