@@ -52,7 +52,8 @@ python tools/audit_numbers.py --results results/ext_full
 python tools/make_paper_tables.py --results results/ext_full --out paper/tables
 
 # redraw Figs. 2-5 for the manuscript (vector PDF, no in-image titles)
-python tools/make_paper_figures.py --results results/ext_full --out paper/figures
+python tools/make_paper_figures.py --results results/ext_full \
+    --out IEEE-TNSM-LaTex/figures
 ```
 
 All three read only files under `results/`. Nothing is retrained.
@@ -80,11 +81,12 @@ All three read only files under `results/`. Nothing is retrained.
 │   ├── build_public_datasets.py  rebuilds the public benchmarks from their archives
 │   ├── dataset_profile.py        Table 2
 │   ├── make_paper_tables.py      every LaTeX table in paper/tables/
-│   ├── make_paper_figures.py     Figs. 2-5 as vector PDF, titles suppressed
+│   ├── make_paper_figures.py     Figs. 2-5 as vector PDF into the LaTeX tree
 │   ├── audit_numbers.py          re-derives the manuscript's numbers (137 checks)
 │   └── check_horizon_equivalence.py  asserts H=1 reduces to the one-step pipeline
 ├── results/ext_full/             the artifacts the paper reports
-├── paper/                        final PDF, generated tables, figures
+├── paper/                        final manuscript PDF and generated tables
+├── IEEE-TNSM-LaTex/              IEEEtran manuscript source and its figures
 ├── supplementary/                analyses NOT reported in the manuscript
 ├── docs/                         research plan and extended notes
 ├── check_before_push.py          refuses to let confidential files reach a commit

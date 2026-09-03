@@ -6,7 +6,7 @@
 %%  untouched in this directory as the reference template.
 %%
 %%  Build:  pdflatex manuscript.tex  (twice)
-%%  Figures: ../paper/figures/     Generated tables: ../paper/tables/
+%%  Figures: figures/ (local)      Generated tables: ../paper/tables/
 %% =====================================================================
 \documentclass[lettersize,journal]{IEEEtran}
 
@@ -24,7 +24,7 @@
 \usepackage{etoolbox}
 \hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
 
-\graphicspath{{../paper/figures/}}
+\graphicspath{{figures/}}
 
 % ---------------------------------------------------------------- helpers
 % Visible marker for anything still outstanding. Set \draftfalse before
@@ -35,8 +35,8 @@
 % A figure whose file is not exported yet must still compile, so a missing
 % asset shows up as a visible box in the PDF rather than a build failure.
 \newcommand{\figorbox}[2]{%
-  \IfFileExists{../paper/figures/#1.pdf}{\includegraphics[width=#2]{../paper/figures/#1.pdf}}{%
-  \IfFileExists{../paper/figures/#1.png}{\includegraphics[width=#2]{../paper/figures/#1.png}}{%
+  \IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{figures/#1.pdf}}{%
+  \IfFileExists{figures/#1.png}{\includegraphics[width=#2]{figures/#1.png}}{%
   \fbox{\parbox[c][1.6in][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
         \centering\color{red}\small
         MISSING FIGURE FILE\\[2pt]{\ttfamily\detokenize{#1}}}}}}}
@@ -1394,7 +1394,7 @@ comprehensive evaluation,'' \emph{Proc. VLDB Endow.}, vol.~15, pp.~1779--1797,
 \raggedbottom
 
 \newcommand{\authphoto}[1]{%
-  \includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{../paper/figures/#1}}
+  \includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/#1}}
 
 \begin{IEEEbiography}[{\authphoto{swpark.jpg}}]{Seok Woo Park}
 received the B.S. degree in computer information and communication engineering

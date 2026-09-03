@@ -24,7 +24,7 @@ Fig. 1 is drawn by hand and is not produced here.
 
 Usage:
     python tools/make_paper_figures.py --results results/ext_full \
-        --out paper/figures
+        --out IEEE-TNSM-LaTex/figures
 """
 import argparse
 import os
@@ -42,7 +42,7 @@ from src import figures_ext as F
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results/ext_full")
-    ap.add_argument("--out", default="paper/figures")
+    ap.add_argument("--out", default="IEEE-TNSM-LaTex/figures")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
