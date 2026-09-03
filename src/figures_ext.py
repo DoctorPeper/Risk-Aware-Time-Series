@@ -120,10 +120,17 @@ def fig_e1_headroom(out, eff, x="S1 headroom (MASE-1)", y="Delta gain (%)",
     # doing this is what put the text on top of a point the last time.
     ylo, yhi = float(d[y].min()), float(d[y].max())
     pad = 0.08 * (yhi - ylo)
-    ax.set_ylim(ylo - pad, yhi + 0.26 * (yhi - ylo))
-    ax.annotate("level model worse than no-change  →", xy=(1.06, 0.975),
-                xycoords=("data", "axes fraction"), fontsize=7.5, color="0.30",
-                va="top", ha="left")
+    ax.set_ylim(ylo - pad, yhi + pad)
+    # The region label rides with `title`: both are in-image explanatory text.
+    # It is worth having when the PNG is opened on its own, and wrong in a paper
+    # -- the caption says what the line means, and a bare arrow floating at the
+    # top of an empty strip reads as pointing at nothing. Dropping it also lets
+    # the y range close up, so the points fill the panel.
+    if title:
+        ax.set_ylim(ylo - pad, yhi + 0.26 * (yhi - ylo))
+        ax.annotate("level model worse than no-change  →", xy=(1.06, 0.975),
+                    xycoords=("data", "axes fraction"), fontsize=7.5,
+                    color="0.30", va="top", ha="left")
     ax.set_xlabel("Original-series headroom  (MASE-1 of stage S1)")
     ax.set_ylabel("Realized Δ-series MAE reduction (%)")
     if title:
