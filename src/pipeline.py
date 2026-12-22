@@ -85,7 +85,8 @@ def train_fit_idx(n, ratio=0.8):
 
 # ------------------------------------------------------------------ preparation
 def prep(spec, region=None, traffic=None, tau=2.0, W=7, use_delta=True,
-         ratio=0.8, val_frac=0.2, horizon=1):
+         ratio=0.8, val_frac=0.2, horizon=1,
+         use_delta_x=None, use_delta_y=None):
     """Tensors, reconstruction bases, shock masks and evaluation masks.
 
     The evaluation mask deserves a word. A window is scored only if neither its
@@ -134,8 +135,15 @@ def prep(spec, region=None, traffic=None, tau=2.0, W=7, use_delta=True,
     true_level_arr = x[H:]
     art_dH = art[H:] | art[:-H]    # a Delta is contaminated if either end was
 
-    signal = dH if use_delta else true_level_arr
-    Xw, yw, idx = windowize_h(signal, W, H)
+    # ``use_delta`` switches the input window and the target together, which
+    # is what the ladder's S2 does.  Reviewer 1 point 6 asks for the two to be
+    # separated, so they can be set independently; both default to use_delta,
+    # and with the defaults this is the same construction as before (windowize_h
+    # is pure, so calling it twice on one signal reproduces the single call).
+    ux = use_delta if use_delta_x is None else bool(use_delta_x)
+    uy = use_delta if use_delta_y is None else bool(use_delta_y)
+    Xw, _, idx = windowize_h(dH if ux else true_level_arr, W, H)
+    _, yw, _ = windowize_h(dH if uy else true_level_arr, W, H)
     tgt = idx + H
     syw = shock_at[tgt].astype(np.int64)
     artw, art_tgt, _ = windowize_h(art_dH.astype(np.float32), W, H)
@@ -196,7 +204,10 @@ def prep(spec, region=None, traffic=None, tau=2.0, W=7, use_delta=True,
 
     return dict(
         spec=spec, region=region or spec.primary[0],
-        traffic=traffic or spec.primary[1], tau=tau, W=W, use_delta=use_delta,
+        traffic=traffic or spec.primary[1], tau=tau, W=W,
+        # ``to_level`` branches on this, and reconstruction is a property of
+        # the TARGET representation, not of the input window.
+        use_delta=uy, use_delta_x=ux, use_delta_y=uy,
         horizon=H,
         Xtr=Xtr, ytr=ytr, ytr_mu=ytr_mu, ytr_sd=ytr_sd,
         Xte=Xte, y_raw_te=yw[te], s_te=syw[te], base_te=base_w[te],
@@ -298,7 +309,9 @@ def arch_grid(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
 
 
 def _fit_shock_variant(ctx, dl, pos_w, device, seed, epochs, lam_bce,
-                       heteroscedastic, with_head, patience=PATIENCE):
+                       heteroscedastic, with_head, patience=PATIENCE,
+                       alpha_log=None, a_init=0.0, freeze_alpha=False,
+                       force_proposed=False):
     """One training run of the shock-aware family (stages S3/S4/S5).
 
     The three stages differ only in which of two switches is on -- an auxiliary
@@ -315,19 +328,35 @@ def _fit_shock_variant(ctx, dl, pos_w, device, seed, epochs, lam_bce,
     fitted model even though only the predictions are read back.
     """
     set_seed(seed)
-    model = ProposedGRU().to(device) if (with_head or heteroscedastic) \
+    # The released ladder switches backbone with the component: S2/S3 use
+    # RNNForecaster and S4/S5 use ProposedGRU.  For a factorial over the three
+    # components that is a confound, so ``force_proposed`` keeps ProposedGRU
+    # everywhere and simply ignores the heads a cell does not use.
+    model = ProposedGRU().to(device) \
+        if (with_head or heteroscedastic or force_proposed) \
         else RNNForecaster("gru").to(device)
-    alpha = torch.zeros(1, device=device, requires_grad=True)
-    opt = torch.optim.Adam(list(model.parameters()) + [alpha], lr=1e-3)
+    # ``freeze_alpha`` turns the shock weight into a fixed hyperparameter:
+    # the tensor is a constant and is kept out of the optimizer, so nothing but
+    # the model is fitted.  Everything else -- seed, optimizer, epoch budget,
+    # stopping rule -- is untouched, which is what makes a sweep over a_init
+    # with freeze_alpha=True an ablation of alpha alone.
+    alpha = torch.full((1,), float(a_init), device=device,
+                       requires_grad=not freeze_alpha)
+    params = list(model.parameters())
+    if not freeze_alpha:
+        params.append(alpha)
+    opt = torch.optim.Adam(params, lr=1e-3)
 
     xv_mon = torch.tensor(ctx["Xva"]).to(device)
     yv_mon = torch.tensor(ctx["yva"]).to(device)
     best, wait, best_state = float("inf"), 0, None
 
     stop_epoch = 0
+    n_steps = 0
     for ep in range(epochs):
         stop_epoch = ep + 1
         model.train()
+        grad_a_sum, shock_sum, shock_n, n_batches = 0.0, 0.0, 0, 0
         for xb, yb, sb in dl:
             xb, yb, sb = xb.to(device), yb.to(device), sb.to(device)
             opt.zero_grad()
@@ -347,7 +376,18 @@ def _fit_shock_variant(ctx, dl, pos_w, device, seed, epochs, lam_bce,
                     binary_cross_entropy_with_logits(logit, sb.float(),
                                                      pos_weight=pos_w)
             loss.backward()
+            if alpha_log is not None:
+                n_batches += 1
+                grad_a_sum += (float(alpha.grad.detach().cpu())
+                               if alpha.grad is not None else float("nan"))
+                with torch.no_grad():
+                    if sb.any():
+                        base = (nll.detach() if heteroscedastic
+                                else ((mu - yb) ** 2).detach())
+                        shock_sum += float(base[sb.bool()].sum())
+                        shock_n += int(sb.sum())
             opt.step()
+            n_steps += 1
 
         # identical stopping rule to train_point: validation point error
         model.eval()
@@ -355,6 +395,16 @@ def _fit_shock_variant(ctx, dl, pos_w, device, seed, epochs, lam_bce,
             out_v = model(xv_mon)
             mu_v = out_v[0] if isinstance(out_v, tuple) else out_v
             monitor = torch.nn.functional.mse_loss(mu_v, yv_mon).item()
+        if alpha_log is not None:
+            alpha_log.append(dict(
+                epoch=stop_epoch, steps=n_steps,
+                a_raw=float(alpha.detach().cpu()),
+                alpha=float(torch.nn.functional.softplus(
+                    alpha.detach()).cpu()),
+                grad_a_mean=grad_a_sum / max(n_batches, 1),
+                shock_base_mean=(shock_sum / shock_n if shock_n
+                                 else float("nan")),
+                monitor=monitor))
         if monitor < best - 1e-6:
             best, wait = monitor, 0
             best_state = ({k: v.detach().clone()
@@ -369,6 +419,16 @@ def _fit_shock_variant(ctx, dl, pos_w, device, seed, epochs, lam_bce,
         model.load_state_dict(best_state[0])
         with torch.no_grad():
             alpha.copy_(best_state[1])
+
+    if alpha_log is not None:
+        # epoch == -1 marks the early-stopping checkpoint that is restored and
+        # scored -- not the end-of-training value.
+        alpha_log.append(dict(
+            epoch=-1, steps=n_steps,
+            a_raw=float(alpha.detach().cpu()),
+            alpha=float(torch.nn.functional.softplus(alpha.detach()).cpu()),
+            grad_a_mean=float("nan"), shock_base_mean=float("nan"),
+            monitor=best))
 
     model.eval()
     with torch.no_grad():
@@ -386,7 +446,8 @@ def _fit_shock_variant(ctx, dl, pos_w, device, seed, epochs, lam_bce,
 
 def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
                  W=None, lam_bce=0.5, stages=ALL_STAGES, horizon=1,
-                 score_val=False):
+                 score_val=False, a_init=0.0, freeze_alpha=False,
+                 patience=None):
     """The incremental framework, one component at a time (v1 Table 15).
 
     S1 GRU on the original series
@@ -409,6 +470,14 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
     """
     spec = resolve(spec)
     W = W or spec.main_window
+    # ``patience=None`` keeps the released early-stopping rule.  Setting it to
+    # the epoch budget disables stopping without touching anything else, which
+    # is how the alpha sweep holds the number of gradient steps fixed: a
+    # weighted objective degrades the monitored loss sooner, so a large alpha
+    # otherwise also means far fewer epochs and "more shock weight" cannot be
+    # separated from "less training".  Best-state restore still applies, so
+    # model selection stays out-of-sample either way.
+    pat = PATIENCE if patience is None else int(patience)
     stages = tuple(stages)
     if "S6" in stages and "S5" not in stages:
         stages = stages + ("S5",)
@@ -418,7 +487,9 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
         r = dict(dataset=spec.key, label=spec.label, Region=ctx["region"],
                  Traffic=ctx["traffic"], Window=W, tau=tau, seed=seed,
                  horizon=int(horizon), Stage=stage,
-                 Configuration=STAGE_NAMES[stage])
+                 Configuration=STAGE_NAMES[stage],
+                 a_init=float(a_init),
+                 alpha_mode="fixed" if freeze_alpha else "learned")
         r.update(score(ctx, pred))
         # Off by default: adding columns is free, but the monitoring-slice
         # forward pass is not, and every existing artifact was produced without
@@ -440,7 +511,7 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
         c0 = prep(spec, region, traffic, tau, W, use_delta=False,
                   horizon=horizon)
         m1 = train_point(RNNForecaster("gru"), loader(c0["Xtr"], c0["ytr"]), device,
-                         epochs=LADDER_EPOCHS, patience=PATIENCE,
+                         epochs=LADDER_EPOCHS, patience=pat,
                          val=(c0["Xva"], c0["yva"]))
         va1 = (to_level_va(denorm(predict_point(m1, c0["Xva"], device), c0), c0)
                if score_val else None)
@@ -454,7 +525,7 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
     s_tr = c["s_tr"]
     if "S2" in stages:
         m2 = train_point(RNNForecaster("gru"), loader(c["Xtr"], c["ytr"]), device,
-                         epochs=LADDER_EPOCHS, patience=PATIENCE,
+                         epochs=LADDER_EPOCHS, patience=pat,
                          val=(c["Xva"], c["yva"]))
         va2 = (to_level_va(denorm(predict_point(m2, c["Xva"], device), c), c)
                if score_val else None)
@@ -471,7 +542,10 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
         mu, _, mu_va, _, ep3 = _fit_shock_variant(c, dl, pos_w, device, seed,
                                               LADDER_EPOCHS, lam_bce,
                                               heteroscedastic=False,
-                                              with_head=False)
+                                              with_head=False,
+                                              a_init=a_init,
+                                              freeze_alpha=freeze_alpha,
+                                              patience=pat)
         rec("S3", c, to_level(denorm(mu, c), c), extra=dict(stop_epoch=ep3),
             pred_va=(to_level_va(denorm(mu_va, c), c) if score_val else None))
 
@@ -480,7 +554,10 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
         mu, _, mu_va, _, ep4 = _fit_shock_variant(c, dl, pos_w, device, seed,
                                               LADDER_EPOCHS, lam_bce,
                                               heteroscedastic=False,
-                                              with_head=True)
+                                              with_head=True,
+                                              a_init=a_init,
+                                              freeze_alpha=freeze_alpha,
+                                              patience=pat)
         rec("S4", c, to_level(denorm(mu, c), c), extra=dict(stop_epoch=ep4),
             pred_va=(to_level_va(denorm(mu_va, c), c) if score_val else None))
 
@@ -490,7 +567,8 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
     if "S5" in stages:
         mu5, logvar5, mu_va, logvar_va, ep5 = _fit_shock_variant(
             c, dl, pos_w, device, seed, LADDER_EPOCHS, lam_bce,
-            heteroscedastic=True, with_head=True)
+            heteroscedastic=True, with_head=True,
+            a_init=a_init, freeze_alpha=freeze_alpha, patience=pat)
         rec("S5", c, to_level(denorm(mu5, c), c), extra=dict(stop_epoch=ep5),
             pred_va=(to_level_va(denorm(mu_va, c), c) if score_val else None))
 

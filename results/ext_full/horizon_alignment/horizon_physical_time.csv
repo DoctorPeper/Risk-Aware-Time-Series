@@ -1,0 +1,13 @@
+dataset,step_hours,H,W,horizon span,window span
+kospo_daily,24.0,1,7,1 d,7 d
+kospo_daily,24.0,6,7,6 d,7 d
+kospo_daily,24.0,24,7,3.42857 wk,7 d
+abilene_hourly,1.0,1,24,1 h,1 d
+abilene_hourly,1.0,6,24,6 h,1 d
+abilene_hourly,1.0,24,24,1 d,1 d
+geant_hourly,1.0,1,24,1 h,1 d
+geant_hourly,1.0,6,24,6 h,1 d
+geant_hourly,1.0,24,24,1 d,1 d
+cesnet_hourly,1.0,1,24,1 h,1 d
+cesnet_hourly,1.0,6,24,6 h,1 d
+cesnet_hourly,1.0,24,24,1 d,1 d
