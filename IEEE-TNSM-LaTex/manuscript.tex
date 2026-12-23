@@ -267,7 +267,7 @@ superiority, but to identify which mechanisms help, when, and at what cost.
 % =====================================================================
 
 \begin{table*}[!t]
-\caption{Notation\label{tab:notation}}
+\caption{Summary of Notation\label{tab:notation}}
 \centering
 \footnotesize
 \begin{tabular}{@{}l p{0.33\textwidth} l p{0.33\textwidth}@{}}
@@ -309,7 +309,8 @@ $\mathcal{S}$ & shock subset of the test period &
 \end{table*}
 
 \subsection{Problem Formulation and Configuration Design}
-Let $y_t^{(i)}$ denote the observed traffic volume of series $i$ at time $t$.
+Table~\ref{tab:notation} collects the symbols used throughout. Let
+$y_t^{(i)}$ denote the observed traffic volume of series $i$ at time $t$.
 Given an observation window of length $L$,
 \begin{equation}
 x_t^{(i)} = \left[y_{t-L+1}^{(i)}, \ldots, y_t^{(i)}\right],
@@ -363,7 +364,7 @@ comparisons.
 
 \begin{figure*}[!t]
 \centering
-\figorbox{fig1}{0.84\textwidth}
+\figorbox{fig1}{0.76\textwidth}
 \caption{Cumulative risk-aware forecasting pipeline and conditional evaluation
 framework. The inference-time block shows $S_6$, the uncertainty-conditioned
 shrinkage of the cumulative sequence; following
@@ -1016,21 +1017,16 @@ never contributes a scored target.
 
 \subsection{Experimental Protocol and Implementation}
 All experiments follow the chronological partitioning and model-selection
-protocol defined in Section~\ref{sec:protocol}. The held-out test period is
-excluded from model fitting and from preprocessing, shock-definition,
-hyperparameter, and inference-time risk-parameter selection. Paired
-configuration comparisons use identical chronological partitions, contamination
-masks, and test observations at each input-window length.
-
-Experiments are implemented in Python and executed on a single NVIDIA GeForce
-RTX 5070 Ti GPU. The pipeline supports cross-network and cross-series
-evaluation, architecture-level analysis, shock-threshold sensitivity,
-decision-oriented evaluation, and direct multi-horizon forecasting.
+protocol of Section~\ref{sec:protocol}: the held-out test period enters neither
+model fitting nor preprocessing, shock-definition, hyperparameter or
+inference-time risk-parameter selection, and paired comparisons use identical
+partitions, contamination masks and test observations at each window length.
+The implementation is in Python and runs on a single NVIDIA GeForce RTX 5070 Ti
+GPU.
 
 The multi-horizon pipeline was verified against the one-step implementation at
-$H = 1$. Inputs, targets, shock labels, contamination masks, reconstruction
-references, and MASE scaling denominators produced zero array-level mismatches,
-confirming implementation equivalence at the one-step setting.
+$H = 1$: inputs, targets, shock labels, contamination masks, reconstruction
+references and MASE denominators produced zero array-level mismatches.
 
 \subsubsection{Experiment Manifest}
 Table~S-III of the supplementary material enumerates every experiment block,
@@ -1089,27 +1085,19 @@ heteroscedastic model merely for being tuned on the outcome.
 
 
 \subsection{Evaluation Scenarios}
-The evaluation consists of five complementary studies:
-
-\emph{Study 1 --- Cross-Network Evaluation:} Evaluates the level-to-$\Delta$
-transition and cumulative $S_1$--$S_6$ configurations across the four network
-environments.
-
-\emph{Study 2 --- Conditional Benefit and Heterogeneity:} Examines the
-association between forecasting headroom and $\Delta$-series benefit across
-traffic series, networks, and forecasting architectures.
-
-\emph{Study 3 --- Shock-Threshold Sensitivity:} Retrains shock-dependent
-configurations for each shock threshold to evaluate sensitivity without post
-hoc relabeling.
-
-\emph{Study 4 --- Uncertainty and Decision-Oriented Evaluation:} Assesses
-uncertainty ranking, shock discrimination, predictive-interval coverage, and
-risk-conditioned inference under asymmetric costs.
-
-\emph{Study 5 --- Multi-Horizon Evaluation:} Evaluates direct forecasting at
-$H \in \{1, 6, 24\}$ using horizon-specific targets and models while retaining
-a common one-step shock definition.
+The evaluation consists of five complementary studies.
+\emph{Study 1, Cross-Network Evaluation}, covers the level-to-$\Delta$
+transition and the cumulative $S_1$--$S_6$ configurations across the four
+environments. \emph{Study 2, Conditional Benefit and Heterogeneity}, examines
+the association between forecasting headroom and $\Delta$-series benefit across
+series, networks and architectures. \emph{Study 3, Shock-Threshold
+Sensitivity}, retrains the shock-dependent configurations at each threshold, so
+sensitivity is measured without post hoc relabeling. \emph{Study 4,
+Uncertainty and Decision-Oriented Evaluation}, assesses uncertainty ranking,
+shock discrimination, interval coverage and risk-conditioned inference under
+asymmetric costs. \emph{Study 5, Multi-Horizon Evaluation}, evaluates direct
+forecasting at $H \in \{1, 6, 24\}$ with horizon-specific targets and models
+while retaining a common one-step shock definition.
 
 % =====================================================================
 \section{Results}
@@ -1435,6 +1423,18 @@ per-network scores, the interval widths, and the comparison against an
 unweighted ($\alpha = 0$) variant, which the learned weighting beats on all
 four shock-region metrics on four of four networks while widening intervals
 everywhere.
+
+\subsubsection{Sensitivity to the shock threshold}
+Study~3 regenerates the labels at each $\tau$ and retrains every
+shock-dependent configuration, so this is not a post-hoc relabelling of one set
+of fits. Both the magnitude and the direction of the shock-region changes move
+with the network and the threshold, which is itself the finding: the
+shock-aware effects above are properties of the adopted shock definition rather
+than of the traffic alone. The one consistent case is risk-conditioned
+inference, which increases shock-region MAE in $15$ of the $16$
+threshold--network combinations, the conclusion the decision analysis below
+reaches by another route. Fig.~S-2 of the supplementary material plots the
+sweep.
 \subsubsection{Decision-oriented value and the choice of decision rule}
 \label{sec:res-cost}
 Despite this shock-region degradation, $S_6$ does reduce asymmetric cost
