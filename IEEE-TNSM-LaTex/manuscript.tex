@@ -1993,11 +1993,70 @@ horizon is extreme gives $86$, $443$, $234$, and $236$ targets at $H = 24$ on
 KOSPO, Abilene, G\'EANT, and CESNET, against $10$, $32$, $25$, and $37$ under
 the endpoint definition --- that is $61.0\%$, $55.9\%$, $44.5\%$, and $17.7\%$
 of all evaluable targets. Every endpoint target lies inside the within-horizon
-one, which adds a further $76$, $411$, $209$, and $199$. The endpoint
-definition is retained so that the shock population stays rare and comparable
-across horizons; the restriction is stated here rather than left implicit.
-Scoring on the within-horizon population would require per-observation
-predictions at $H > 1$, which the horizon study does not store.
+one, which adds a further $76$, $411$, $209$, and $199$.
+
+We score both populations from one set of fits rather than defending one of
+them, because the choice turns out not to be presentational.
+Table~\ref{tab:within} reports the $\Delta$-series contrast on each. At
+$H = 24$ on KOSPO the two populations disagree with significance on both
+sides: the endpoint population says the reformulation costs $8.34\%$ of
+shock-region accuracy ($p = 2.0\times10^{-5}$) and the within-horizon
+population says it gains $8.67\%$ ($p = 0.0056$), with non-overlapping
+intervals. Across all $60$ network--horizon--contrast cells, $11$ change sign
+between the two populations, and three of those are significant on at least one
+side --- including $S_5 \rightarrow S_6$ on CESNET at $H = 6$, which is a
+$1.88\%$ improvement on the endpoint population ($p = 0.007$) and a $5.40\%$
+degradation on the within-horizon one ($p = 6.8\times10^{-6}$).
+
+The two populations differ systematically in difficulty, which explains the
+direction of most of the disagreement. The within-horizon population is not
+selected on the quantity being predicted, so it is diluted with targets whose
+own final step was ordinary: the level model's shock-region MASE-1 on it is
+only $0.45$ to $0.79$ times its value on the endpoint population at $H = 24$.
+The endpoint definition is the harder test and the one aligned with the
+forecast target, and it is what the paper's long-horizon shock numbers use. The
+within-horizon definition answers a different and also legitimate question ---
+how a model behaves when the forecast window was turbulent --- and the
+disagreement between them is reported rather than resolved.
+
+Two construction checks support the comparison. At $H = 1$ the two definitions
+must coincide, and they do exactly: all $120$ rows agree to $0$ in every digit.
+And the global metric block is identical under both scorings, as it must be,
+since the population affects only the shock subset.
+
+\begin{table}[!t]
+\caption{$S_1 \rightarrow S_2$ Shock-Region Change Under Two Shock
+Populations\label{tab:within}}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Change in shock MASE-1 (\%)} & \\
+\cmidrule(lr){3-4}
+$H$ & Network & Endpoint & Within-horizon & Coverage \\
+\midrule
+\multirow{4}{*}{6}
+ & Abilene & $-5.64$ & $+1.65$ & $0.195$ \\
+ & CESNET  & $+29.06^{*}$ & $+28.80^{*}$ & $0.086$ \\
+ & G\'EANT & $+2.28$ & $+4.35$ & $0.205$ \\
+ & KOSPO   & $+3.81^{*}$ & $+4.28^{*}$ & $0.243$ \\
+\midrule
+\multirow{4}{*}{24}
+ & Abilene & $+1.19$ & $+3.65^{*}$ & $0.559$ \\
+ & CESNET  & $+16.30^{*}$ & $+8.53^{*}$ & $0.177$ \\
+ & G\'EANT & $+2.06$ & $+4.16^{*}$ & $0.445$ \\
+ & KOSPO   & $\mathbf{+8.34^{*}}$ & $\mathbf{-8.67^{*}}$ & $0.610$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize
+Positive means the $\Delta$-series model is worse. Paired over five seeds;
+${}^{*}$ marks $p < 0.05$. ``Coverage'' is the fraction of evaluable targets in
+the within-horizon population. The KOSPO row at $H = 24$ is the case where the
+two populations disagree with significance on both sides.
+\end{minipage}
+\end{table}
 
 \begin{table}[!t]
 \caption{Multi-Horizon $\Delta$-Series Performance\label{tab:horizon}}
