@@ -81,7 +81,7 @@
 \newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
 % store original definition of \includegraphics %DIF PREAMBLE
 \LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
-\newcommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\newcommand{\DIFaddincludegraphics}[2][]{\DIFOincludegraphics[#1]{#2}} %DIF PREAMBLE
 \newcommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
 \sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
 \settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
@@ -167,16 +167,6 @@ Advancement of Technology (KIAT).}%
 {Park \MakeLowercase{\textit{et al.}}: Risk-Aware Network Traffic Forecasting under Rare Shock Events}
 
 \maketitle
-
-\begin{center}
-\fbox{\parbox{0.92\columnwidth}{\footnotesize
-\textbf{Marked copy.} Text {\color{blue}added or changed in this revision is
-shown in blue}; the rest is unchanged from the originally submitted
-manuscript. Passages that were removed are not displayed here --- they are
-described in the point-by-point response. Tables and figures are marked as
-whole blocks rather than cell by cell. A clean version without markup is
-submitted alongside this one, together with the supplementary material.}}
-\end{center}
 
 \begin{abstract}
 Rare traffic shocks challenge network traffic forecasting because improvements
@@ -391,11 +381,16 @@ decision-oriented value under asymmetric costs \DIFdelbegin \DIFdel{. The object
 superiority\DIFdelbegin \DIFdel{of a forecasting configuration}\DIFdelend , but to identify which mechanisms help, \DIFdelbegin \DIFdel{under what conditions}\DIFdelend \DIFaddbegin \DIFadd{when}\DIFaddend , and at what cost.
 
 
-\DIFdelbegin %DIFDELCMD < \begin{table*}[!t]
-%DIFDELCMD < \caption{Comparison of Related Research Directions and the Present Work\label{tab:related}}
-%DIFDELCMD < \centering
-%DIFDELCMD < \footnotesize
-%DIFDELCMD < \setlength{\tabcolsep}{4pt}
+%DIF >  =====================================================================
+\DIFaddbegin \section{Methodology and Evaluation Design}
+%DIF >  =====================================================================
+
+\DIFaddend \begin{table*}[!t]
+\caption{\DIFdelbeginFL \DIFdelFL{Comparison }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Summary }\DIFaddendFL of \DIFdelbeginFL \DIFdelFL{Related Research Directions and the Present Work}%DIFDELCMD < \label{tab:related}%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Notation}\label{tab:notation}\DIFaddendFL }
+\centering
+\footnotesize
+\DIFdelbeginFL %DIFDELCMD < \setlength{\tabcolsep}{4pt}
 %DIFDELCMD < \begin{tabular}{@{}p{0.22\textwidth}ccccccc@{}}
 %DIFDELCMD < \toprule
 %DIFDELCMD < Approach & $\Delta$/Change & Shock-aware & Predictive & Conditional & Multi-level & Multi-horizon & Operational \\
@@ -420,22 +415,14 @@ superiority\DIFdelbegin \DIFdel{of a forecasting configuration}\DIFdelend , but 
 %DIFDELCMD < \end{tabular}
 %DIFDELCMD < \vspace{2pt}
 %DIFDELCMD < \begin{minipage}{\linewidth}\footnotesize
-%DIFDELCMD < Symbols indicate whether each research direction, rather than every individual
-%DIFDELCMD < cited study, explicitly (\yes), partially (\part), or not primarily (\no)
-%DIFDELCMD < addresses the corresponding aspect.
-%DIFDELCMD < \end{minipage}
-%DIFDELCMD < \end{table*}
-%DIFDELCMD < 
 %DIFDELCMD < %%%
-\DIFdelend % =====================================================================
-\section{Methodology and Evaluation Design}
-% =====================================================================
-
-\DIFaddbegin \begin{table*}[!t]
-\caption{Summary of Notation\label{tab:notation}}
-\centering
-\footnotesize
-\begin{tabular}{@{}l p{0.33\textwidth} l p{0.33\textwidth}@{}}
+\DIFdelFL{Symbols indicate whether each research direction, rather than every individual
+cited study, explicitly (}%DIFDELCMD < \yes%%%
+\DIFdelFL{), partially (\part), or not primarily (\no)
+addresses the corresponding aspect.
+}%DIFDELCMD < \end{minipage}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular}{@{}l p{0.33\textwidth} l p{0.33\textwidth}@{}}
 \toprule
 Symbol & Meaning & Symbol & Meaning \\
 \midrule
@@ -471,9 +458,15 @@ $\mathcal{S}$ & shock subset of the test period &
   $\bar{C}$ & mean asymmetric cost, \eqref{eq:avg-cost} \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\DIFaddendFL \end{table*}
 
-\DIFaddend \subsection{Problem Formulation and Configuration Design}
+%DIF <  =====================================================================
+\DIFdelbegin %DIFDELCMD < \section{Methodology and Evaluation Design}
+%DIFDELCMD < %%%
+%DIF <  =====================================================================
+%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \subsection{Problem Formulation and Configuration Design}
 \DIFaddbegin \DIFadd{Table~\ref{tab:notation} collects the symbols used throughout. }\DIFaddend Let
 $y_t^{(i)}$ denote the observed traffic volume of series $i$ at time $t$.
 Given an observation window of length $L$,
@@ -527,27 +520,20 @@ log-likelihood. This common selection procedure limits confounding from
 configuration-specific selection rules when interpreting successive
 comparisons.
 
-\DIFdelbegin %DIFDELCMD < \begin{figure*}[!t]
-%DIFDELCMD < \centering
-%DIFDELCMD < \figorbox{fig1}{\textwidth}
-%DIFDELCMD < \caption{Cumulative risk-aware forecasting pipeline and conditional evaluation
-%DIFDELCMD < framework.}
-%DIFDELCMD < \label{fig_framework}
-%DIFDELCMD < \end{figure*}
-%DIFDELCMD < %%%
-\DIFdelend \DIFaddbegin \begin{figure*}[!t]
+\begin{figure*}[!t]
 \centering
-\figorbox{fig1}{0.76\textwidth}
-\caption{Cumulative risk-aware forecasting pipeline and conditional evaluation
-framework. The inference-time block shows $S_6$, the uncertainty-conditioned
+\DIFdelbeginFL %DIFDELCMD < \figorbox{fig1}{\textwidth}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \figorbox{fig1}{0.76\textwidth}
+\DIFaddendFL \caption{Cumulative risk-aware forecasting pipeline and conditional evaluation
+framework. \DIFaddbeginFL \DIFaddFL{The inference-time block shows $S_6$, the uncertainty-conditioned
 shrinkage of the cumulative sequence; following
 Section~\ref{sec:res-cost} the rule adopted for asymmetric costs is instead the
 cost-optimal quantile of~\eqref{eq:quantile-level} on the same $S_5$
 predictive distribution, and $S_6$ is retained as the ablation that shows why
-shrinkage is the wrong form of conservatism.}
+shrinkage is the wrong form of conservatism.}\DIFaddendFL }
 \label{fig_framework}
 \end{figure*}
-\DIFaddend 
 
 Fig.~\ref{fig_framework} \DIFdelbegin \DIFdel{summarizes the overall methodology and evaluation
 design, linking }\DIFdelend \DIFaddbegin \DIFadd{links }\DIFaddend the chronological data protocol and \DIFaddbegin \DIFadd{the
@@ -653,10 +639,10 @@ contrasts that share no term with $\mathcal{H}_i$ sit on the null as expected.
 \DIFadd{A \emph{prospective} headroom removes the coupling by construction instead of
 modeling it. Let
 }\begin{equation}
-\mathcal{H}_i^{\mathrm{val}}
+\DIFadd{\mathcal{H}_i^{\mathrm{val}}
   = \frac{\mathrm{MAE}_{i,\mathrm{level}}^{\mathrm{val}}}{\mathrm{MAE}_{i,\mathrm{naive}}^{\mathrm{val}}}
 \label{eq:headroom-val}
-\end{equation}
+}\end{equation}
 \DIFadd{be the same ratio computed entirely on the held-out monitoring slice, so that
 predictor and outcome share no observation. Because
 $\mathcal{H}_i^{\mathrm{val}}$ is available before any test observation is seen,
@@ -686,10 +672,10 @@ by Gaussian negative log-likelihood in $S_5$.
 model parameters. That parameterization cannot learn an appropriate emphasis,
 and we state the reason rather than the intention. For a nonnegative base loss,
 }\begin{equation}
-\frac{\partial \mathcal{L}_{\mathrm{shock}}}{\partial \alpha}
+\DIFadd{\frac{\partial \mathcal{L}_{\mathrm{shock}}}{\partial \alpha}
   = \frac{1}{N}\sum_{t=1}^{N} s_t\,\ell_t \;\ge\; 0
 \label{eq:alpha-grad}
-\end{equation}
+}\end{equation}
 \DIFadd{holds at every step, so a gradient step on $a$ can only move it downward:
 joint minimization anneals $\alpha$ from its initialization rather than fitting
 it. Instrumenting $\alpha$ over $84$ runs and $3{,}107$ epochs confirms this
@@ -888,18 +874,18 @@ piecewise-linear cost of~\eqref{eq:cost} the optimal point forecast is a known
 functional of that distribution rather than a shrinkage of its mean: it is the
 $q$-th predictive quantile with
 }\begin{equation}
-q = \frac{c_{\mathrm{under}}}{c_{\mathrm{under}} + c_{\mathrm{over}}}
+\DIFadd{q = \frac{c_{\mathrm{under}}}{c_{\mathrm{under}} + c_{\mathrm{over}}}
   = \frac{\kappa}{\kappa + 1} ,
 \label{eq:qlevel}
-\end{equation}
+}\end{equation}
 \DIFadd{so that $\kappa = 1$ recovers the median and larger $\kappa$ moves the forecast
 upward \cite{gneiting2011}. Under the Gaussian predictive law
 of~\eqref{eq:gaussian} this is available in closed form,
 }\begin{equation}
-\hat{y}_{t+H}^{(q)} = y_t + \hat{\mu}_t
+\DIFadd{\hat{y}_{t+H}^{(q)} = y_t + \hat{\mu}_t
   + \Phi^{-1}(q)\,\hat{\sigma}_t^{\mathrm{level}} ,
 \label{eq:quantile-level}
-\end{equation}
+}\end{equation}
 \DIFadd{where $\Phi^{-1}$ is the standard normal quantile function and
 $\hat{\sigma}_t^{\mathrm{level}} = \hat{\sigma}_t \cdot s_{\mathrm{target}}$
 converts the predictive standard deviation from standardized target space to
@@ -974,11 +960,10 @@ supplementary material reports what happens when the two are set
 independently. }\DIFaddend A separate direct model is trained \DIFdelbegin \DIFdel{for each }\DIFdelend \DIFaddbegin \DIFadd{per }\DIFaddend horizon, avoiding
 recursive rollout\DIFdelbegin \DIFdel{. Horizon-specific headroom
 is
-}%DIFDELCMD < \begin{equation}
-%DIFDELCMD < \mathcal{H}_i^{(H)} = \mathrm{MASE}_{i,\mathrm{level}}^{(H)},
-%DIFDELCMD < \label{eq:h-headroom}
-%DIFDELCMD < \end{equation}
-%DIFDELCMD < %%%
+}\begin{displaymath}
+\DIFdel{\mathcal{H}_i^{(H)} = \mathrm{MASE}_{i,\mathrm{level}}^{(H)},
+%DIFDELCMD < \label{eq:h-headroom}%%%
+}\end{displaymath}%DIFAUXCMD
 \DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{, and horizon-specific headroom
 $\mathcal{H}_i^{(H)} = \mathrm{MASE}_{i,\mathrm{level}}^{(H)}$ uses }\DIFaddend the
 corresponding $H$-step development-period naive \DIFdelbegin \DIFdel{scaling error.
@@ -1286,7 +1271,12 @@ benefit. Model configurations are summarized in Table~\DIFdelbegin \DIFdel{III}\
 
 
 \DIFdelbegin %DIFDELCMD < \begin{table*}[!t]
-%DIFDELCMD < \caption{Forecasting Model Configurations\label{tab:models}}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Forecasting Model Configurations}%DIFDELCMD < \label{tab:models}%%%
+}
+%DIFAUXCMD
 %DIFDELCMD < \centering
 %DIFDELCMD < \footnotesize
 %DIFDELCMD < \setlength{\tabcolsep}{6pt}
@@ -1318,7 +1308,12 @@ validation state is restored. Remaining training, data, and selection settings
 are summarized in Table~\DIFdelbegin \DIFdel{IV}\DIFdelend \DIFaddbegin \DIFadd{S-II of the supplementary material}\DIFaddend .
 
 \DIFdelbegin %DIFDELCMD < \begin{table*}[!t]
-%DIFDELCMD < \caption{Training, Data, and Selection Settings\label{tab:settings}}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Training, Data, and Selection Settings}%DIFDELCMD < \label{tab:settings}%%%
+}
+%DIFAUXCMD
 %DIFDELCMD < \centering
 %DIFDELCMD < \footnotesize
 %DIFDELCMD < \setlength{\tabcolsep}{4pt}
@@ -1516,35 +1511,24 @@ vary across networks, including a non-positive relationship within CESNET,
 indicating that headroom is not a universal predictor of $\Delta$-series
 benefit.
 
-\DIFdelbegin %DIFDELCMD < \begin{figure}[!t]
-%DIFDELCMD < \centering
-%DIFDELCMD < \figorbox{fig2_headroom_vs_gain}{\columnwidth}
-%DIFDELCMD < \caption{Forecasting headroom versus realized $\Delta$-series MAE reduction
-%DIFDELCMD < across networks and architectures. The vertical dotted line marks
-%DIFDELCMD < $\mathrm{MASE} = 1$: series to its right have a level model whose error
-%DIFDELCMD < exceeds that of the no-change forecast. The dashed line denotes the OLS fit.}
-%DIFDELCMD < \label{fig_headroom}
-%DIFDELCMD < \end{figure}
-%DIFDELCMD < %%%
-\DIFdelend \DIFaddbegin \begin{figure}[!t]
+\begin{figure}[!t]
 \centering
 \figorbox{fig2_headroom_vs_gain}{\columnwidth}
-\caption{Forecasting headroom versus realized $\Delta$-series MAE reduction.
+\caption{Forecasting headroom versus realized $\Delta$-series MAE reduction\DIFdelbeginFL \DIFdelFL{across }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{.
 Each point is one of the $84$ shock-eligible traffic series, at the single
 architecture--window configuration released for it, with the ten seeds
-averaged; the four networks are distinguished by marker. Headroom is
-$H_i = \mathrm{MASE}_{i,\mathrm{level}}$ as defined in~\eqref{eq:headroom} and
-the ordinate is $B_{\Delta,i}$ of~\eqref{eq:benefit}. The vertical dotted line
-marks $\mathrm{MASE}\text{-}1 = 1$, that is, a one-step MASE at which the level
-model's test-period error equals the
-\emph{development-period} naive scaling reference of~\eqref{eq:mase}. It is a
-scaling landmark, not a comparison against a naive forecast evaluated on the
+averaged; the four }\DIFaddendFL networks \DIFaddbeginFL \DIFaddFL{are distinguished by marker. Headroom is
+$H_i = \mathrm{MASE}_{i,\mathrm{level}}$ as defined in~\eqref{eq:headroom} }\DIFaddendFL and
+\DIFdelbeginFL \DIFdelFL{architectures}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{the ordinate is $B_{\Delta,i}$ of~\eqref{eq:benefit}}\DIFaddendFL . The vertical dotted line
+marks \DIFdelbeginFL \DIFdelFL{$\mathrm{MASE} = 1$: series to its right have }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{$\mathrm{MASE}\text{-}1 = 1$, that is, }\DIFaddendFL a \DIFaddbeginFL \DIFaddFL{one-step MASE at which the }\DIFaddendFL level
+model\DIFdelbeginFL \DIFdelFL{whose }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{'s test-period }\DIFaddendFL error \DIFdelbeginFL \DIFdelFL{exceeds that of }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{equals }\DIFaddendFL the
+\DIFdelbeginFL \DIFdelFL{no-change }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\emph{development-period} naive scaling reference of~\eqref{eq:mase}. It is a
+scaling landmark, not a comparison against a naive }\DIFaddendFL forecast \DIFaddbeginFL \DIFaddFL{evaluated on the
 test period; the two differ whenever the test period is easier or harder than
 the development period, and both are reported separately in
-Table~S-IV. The dashed line denotes the OLS fit.}
+Table~S-IV}\DIFaddendFL . The dashed line denotes the OLS fit.}
 \label{fig_headroom}
 \end{figure}
-\DIFaddend 
 
 The association is not explained solely by simple first-order temporal
 dependence. Lag-1 autocorrelation is significant only in the pooled analysis
@@ -1604,8 +1588,8 @@ underlying prospective association is significant only on G\'EANT
 ($\rho = 0.070$ on CESNET)}\DIFaddend .
 
 \DIFaddbegin \begin{table}[!t]
-\caption{Prospective Screening on $\mathcal{H}^{\mathrm{val}}$, Applied to
-Development Data Only\label{tab:screen}}
+\caption{\DIFaddFL{Prospective Screening on $\mathcal{H}^{\mathrm{val}}$, Applied to
+Development Data Only}\label{tab:screen}}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -1657,9 +1641,9 @@ monotonically additive gains. \DIFaddbegin \DIFadd{Both head results are, howeve
 single network: neither survives the removal of CESNET ($p = 0.845$ globally
 and $0.327$ on shocks), and the shock-region cluster bootstrap over networks
 includes zero. They are reported as CESNET-specific rather than general.
-}
+}\DIFaddend 
 
-\subsubsection{The shock weight, selected rather than annealed}
+\DIFaddbegin \subsubsection{The shock weight, selected rather than annealed}
 \label{sec:res-alphaval}
 \DIFadd{Because $\alpha$ is annealed rather than fitted, its effect is reported as a
 sweep over fixed values with the epoch budget held constant, and then as a
@@ -1685,9 +1669,9 @@ seeds, and KOSPO's shock selection sits at the grid maximum on all five. We
 therefore report selected weights as ranges and treat the protocol, not the
 value, as the contribution. $S_2$ is carried through the grid as a control and
 is invariant in all $20$ cells.
-}\DIFaddend 
+}
 
-\DIFaddbegin \DIFadd{The selection splits the components. Against $S_2$ at the shock-selected
+\DIFadd{The selection splits the components. Against $S_2$ at the shock-selected
 weight, $S_3$ improves shock-region MASE-1 on all four networks by $3.09\%$ on
 average, against $1.24\%$ at the released weight --- the measured benefit more
 than doubles --- while its global error rises from $+0.48\%$ to $+4.78\%$ above
@@ -1722,9 +1706,13 @@ respectively), whereas KOSPO is close to chance (0.509). \DIFdelbegin %DIFDELCMD
 %DIFDELCMD < \hfil
 %DIFDELCMD < \subfloat[Does $\hat{\sigma}$ order the targets?]{%
 %DIFDELCMD <   \figorbox{fig4b_sigma_ranking}{0.44\textwidth}\label{fig_unc_rank}}
-%DIFDELCMD < \caption{Uncertainty quality of $S_5$: (a) empirical interval coverage for all
-%DIFDELCMD < and shock targets, with the diagonal indicating perfect calibration; (b)
-%DIFDELCMD < error-ranking correlation and shock-discrimination AUC relative to chance.}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Uncertainty quality of $S_5$: (a) empirical interval coverage for all
+and shock targets, with the diagonal indicating perfect calibration; (b)
+error-ranking correlation and shock-discrimination AUC relative to chance.}}
+%DIFAUXCMD
 %DIFDELCMD < \label{fig_uncertainty}
 %DIFDELCMD < \end{figure*}
 %DIFDELCMD < %%%
@@ -1785,8 +1773,12 @@ inference, which increases }\DIFaddend shock-region MAE in \DIFdelbegin \DIFdel{
 %DIFDELCMD < \begin{figure*}[!t]
 %DIFDELCMD < \centering
 %DIFDELCMD < \figorbox{fig5_threshold_sensitivity}{\textwidth}
-%DIFDELCMD < \caption{Shock-region MAE sensitivity to threshold $\tau$ after retraining
-%DIFDELCMD < shock-dependent configurations. Positive values indicate degradation.}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Shock-region MAE sensitivity to threshold $\tau$ after retraining
+shock-dependent configurations. Positive values indicate degradation.}}
+%DIFAUXCMD
 %DIFDELCMD < \label{fig_tau}
 %DIFDELCMD < \end{figure*}
 %DIFDELCMD < 
