@@ -212,6 +212,17 @@ def prep(spec, region=None, traffic=None, tau=2.0, W=7, use_delta=True,
         Xtr=Xtr, ytr=ytr, ytr_mu=ytr_mu, ytr_sd=ytr_sd,
         Xte=Xte, y_raw_te=yw[te], s_te=syw[te], base_te=base_w[te],
         true_level_te=true_level[te], dates_te=dates_w[te], valid_te=valid_w[te],
+        # Absolute position of each scored target, so an analysis can recover
+        # which observations of the ORIGINAL series a target spans. Target j
+        # is x[H + tgt[j]], its reconstruction base is x[tgt[j]], and the
+        # one-step changes inside its forecast horizon are
+        # dx1[tgt[j] : tgt[j] + H]. Two studies need this and both would
+        # otherwise reconstruct the indexing by hand from dates: the
+        # within-horizon shock population (reviewer 1 point 11) and the
+        # temporally aligned bootstrap over series with different test
+        # windows (reviewer 1 point 7). Carrying the index is exact where
+        # re-deriving it is not.
+        tgt_te=tgt[te], tgt_va=tgt[va],
         Xva=Xva, yva=yva, s_va=syw[va], base_va=base_w[va],
         true_level_va=true_level[va], valid_va=valid_w[va],
         # shock labels of the FITTING windows: what the adaptive loss up-weights
@@ -593,5 +604,10 @@ def stage_ladder(spec, region=None, traffic=None, tau=2.0, device="cpu", seed=0,
     # everything a post-hoc decision-oriented evaluation needs, no retraining
     preds.update(y_true_level=c["true_level_te"], base=c["base_te"],
                  y_true_delta=c["y_raw_te"], valid=c["valid_te"],
-                 shock=c["s_te"], denom1=c["denom1"], denom_s=c["denom_s"])
+                 shock=c["s_te"], denom1=c["denom1"], denom_s=c["denom_s"],
+                 # target positions and timestamps: needed to score the
+                 # within-horizon shock population and to align series with
+                 # different test windows on a common calendar
+                 tgt=c["tgt_te"], dates=c["dates_te"], horizon=int(horizon),
+                 window=int(W), tau=float(tau))
     return pd.DataFrame(rows), preds
