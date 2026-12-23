@@ -1,0 +1,9 @@
+dataset,scope,n,mean_pct,n_positive
+abilene_hourly,global,9,11.92824816106044,8
+abilene_hourly,shock,9,5.918581773887076,6
+cesnet_hourly,global,58,1.2265302475105,33
+cesnet_hourly,shock,58,0.6997751142751621,34
+geant_hourly,global,10,7.62406102181877,8
+geant_hourly,shock,10,1.4749290380676696,5
+kospo_daily,global,7,11.248762030917156,5
+kospo_daily,shock,7,-11.831311525111644,0

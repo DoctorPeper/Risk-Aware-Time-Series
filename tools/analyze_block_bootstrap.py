@@ -64,7 +64,28 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_BLOCKS = (1, 6, 12, 24, 48)
 
 
-def load(dump_root):
+def screened_ids(tau, min_shocks):
+    """The (dataset, region, traffic) keys that pass the released screen.
+
+    The dump tree is not trusted to define the population. An earlier version
+    of the dump runner wrote every series rather than the screened ones, and
+    the resulting statistic silently covered 109 series instead of 84 --
+    including series with zero shock targets. The screen is therefore applied
+    here, from its own definition, whatever the tree happens to hold.
+    """
+    from src.datasets import expand, resolve, screen_series
+    keep = set()
+    for key in expand("default"):
+        spec = resolve(key)
+        if not os.path.exists(spec.path):
+            continue
+        scr = screen_series(spec, tau=tau, min_test_shocks=min_shocks)
+        for r in scr[scr["Included"]].itertuples():
+            keep.add((key, str(r.Region), str(r.Traffic)))
+    return keep
+
+
+def load(dump_root, keep=None):
     """Per-series absolute errors on a per-network calendar.
 
     Returns, per dataset: E1 and E2 of shape (n_series, T) holding the mean
@@ -79,12 +100,16 @@ def load(dump_root):
         raise SystemExit(f"no dumps under {dump_root}/dumps/ -- run "
                          f"run_crossseries_dumps.py first")
     acc = {}
+    skipped = 0
     for p in paths:
         with np.load(p, allow_pickle=True) as z:
             if "s1_level" not in z or "s2_level" not in z:
                 continue
             key = str(z["dataset"])
             sid = (str(z["region"]), str(z["traffic"]))
+            if keep is not None and (key, sid[0], sid[1]) not in keep:
+                skipped += 1
+                continue
             valid = np.asarray(z["valid"], bool)
             y = np.asarray(z["y_true_level"], float)
             e1 = np.abs(y - np.asarray(z["s1_level"], float))
@@ -121,6 +146,9 @@ def load(dump_root):
             Sk[i, idx] = s["shock"][0] & v
             ids.append(sid)
         out[key] = dict(E1=E1, E2=E2, mask=Mk, shock=Sk, ids=ids, axis=axis)
+    if keep is not None:
+        print(f"screen: {sum(len(d['ids']) for d in out.values())} series kept, "
+              f"{skipped} dump files skipped as outside the screened set")
     return out
 
 
@@ -142,19 +170,29 @@ def benefit(E1, E2, mask, weights=None):
     return b
 
 
-def statistics(per_net):
-    """Equal-network-weighted mean benefit and the positive fraction."""
-    means, pos, tot = [], 0, 0
+def statistics(per_net, agg="median"):
+    """Equal-network-weighted benefit and the positive fraction.
+
+    ``agg`` picks how series are summarised within a network before the four
+    networks are averaged. The manuscript quotes the equal-weight MEDIAN
+    (+3.99% for the global Delta-series contrast), because the per-series gain
+    distribution is right-skewed and a few large gains pull the mean up; the
+    mean of per-network means is +8.01% on the same series. Both are reported
+    so the bootstrap interval can be read against the figure the paper
+    actually states.
+    """
+    f = np.median if agg == "median" else np.mean
+    vals, pos, tot = [], 0, 0
     for b in per_net:
         ok = np.isfinite(b)
         if not ok.any():
             continue
-        means.append(float(np.mean(b[ok])))
+        vals.append(float(f(b[ok])))
         pos += int((b[ok] > 0).sum())
         tot += int(ok.sum())
-    if not means or tot == 0:
+    if not vals or tot == 0:
         return np.nan, np.nan
-    return float(np.mean(means)), pos / tot
+    return float(np.mean(vals)), pos / tot
 
 
 def block_weights(T, L, rng):
@@ -171,14 +209,14 @@ def block_weights(T, L, rng):
     return np.bincount(idx, minlength=T).astype(float)
 
 
-def run(data, blocks, reps, scope, seed):
+def run(data, blocks, reps, scope, seed, agg="median"):
     rng = np.random.default_rng(seed)
     obs_net = []
     for key in sorted(data):
         d = data[key]
         m = d["shock"] if scope == "shock" else d["mask"]
         obs_net.append(benefit(d["E1"], d["E2"], m))
-    obs_mean, obs_frac = statistics(obs_net)
+    obs_mean, obs_frac = statistics(obs_net, agg)
 
     rows = []
     for L in blocks:
@@ -190,7 +228,7 @@ def run(data, blocks, reps, scope, seed):
                 m = d["shock"] if scope == "shock" else d["mask"]
                 w = block_weights(m.shape[1], L, rng)
                 per_net.append(benefit(d["E1"], d["E2"], m, w))
-            mu, fr = statistics(per_net)
+            mu, fr = statistics(per_net, agg)
             bm.append(mu)
             bf.append(fr)
         bm = np.asarray(bm, float)
@@ -205,7 +243,7 @@ def run(data, blocks, reps, scope, seed):
         p_mean = 2 * min((bm <= 0).mean(), (bm >= 0).mean())
         p_frac = 2 * min((bf <= 0.5).mean(), (bf >= 0.5).mean())
         rows.append(dict(
-            scope=scope, block=L, reps=len(bm),
+            scope=scope, aggregator=agg, block=L, reps=len(bm),
             mean_benefit_pct=100 * obs_mean,
             mean_ci_lo=100 * float(np.percentile(bm, 2.5)),
             mean_ci_hi=100 * float(np.percentile(bm, 97.5)),
@@ -226,24 +264,44 @@ def main():
                          "be stated for the sweep, not for one value")
     ap.add_argument("--reps", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--tau", type=float, default=2.0)
+    ap.add_argument("--min-shocks", type=int, default=10)
+    ap.add_argument("--expect-series", type=int, default=84,
+                    help="the released screened count; a mismatch stops the "
+                         "run, because a statistic over the wrong population "
+                         "is not comparable to anything in the paper. Pass 0 "
+                         "to disable.")
+    ap.add_argument("--no-screen", action="store_true",
+                    help="use every series in the dump tree. For diagnostics "
+                         "only -- the paper's population is the screened one.")
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
     blocks = [int(v) for v in a.blocks.split(",")]
-    data = load(a.dumps)
+    keep = None if a.no_screen else screened_ids(a.tau, a.min_shocks)
+    data = load(a.dumps, keep)
     print("loaded: " + ", ".join(f"{k} {len(d['ids'])} series, "
                                  f"T={len(d['axis'])}"
                                  for k, d in sorted(data.items())))
+    n_series = sum(len(d["ids"]) for d in data.values())
+    if a.expect_series and not a.no_screen and n_series != a.expect_series:
+        raise SystemExit(
+            f"{n_series} series after screening, expected {a.expect_series}. "
+            f"Either the dump tree is incomplete or the screen moved; both "
+            f"make the statistic incomparable to the published one.")
 
     frames, per_series = [], []
     for scope in ("global", "shock"):
-        df, obs_net = run(data, blocks, a.reps, scope, a.seed)
-        frames.append(df)
-        for key, b in zip(sorted(data), obs_net):
-            for sid, v in zip(data[key]["ids"], b):
-                per_series.append(dict(dataset=key, region=sid[0],
-                                       traffic=sid[1], scope=scope,
-                                       benefit=float(v)))
+        for agg in ("median", "mean"):
+            df, obs_net = run(data, blocks, a.reps, scope, a.seed, agg)
+            frames.append(df)
+            if agg != "median":
+                continue
+            for key, b in zip(sorted(data), obs_net):
+                for sid, v in zip(data[key]["ids"], b):
+                    per_series.append(dict(dataset=key, region=sid[0],
+                                           traffic=sid[1], scope=scope,
+                                           benefit=float(v)))
 
     res = pd.concat(frames, ignore_index=True)
     res.to_csv(os.path.join(a.out, "bootstrap_summary.csv"), index=False)
@@ -262,8 +320,8 @@ def main():
     print("\n== temporally aligned block bootstrap "
           "(blocks of time, networks independent) ==")
     for _, r in res.iterrows():
-        print(f"  {r.scope:7s} L={int(r.block):3d}  "
-              f"mean {r.mean_benefit_pct:+6.2f}% "
+        print(f"  {r['scope']:7s} {r['aggregator']:6s} L={int(r.block):3d}  "
+              f"stat {r.mean_benefit_pct:+6.2f}% "
               f"[{r.mean_ci_lo:+6.2f},{r.mean_ci_hi:+6.2f}] p={r.mean_p:.4f}   "
               f"k/n {r.positive_fraction:.3f} "
               f"[{r.frac_ci_lo:.3f},{r.frac_ci_hi:.3f}] p={r.frac_p:.4f}")

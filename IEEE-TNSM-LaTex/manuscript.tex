@@ -1336,12 +1336,33 @@ $n_{\mathrm{eff}} = n^2 / \sum_{ij}\varphi_{ij}$ with negative correlations
 clipped to zero, gives $7.1$, $21.6$, $7.1$, and $5.2$ for Abilene, CESNET,
 G\'EANT, and KOSPO --- about $41$ independent series in place of $84$. Holding
 the observed proportion fixed and re-reading the sign test at that sample size
-gives $p = 0.117$ rather than $0.012$. Clipping biases $n_{\mathrm{eff}}$
-downward, so this is a conservative reading; nevertheless the pooled $p$-value
-overstates the evidence, and the network-level results above, not the pooled
-sign test, are what the claim rests on. A temporally aligned block bootstrap
-over all $84$ series would require per-observation errors, which the released
-artifacts store only for the four primary series.
+gives $p = 0.117$ rather than $0.012$.
+
+That correction is a bound, not a test, and clipping the negative correlations
+biases $n_{\mathrm{eff}}$ downward, so we also run the test the design actually
+calls for. Within each network the series are aligned on a common calendar and
+contiguous \emph{blocks of time} are resampled with replacement, so whatever
+dependence exists between series at the same moment travels inside the block
+instead of being destroyed by independent resampling; networks are resampled
+independently of one another, which is the only independence assumption
+retained. The resampling uses per-observation errors for all $84$ series, and
+reproduces the published equal-weight figure of $+3.99\%$ exactly from those
+errors --- a reproduction through a different code path from the one that
+produced it.
+
+The conclusion survives. Over block lengths from $1$ to $48$ observations the
+equal-weight median benefit stays at $+3.99\%$ with a percentile interval of
+$[+2.42, +5.29]$ and $p \le 0.0005$ at every length, and the fraction of series
+with a positive benefit stays at $0.643$ with an interval of
+$[0.560, 0.702]$, excluding $0.5$ throughout. The intervals widen with block
+length, as preserving dependence requires, but never approach zero. The
+$n_{\mathrm{eff}}$ reading was therefore too conservative: shared events do not
+overturn the global $\Delta$-series result. On the shock subset the same
+bootstrap gives $-1.33\%$ with intervals spanning zero at every block length
+($p = 0.40$ to $0.67$), consistent with the absence of a shock-region
+advantage reported throughout. We nevertheless continue to phrase the
+contribution against the network-level evidence, since four environments bound
+what any resampling of series can establish.
 
 \subsubsection{Absolute errors and the unit of replication}
 \label{sec:res-absolute}

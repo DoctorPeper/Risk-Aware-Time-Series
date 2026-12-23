@@ -84,7 +84,20 @@ def main():
     for key in keys:
         spec = resolve(key)
         scr = screen_series(spec, tau=a.tau, min_test_shocks=a.min_shocks)
-        inc = scr[scr.include] if "include" in scr else scr
+        # The screening column is ``Included`` (capital I), as
+        # src.datasets.screen_series writes it. An earlier version of this
+        # runner tested for a lowercase "include" and silently fell back to
+        # the UNSCREENED frame when it was absent, which dumped all 109
+        # series instead of the 84 that pass -- including series with zero
+        # shock targets, on which a shock-region statistic is meaningless.
+        # Fail loudly instead of guessing: a silent superset is worse than a
+        # crash, because it produces numbers that look fine.
+        if "Included" not in scr.columns:
+            raise SystemExit(
+                f"screen_series returned no 'Included' column for {key} "
+                f"(got {list(scr.columns)}). Refusing to dump an unscreened "
+                f"series set.")
+        inc = scr[scr["Included"]]
         if a.max_series:
             inc = inc.head(a.max_series)
         print(f"\n[{key}] {len(inc)} series", flush=True)

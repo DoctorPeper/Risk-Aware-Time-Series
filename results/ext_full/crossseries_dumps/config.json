@@ -1,0 +1,15 @@
+{
+  "stages": [
+    "S1",
+    "S2"
+  ],
+  "seeds": 5,
+  "tau": 2.0,
+  "min_shocks": 10,
+  "datasets": [
+    "kospo_daily",
+    "abilene_hourly",
+    "geant_hourly",
+    "cesnet_hourly"
+  ]
+}
