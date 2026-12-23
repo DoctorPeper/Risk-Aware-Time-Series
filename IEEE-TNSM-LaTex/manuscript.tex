@@ -105,12 +105,14 @@ shock-region accuracy; a crossed factorial finds no component interaction and
 no component benefit on the primary series. Heteroscedastic uncertainty ranks
 errors usefully but is worse than a constant variance under strictly proper
 scores during shocks, which outcome-conditioned selection does not explain. For
-asymmetric costs, the cost-optimal predictive quantile dominates
-uncertainty-conditioned shrinkage by a wide margin, and what remains of the
-latter's advantage is shown to be a directional bias reproduced by a rule that
-uses no uncertainty at all, indicating that decision-oriented value comes from
-the predictive distribution through a standard decision rule rather than from
-an additional inference stage.
+asymmetric costs, the cost-optimal predictive quantile beats
+uncertainty-conditioned shrinkage on all four networks by $30$ to $40\%$ at
+strong asymmetry, including when the shrinkage rule's parameters are selected
+on the asymmetric cost itself rather than on a symmetric criterion; what
+remains of its advantage is shown to be a directional bias reproduced by a rule
+that uses no uncertainty at all, indicating that decision-oriented value comes
+from the predictive distribution through a standard decision rule rather than
+from an additional inference stage.
 Multi-horizon evaluation further reveals non-monotonic behavior. These findings
 demonstrate that forecasting mechanisms should be selected according to
 forecasting conditions and operational objectives rather than assumed to
@@ -1803,15 +1805,61 @@ it reduces cost by $52.9\%$, $46.6\%$, $46.2\%$, and $20.7\%$ while $S_6$
 $+0.5\%$, and $+1.4\%$). Per-network costs for every rule and ratio are
 released with the result files.
 
+Two qualifications keep this from being stated more broadly than the evidence
+allows. The quantile's global advantage is a property of strong asymmetry: at
+$\kappa = 10$ it is decisive on all four networks, but at $\kappa = 5$ the
+pooled margin over $S_6$ is not significant ($-9.3\%$, $p = 0.35$) because
+G\'EANT and KOSPO favour $S_6$ there, and at $\kappa = 2$ the quantile is
+globally \emph{worse} ($+9.2\%$). On the shock subset, in contrast, it wins on
+all four networks at every ratio from 2 upward ($-9.1\%$, $-28.7\%$, $-43.1\%$
+at $\kappa = 2, 5, 10$). The claim this paper makes is therefore the narrower
+one: for rare-event decisions at any meaningful asymmetry, and for global
+decisions at strong asymmetry, the quantile is the better rule.
+
 The reason is visible in the controls. The best constant shrinkage stays near
 $0.64$ for every $\kappa$ from 1 to 10, so shrinkage simply does not respond to
 asymmetry: contracting the predicted change toward zero reduces its magnitude
-without displacing it in the direction the loss rewards. Selecting $\gamma$ and
-$\tau_\sigma$ on global MAE compounds this, since the selection criterion is
-symmetric while the objective is not. Notably, the one network on which $S_6$
-looks strongest, KOSPO at $-26$ to $-29\%$, is the network whose predictive
-distribution is worst calibrated, which weakens rather than supports the case
-for it.
+without displacing it in the direction the loss rewards. Notably, the one
+network on which $S_6$ looks strongest, KOSPO at $-26$ to $-29\%$, is the
+network whose predictive distribution is worst calibrated, which weakens rather
+than supports the case for it.
+
+\subsubsection{Selecting the risk parameters on the cost they target}
+\label{sec:res-costsel}
+The released $S_6$ chooses $(\gamma, \tau_\sigma)$ by minimising validation
+MAE and is then judged under an asymmetric cost. The criterion and the
+objective disagree, and a fair reading of $S_6$ requires removing that
+mismatch before concluding anything about the rule itself. We therefore repeat
+the selection with the asymmetric cost of~\eqref{eq:cost} as the validation
+criterion, at the ratio the test is scored at, on identical predictions.
+
+The criterion genuinely matters, which is not obvious in advance. Ranking all
+grid points by both criteria gives a Spearman correlation of exactly $1$ at
+$\kappa = 1$ --- where the cost reduces to MAE, so the two surfaces must
+coincide, which is the check that the implementation is right --- falling to
+$0.87$, $-0.73$, $0.73$, and $-0.46$ on Abilene, CESNET, G\'EANT, and KOSPO at
+$\kappa = 10$. On two networks the two criteria rank the grid in opposite
+directions, and the selected parameters differ accordingly.
+
+It buys very little. Against the released selection, cost-based selection
+reduces global cost by $0.64\%$ at $\kappa = 10$ ($p = 0.0018$) and by less at
+lower ratios, while on the shock subset it is significantly \emph{worse}
+($+0.46\%$, $p = 0.0024$). Widening the grid from the released $3 \times 3$ to
+$7 \times 6$ changes the selected values substantially but not the outcome:
+global $-0.80\%$, shock $+2.88\%$, the latter reaching $+11.0\%$ on KOSPO. The
+quantile's margin is unmoved by either the criterion or the grid --- at
+$\kappa = 10$ it is $-32.5\%$ global and $-42.0\%$ on shocks against the
+cost-selected $S_6$ on the released grid, and $-32.2\%$ and $-43.1\%$ on the
+wide one. A conclusion that shifts by less than a percentage point when the
+selection grid grows by a factor of nearly five is not a conclusion about the
+grid.
+
+The selected values themselves should not be quoted as optimal: on both grids
+the selection sits on a boundary in $70$--$100\%$ of cells, so it is reporting
+where the grid stopped rather than where the criterion would have gone. That
+is a reason to distrust the parameters, not the comparison, since every rule
+above is applied to the same predictions and the quantile uses no such
+parameters at all.
 
 \subsubsection{The residual benefit of $S_6$ is directional, not informational}
 \label{sec:res-direction}
@@ -1840,6 +1888,16 @@ Abilene, while lowering it by $7.4$, $3.1$, $3.8$, and $0.007$ on the
 predicted-increase subset. A constant shrinkage, which receives no uncertainty
 input whatsoever, reproduces the same signature (on KOSPO, $-49.3\%$ on
 decreases against $+35.7\%$ on increases).
+
+Selecting the risk parameters on the cost rather than on MAE
+(Section~\ref{sec:res-costsel}) does not weaken this; it strengthens it. With
+the cost-based selection at $\kappa = 10$, $S_6$ is worse on predicted
+increases on all four networks ($+2.8$, $+3.4$, $+2.8$, $+3.8\%$ on the
+released grid; $+2.1$, $+4.2$, $+5.6$, $+8.8\%$ on the wide one) and the
+predicted-decrease subset accounts for $111$--$219\%$ of the total change
+rather than the $118\%$ it accounts for under MAE selection. Giving the rule
+the criterion it was entitled to makes its benefit \emph{more} directional, not
+less.
 
 The quantile rule behaves differently in exactly the way its derivation
 predicts: at $\kappa = 10$ it improves \emph{both} subsets on every network
@@ -2032,19 +2090,26 @@ significant, so the components should be credited only with what the
 84-series evidence supports.
 
 The decision-oriented result is the clearest. Uncertainty-conditioned
-shrinkage reduces asymmetric cost relative to the mean forecast, but it is
-dominated on every network by the cost-optimal quantile of the same predictive
-distribution, and it is more expensive than doing nothing on the shock subset.
-Nor is the residual reduction informational: splitting by the sign of the
-predicted change shows that the predicted-decrease subset accounts for all of
-it and more, while the predicted-increase subset is uniformly worse, and a
+shrinkage reduces asymmetric cost relative to the mean forecast, but on the
+shock subset it is more expensive than doing nothing, and it is beaten on all
+four networks by the cost-optimal quantile of the same predictive distribution
+--- at every asymmetry from 2:1 upward on the shock subset, and at 10:1
+globally. This survives giving the rule its fairest hearing: selecting its
+parameters on the asymmetric cost itself, rather than on MAE, buys under one
+percent globally and is significantly worse on shocks, and widening the
+selection grid fivefold moves the quantile's margin by less than a percentage
+point. Nor is the residual reduction informational: splitting by the sign of
+the predicted change shows that the predicted-decrease subset accounts for all
+of it and more, while the predicted-increase subset is uniformly worse, and a
 constant shrinkage receiving no uncertainty input reproduces the same pattern.
 Conservatism that contracts a forecast toward no change raises forecasts where
 a decrease is predicted and lowers them where an increase is; that is a
-directional bias, not a response to cost asymmetry. A quantile responds to the
-asymmetry itself, and improves both directions on every network. Decision-oriented value therefore comes from a
-calibrated predictive distribution read through a standard decision rule, not
-from an additional inference stage. These results distinguish global accuracy,
+directional bias, not a response to cost asymmetry, and cost-based selection
+makes it more directional rather than less. A quantile responds to the
+asymmetry itself, and improves both directions on every network.
+Decision-oriented value therefore comes from a calibrated predictive
+distribution read through a standard decision rule, not from an additional
+inference stage. These results distinguish global accuracy,
 rare-event accuracy, uncertainty quality, and decision utility as separate
 forecasting objectives.
 
