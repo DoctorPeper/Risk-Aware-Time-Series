@@ -1,0 +1,225 @@
+dataset,scope,ratio,method,mean,std
+abilene_hourly,global,1,S5 plain,0.14344107491894004,0.0027488997861206893
+abilene_hourly,global,1,S6 risk-conditioned,0.14532621615335342,0.0029403126701364963
+abilene_hourly,global,1,conditional quantile,0.14344107491894004,0.0027488997861206893
+abilene_hourly,global,1,persistence,0.1717052591546134,0.0
+abilene_hourly,global,1,shrinkage (LOSO),0.14344107491894004,0.0027488997861206893
+abilene_hourly,global,1,shrinkage (oracle),0.1433362289990511,0.002736313257732744
+abilene_hourly,global,1,shuffled sigma,0.14453873093176556,0.0025838868014114525
+abilene_hourly,global,2,S5 plain,0.2137050950070639,0.0067610982684233895
+abilene_hourly,global,2,S6 risk-conditioned,0.21438662966584693,0.006712199001294456
+abilene_hourly,global,2,conditional quantile,0.1997606183570793,0.003941165344075261
+abilene_hourly,global,2,persistence,0.2585964941009975,0.0
+abilene_hourly,global,2,shrinkage (LOSO),0.2137050950070639,0.0067610982684233895
+abilene_hourly,global,2,shrinkage (oracle),0.2136105508755905,0.006739359311964984
+abilene_hourly,global,2,shuffled sigma,0.2155235913460305,0.006405522491773447
+abilene_hourly,global,5,S5 plain,0.4244971552714355,0.019774768237232097
+abilene_hourly,global,5,S6 risk-conditioned,0.42156787020332753,0.019345021210500087
+abilene_hourly,global,5,conditional quantile,0.2887805622394476,0.0066916615505698395
+abilene_hourly,global,5,persistence,0.5192701989401496,0.0
+abilene_hourly,global,5,shrinkage (LOSO),0.4244971552714355,0.019774768237232097
+abilene_hourly,global,5,shrinkage (oracle),0.42435970628493747,0.019657895034342378
+abilene_hourly,global,5,shuffled sigma,0.42848350622127374,0.018589130070147147
+abilene_hourly,global,10,S5 plain,0.7758172557120548,0.041666851410079433
+abilene_hourly,global,10,S6 risk-conditioned,0.7668699377657953,0.04069433902025153
+abilene_hourly,global,10,conditional quantile,0.3665181708316225,0.008813693799834469
+abilene_hourly,global,10,persistence,0.9537263736720696,0.0
+abilene_hourly,global,10,shrinkage (LOSO),0.7758172557120548,0.041666851410079433
+abilene_hourly,global,10,shrinkage (oracle),0.7755751284852105,0.04139546529078908
+abilene_hourly,global,10,shuffled sigma,0.7834415196599691,0.03921315143666515
+abilene_hourly,shock,1,S5 plain,0.4907188114014368,0.021161970661690288
+abilene_hourly,shock,1,S6 risk-conditioned,0.5225558541412806,0.02311297211925354
+abilene_hourly,shock,1,conditional quantile,0.4907188114014368,0.021161970661690288
+abilene_hourly,shock,1,persistence,0.67408350065625,0.0
+abilene_hourly,shock,1,shrinkage (LOSO),0.4907188114014368,0.021161970661690288
+abilene_hourly,shock,1,shrinkage (oracle),0.4907188114014368,0.021161970661690288
+abilene_hourly,shock,1,shuffled sigma,0.5194759695223601,0.01971474488774675
+abilene_hourly,shock,2,S5 plain,0.7645753018643461,0.04155304889690897
+abilene_hourly,shock,2,S6 risk-conditioned,0.803086823399511,0.0417319963437656
+abilene_hourly,shock,2,conditional quantile,0.6887069260437727,0.03755594397592863
+abilene_hourly,shock,2,persistence,1.07821518465625,0.0
+abilene_hourly,shock,2,shrinkage (LOSO),0.7645753018643461,0.04155304889690897
+abilene_hourly,shock,2,shrinkage (oracle),0.7645753018643461,0.04155304889690897
+abilene_hourly,shock,2,shuffled sigma,0.8137362426341355,0.0363660603309985
+abilene_hourly,shock,5,S5 plain,1.586144773253074,0.1040606272334878
+abilene_hourly,shock,5,S6 risk-conditioned,1.6446797311742025,0.10195820508372068
+abilene_hourly,shock,5,conditional quantile,1.007302054301843,0.06686239310617466
+abilene_hourly,shock,5,persistence,2.2906102366562497,0.0
+abilene_hourly,shock,5,shrinkage (LOSO),1.586144773253074,0.1040606272334878
+abilene_hourly,shock,5,shrinkage (oracle),1.586144773253074,0.1040606272334878
+abilene_hourly,shock,5,shuffled sigma,1.696234228487898,0.08895657295093615
+abilene_hourly,shock,10,S5 plain,2.9554272255676204,0.2086866952510156
+abilene_hourly,shock,10,S6 risk-conditioned,3.047334577465355,0.20394007826485996
+abilene_hourly,shock,10,conditional quantile,1.3897735345687092,0.08719894809359324
+abilene_hourly,shock,10,persistence,4.3112686566562495,0.0
+abilene_hourly,shock,10,shrinkage (LOSO),2.9554272255676204,0.2086866952510156
+abilene_hourly,shock,10,shrinkage (oracle),2.9554272255676204,0.2086866952510156
+abilene_hourly,shock,10,shuffled sigma,3.168817184436459,0.17768278434175644
+cesnet_hourly,global,1,S5 plain,16.41953213272092,0.2904006572006738
+cesnet_hourly,global,1,S6 risk-conditioned,16.74610022331951,0.2483893071626431
+cesnet_hourly,global,1,conditional quantile,16.41953213272092,0.2904006572006738
+cesnet_hourly,global,1,persistence,18.941280832539952,0.0
+cesnet_hourly,global,1,shrinkage (LOSO),16.41953213272092,0.2904006572006738
+cesnet_hourly,global,1,shrinkage (oracle),16.408007595740496,0.26843415545049293
+cesnet_hourly,global,1,shuffled sigma,16.52475360802587,0.24385349112032878
+cesnet_hourly,global,2,S5 plain,23.73265629956271,0.2619038655472724
+cesnet_hourly,global,2,S6 risk-conditioned,23.786601893752525,0.24934028492723806
+cesnet_hourly,global,2,conditional quantile,24.95419452339261,0.4926672139267739
+cesnet_hourly,global,2,persistence,28.419772033744586,0.0
+cesnet_hourly,global,2,shrinkage (LOSO),23.73265629956271,0.2619038655472724
+cesnet_hourly,global,2,shrinkage (oracle),23.73265629956271,0.2619038655472724
+cesnet_hourly,global,2,shuffled sigma,23.991484172671115,0.24575577356802009
+cesnet_hourly,global,5,S5 plain,45.67202880008807,1.8246256615014127
+cesnet_hourly,global,5,S6 risk-conditioned,44.90810690505157,1.6653460174815737
+cesnet_hourly,global,5,conditional quantile,38.410599165504195,0.6152290629102029
+cesnet_hourly,global,5,persistence,56.85524563735847,0.0
+cesnet_hourly,global,5,shrinkage (LOSO),45.67202880008807,1.8246256615014127
+cesnet_hourly,global,5,shrinkage (oracle),45.67202880008807,1.8246256615014127
+cesnet_hourly,global,5,shuffled sigma,46.386977383228654,1.647254307524539
+cesnet_hourly,global,10,S5 plain,82.23764963429701,4.4485923304854
+cesnet_hourly,global,10,S6 risk-conditioned,80.11061525721665,4.040380917867008
+cesnet_hourly,global,10,conditional quantile,49.01460589867601,0.586463646585433
+cesnet_hourly,global,10,persistence,104.24770164338165,0.0
+cesnet_hourly,global,10,shrinkage (LOSO),82.23764963429701,4.4485923304854
+cesnet_hourly,global,10,shrinkage (oracle),82.23764963429701,4.4485923304854
+cesnet_hourly,global,10,shuffled sigma,83.70602964413686,3.983168918726943
+cesnet_hourly,shock,1,S5 plain,85.11407979822478,0.8273430831885372
+cesnet_hourly,shock,1,S6 risk-conditioned,97.40456060089788,0.5657071997959529
+cesnet_hourly,shock,1,conditional quantile,85.11407979822478,0.8273430831885372
+cesnet_hourly,shock,1,persistence,102.78363716313513,0.0
+cesnet_hourly,shock,1,shrinkage (LOSO),85.11407979822478,0.8273430831885372
+cesnet_hourly,shock,1,shrinkage (oracle),85.11407979822478,0.8273430831885372
+cesnet_hourly,shock,1,shuffled sigma,95.4403370422317,0.853574068505312
+cesnet_hourly,shock,2,S5 plain,141.0092933397773,0.9716821104422404
+cesnet_hourly,shock,2,S6 risk-conditioned,148.77460477377923,0.8589700705951364
+cesnet_hourly,shock,2,conditional quantile,134.74051449796733,1.0197989704706643
+cesnet_hourly,shock,2,persistence,155.68215839732432,0.0
+cesnet_hourly,shock,2,shrinkage (LOSO),141.0092933397773,0.9716821104422404
+cesnet_hourly,shock,2,shrinkage (oracle),141.0092933397773,0.9716821104422404
+cesnet_hourly,shock,2,shuffled sigma,149.52680052797263,0.7966580141957893
+cesnet_hourly,shock,5,S5 plain,308.6949339644348,2.2012710291013233
+cesnet_hourly,shock,5,S6 risk-conditioned,302.8847372924232,2.2427369932629277
+cesnet_hourly,shock,5,conditional quantile,225.09694197031422,6.839762412187979
+cesnet_hourly,shock,5,persistence,314.37772209989186,0.0
+cesnet_hourly,shock,5,shrinkage (LOSO),308.6949339644348,2.2012710291013233
+cesnet_hourly,shock,5,shrinkage (oracle),308.62429041333826,2.107840911581477
+cesnet_hourly,shock,5,shuffled sigma,311.6444498379452,1.3545197518173722
+cesnet_hourly,shock,10,S5 plain,588.1710016721975,4.664336906577712
+cesnet_hourly,shock,10,S6 risk-conditioned,559.7349581568299,4.723559881279942
+cesnet_hourly,shock,10,conditional quantile,314.2095287638921,21.363355289278932
+cesnet_hourly,shock,10,persistence,578.8703282708378,0.0
+cesnet_hourly,shock,10,shrinkage (LOSO),578.8703282708378,0.0
+cesnet_hourly,shock,10,shrinkage (oracle),578.8703282708378,0.0
+cesnet_hourly,shock,10,shuffled sigma,582.4813216170379,1.7306516519030104
+geant_hourly,global,1,S5 plain,38.39201939855596,0.6844594288294936
+geant_hourly,global,1,S6 risk-conditioned,37.77586817678535,0.43687294718203673
+geant_hourly,global,1,conditional quantile,38.39201939855596,0.6844594288294936
+geant_hourly,global,1,persistence,37.345854088177575,0.0
+geant_hourly,global,1,shrinkage (LOSO),37.128065580108576,0.12252174857327416
+geant_hourly,global,1,shrinkage (oracle),37.11048295933486,0.12518836628655086
+geant_hourly,global,1,shuffled sigma,37.967821503775326,0.42142086644004745
+geant_hourly,global,2,S5 plain,58.20368098477513,2.389148163717196
+geant_hourly,global,2,S6 risk-conditioned,57.20302717971591,1.887045734725911
+geant_hourly,global,2,conditional quantile,67.03854362259455,3.9275791430093077
+geant_hourly,global,2,persistence,55.608200365121505,0.0
+geant_hourly,global,2,shrinkage (LOSO),55.52021945502427,0.22870173745156064
+geant_hourly,global,2,shrinkage (oracle),55.39559363962003,0.201948261910839
+geant_hourly,global,2,shuffled sigma,57.381178335585034,1.7420930693704513
+geant_hourly,global,5,S5 plain,117.6386657434327,7.862628583469611
+geant_hourly,global,5,S6 risk-conditioned,115.48450418850761,6.540899079760777
+geant_hourly,global,5,conditional quantile,117.16600387778726,9.08267319888779
+geant_hourly,global,5,persistence,110.39523919595328,0.0
+geant_hourly,global,5,shrinkage (LOSO),110.55412042397015,0.4014304511076981
+geant_hourly,global,5,shrinkage (oracle),109.91178805300535,0.662837794922468
+geant_hourly,global,5,shuffled sigma,115.61206296377686,6.0491898605588545
+geant_hourly,global,10,S5 plain,216.69697367452858,17.02909223428534
+geant_hourly,global,10,S6 risk-conditioned,212.62029920316044,14.32461588578482
+geant_hourly,global,10,conditional quantile,159.69228733706467,11.392395748954723
+geant_hourly,global,10,persistence,201.7069705806729,0.0
+geant_hourly,global,10,shrinkage (LOSO),201.96758955806416,0.4248195385139759
+geant_hourly,global,10,shrinkage (oracle),200.71858648427101,1.5306842182085014
+geant_hourly,global,10,shuffled sigma,212.6734961840406,13.253946903569704
+geant_hourly,shock,1,S5 plain,270.6691732146163,1.555045274753544
+geant_hourly,shock,1,S6 risk-conditioned,272.4407669761542,1.361592184368229
+geant_hourly,shock,1,conditional quantile,270.6691732146163,1.555045274753544
+geant_hourly,shock,1,persistence,273.3662406078,0.0
+geant_hourly,shock,1,shrinkage (LOSO),270.6691732146163,1.555045274753544
+geant_hourly,shock,1,shrinkage (oracle),270.6691732146163,1.555045274753544
+geant_hourly,shock,1,shuffled sigma,271.2557784965916,1.095505917651433
+geant_hourly,shock,2,S5 plain,445.18410983201966,3.144534839193347
+geant_hourly,shock,2,S6 risk-conditioned,447.72935878354855,2.8269195993576974
+geant_hourly,shock,2,conditional quantile,404.9174644272039,3.6597772452743307
+geant_hourly,shock,2,persistence,448.45493369039997,0.0
+geant_hourly,shock,2,shrinkage (LOSO),445.18410983201966,3.144534839193347
+geant_hourly,shock,2,shrinkage (oracle),444.9874291338632,2.836693501218402
+geant_hourly,shock,2,shuffled sigma,445.8342901431976,2.2966072225037077
+geant_hourly,shock,5,S5 plain,968.7289196842299,8.493177029949205
+geant_hourly,shock,5,S6 risk-conditioned,973.5951342057317,7.489307824558575
+geant_hourly,shock,5,conditional quantile,676.847352316676,16.048799980119114
+geant_hourly,shock,5,persistence,973.7210129381999,0.0
+geant_hourly,shock,5,shrinkage (LOSO),968.7289196842299,8.493177029949205
+geant_hourly,shock,5,shrinkage (oracle),967.2376097803697,6.480205450369294
+geant_hourly,shock,5,shuffled sigma,969.6878047003386,6.29505198411289
+geant_hourly,shock,10,S5 plain,1841.3036027712467,17.56885039250331
+geant_hourly,shock,10,S6 risk-conditioned,1850.0380932427038,15.336414398183189
+geant_hourly,shock,10,conditional quantile,990.8250199954493,42.79947661680068
+geant_hourly,shock,10,persistence,1849.1644783511997,0.0
+geant_hourly,shock,10,shrinkage (LOSO),1841.3036027712467,17.56885039250331
+geant_hourly,shock,10,shrinkage (oracle),1837.490283224309,12.688326340621929
+geant_hourly,shock,10,shuffled sigma,1842.8127024412638,13.107325368904005
+kospo_daily,global,1,S5 plain,80.83032948551497,1.6008322895592084
+kospo_daily,global,1,S6 risk-conditioned,70.17903516943196,1.1865571117580165
+kospo_daily,global,1,conditional quantile,80.83032948551497,1.6008322895592084
+kospo_daily,global,1,persistence,74.608,0.0
+kospo_daily,global,1,shrinkage (LOSO),72.90283376611552,0.3746668861004015
+kospo_daily,global,1,shrinkage (oracle),72.85228598274232,0.4119831459956217
+kospo_daily,global,1,shuffled sigma,78.44971092477279,1.3281066243645292
+kospo_daily,global,2,S5 plain,120.41950208901247,2.776236932822471
+kospo_daily,global,2,S6 risk-conditioned,96.63996272704671,1.0209104468560906
+kospo_daily,global,2,conditional quantile,116.98821426888625,4.357133516125924
+kospo_daily,global,2,persistence,112.82533333333336,0.0
+kospo_daily,global,2,shrinkage (LOSO),109.74648964538576,0.9559026322447101
+kospo_daily,global,2,shrinkage (oracle),109.5706949423953,0.825817343715441
+kospo_daily,global,2,shuffled sigma,117.12025938095478,2.277325635233101
+kospo_daily,global,5,S5 plain,239.18701989950495,7.082483709347924
+kospo_daily,global,5,S6 risk-conditioned,176.022745399891,2.91746355580817
+kospo_daily,global,5,conditional quantile,185.1007793681876,3.4619505818972005
+kospo_daily,global,5,persistence,227.47733333333335,0.0
+kospo_daily,global,5,shrinkage (LOSO),219.8649430477842,2.691494053246145
+kospo_daily,global,5,shrinkage (oracle),219.59594234123392,2.3487567184619667
+kospo_daily,global,5,shuffled sigma,233.39483427235876,5.928778457411512
+kospo_daily,global,10,S5 plain,437.13288291699257,14.52527867355777
+kospo_daily,global,10,S6 risk-conditioned,308.32738318796476,7.036680132274722
+kospo_daily,global,10,conditional quantile,256.69359043938323,5.138359362244856
+kospo_daily,global,10,persistence,418.564,0.0
+kospo_daily,global,10,shrinkage (LOSO),403.44840082809776,5.590758192361579
+kospo_daily,global,10,shrinkage (oracle),402.89550254927326,5.027797039815097
+kospo_daily,global,10,shuffled sigma,426.5750433839001,12.01166243456412
+kospo_daily,shock,1,S5 plain,376.7946522331239,3.1779985175559373
+kospo_daily,shock,1,S6 risk-conditioned,401.84595084095014,4.159366796684294
+kospo_daily,shock,1,conditional quantile,376.7946522331239,3.1779985175559373
+kospo_daily,shock,1,persistence,451.4840000000001,0.0
+kospo_daily,shock,1,shrinkage (LOSO),376.7946522331239,3.1779985175559373
+kospo_daily,shock,1,shrinkage (oracle),376.7946522331239,3.1779985175559373
+kospo_daily,shock,1,shuffled sigma,390.86513872398126,1.9527337020807671
+kospo_daily,shock,2,S5 plain,559.0524497795107,5.8016556593356965
+kospo_daily,shock,2,S6 risk-conditioned,584.4076367769243,5.302002531417471
+kospo_daily,shock,2,conditional quantile,544.2655323944093,5.6796987733292985
+kospo_daily,shock,2,persistence,695.8760000000002,0.0
+kospo_daily,shock,2,shrinkage (LOSO),559.0524497795107,5.8016556593356965
+kospo_daily,shock,2,shrinkage (oracle),559.0524497795107,5.8016556593356965
+kospo_daily,shock,2,shuffled sigma,585.8358402167153,3.429775325346195
+kospo_daily,shock,5,S5 plain,1105.825842418671,14.174011575307135
+kospo_daily,shock,5,S6 risk-conditioned,1132.0926945848469,14.921710873352803
+kospo_daily,shock,5,conditional quantile,978.5991058082585,15.581501314536897
+kospo_daily,shock,5,persistence,1429.0520000000004,0.0
+kospo_daily,shock,5,shrinkage (LOSO),1105.825842418671,14.174011575307135
+kospo_daily,shock,5,shrinkage (oracle),1105.825842418671,14.174011575307135
+kospo_daily,shock,5,shuffled sigma,1169.1031616217251,8.86146557678628
+kospo_daily,shock,10,S5 plain,2017.114830150605,28.311203520072844
+kospo_daily,shock,10,S6 risk-conditioned,2044.9011242647182,32.973922896340945
+kospo_daily,shock,10,conditional quantile,1598.9505651969916,35.18356223685314
+kospo_daily,shock,10,persistence,2651.012000000001,0.0
+kospo_daily,shock,10,shrinkage (LOSO),2017.114830150605,28.311203520072844
+kospo_daily,shock,10,shrinkage (oracle),2017.114830150605,28.311203520072844
+kospo_daily,shock,10,shuffled sigma,2144.4079939104136,21.222708271106494

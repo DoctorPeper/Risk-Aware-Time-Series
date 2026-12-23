@@ -1,0 +1,17 @@
+pairing,dataset,n,spearman_rho,p
+development-period headroom -> test-period Delta benefit  [INDEPENDENT],abilene_hourly,9,0.4666666666666666,0.2053863511058121
+development-period headroom -> test-period Delta benefit  [INDEPENDENT],cesnet_hourly,58,0.0698575779015042,0.602314262969863
+development-period headroom -> test-period Delta benefit  [INDEPENDENT],geant_hourly,10,0.6606060606060605,0.03758837757140934
+development-period headroom -> test-period Delta benefit  [INDEPENDENT],kospo_daily,7,-0.21428571428571433,0.6445115810207203
+test-period headroom -> test-period Delta benefit  [shared baseline],abilene_hourly,9,0.3666666666666667,0.3317398014330152
+test-period headroom -> test-period Delta benefit  [shared baseline],cesnet_hourly,58,-0.1871789350641361,0.159442089295074
+test-period headroom -> test-period Delta benefit  [shared baseline],geant_hourly,10,0.9151515151515152,0.00020447240614883226
+test-period headroom -> test-period Delta benefit  [shared baseline],kospo_daily,7,0.6785714285714287,0.09375025395983135
+development-period headroom -> test-period headroom,abilene_hourly,9,0.38333333333333336,0.3084952723803716
+development-period headroom -> test-period headroom,cesnet_hourly,58,0.19757605586145377,0.1371106427882992
+development-period headroom -> test-period headroom,geant_hourly,10,0.6969696969696969,0.02509667588225185
+development-period headroom -> test-period headroom,kospo_daily,7,-0.7142857142857144,0.07134356146753766
+development-period benefit -> test-period benefit,abilene_hourly,9,0.26666666666666666,0.48792227483870076
+development-period benefit -> test-period benefit,cesnet_hourly,58,0.4796517887354271,0.00013912738235697208
+development-period benefit -> test-period benefit,geant_hourly,10,0.6363636363636362,0.04791172612997544
+development-period benefit -> test-period benefit,kospo_daily,7,-0.07142857142857144,0.879048193148154

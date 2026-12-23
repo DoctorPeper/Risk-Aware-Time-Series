@@ -107,3 +107,19 @@ dataset/cesnet_extract/
 *.synctex.gz
 *.toc
 *.log
+
+# =====================================================================
+#  COPYRIGHTED THIRD-PARTY MATERIAL -- never commit
+# =====================================================================
+# Publisher PDFs of the cited works, kept locally for writing. They are
+# other people's copyright: publishing them in a public repository would
+# infringe it, and nothing in the paper depends on them.
+ref/
+
+# Office lock files written while a document is open in Word/PowerPoint.
+~$*
+
+# The canonical copies of the submission deliverables live in response/
+# and IEEE-TNSM-LaTex_fix/; a stray copy at the repository root is a
+# duplicate that will drift out of step with them.
+/Response_to_Reviewers.docx

@@ -1,0 +1,5 @@
+pairing,predictor,outcome,n_series,n_groups,pooled_rho,pooled_p,within_rho,within_p,between_rho
+development-period headroom -> test-period Delta benefit  [INDEPENDENT],Val headroom (MASE-1),Delta gain (%),84,4,0.2067631872025919,0.05915123389269698,0.20961830515338664,0.055656441476901485,0.0
+test-period headroom -> test-period Delta benefit  [shared baseline],S1 headroom (MASE-1),Delta gain (%),84,4,0.2202693125442948,0.044077495594410966,0.44799028044952927,1.9276255918901952e-05,1.0
+development-period headroom -> test-period headroom,Val headroom (MASE-1),S1 headroom (MASE-1),84,4,0.3382808545104789,0.0016479885770644548,0.3349600080996254,0.001842856639469782,0.0
+development-period benefit -> test-period benefit,Val Delta gain (%),Delta gain (%),84,4,0.5149336843171003,5.40276058519661e-07,0.4162802470385744,8.201428240804631e-05,0.0
