@@ -551,7 +551,7 @@ optimizer altogether, so neither the collapse of~\eqref{eq:alpha-grad} nor the
 unbounded growth it loses when the base loss may be negative can occur, and the
 weighting means the same thing under point and likelihood training. Where the
 learned parameterization is reported, it is reported as the released
-configuration and labeled as such, not as a mechanism we recommend.
+configuration and labelled as such, not as a mechanism we recommend.
 
 \subsubsection{Auxiliary Shock-Risk Estimation}
 Configuration $S_4$ adds an auxiliary shock-probability head to the shared GRU
@@ -1417,7 +1417,7 @@ model in $34$ of $40$ network--seed cells
 indistinguishable ($19$ of $40$, $p = 0.87$); on the shock subset both scores
 reject it in $0$ of $40$ cells ($p = 1.8 \times 10^{-12}$). The constant
 reference is fitted on the evaluation subset itself, so the shock-region result
-is not explained by outcome-conditioned selection --- the defense that coverage
+is not explained by outcome-conditioned selection --- the defence that coverage
 alone would invite. Section~S-IV of the supplementary material gives the
 per-network scores, the interval widths, and the comparison against an
 unweighted ($\alpha = 0$) variant, which the learned weighting beats on all
@@ -1426,7 +1426,7 @@ everywhere.
 
 \subsubsection{Sensitivity to the shock threshold}
 Study~3 regenerates the labels at each $\tau$ and retrains every
-shock-dependent configuration, so this is not a post-hoc relabeling of one set
+shock-dependent configuration, so this is not a post-hoc relabelling of one set
 of fits. Both the magnitude and the direction of the shock-region changes move
 with the network and the threshold, which is itself the finding: the
 shock-aware effects above are properties of the adopted shock definition rather
@@ -1473,7 +1473,7 @@ Two qualifications keep this from being stated more broadly than the evidence
 allows. The quantile's global advantage is a property of strong asymmetry: at
 $\kappa = 10$ it is decisive on all four networks, but at $\kappa = 5$ the
 pooled margin over $S_6$ is not significant ($-9.3\%$, $p = 0.35$) because
-G\'EANT and KOSPO favor $S_6$ there, and at $\kappa = 2$ the quantile is
+G\'EANT and KOSPO favour $S_6$ there, and at $\kappa = 2$ the quantile is
 globally \emph{worse} ($+9.2\%$). On the shock subset, in contrast, it wins on
 all four networks at every ratio from 2 upward ($-9.1\%$, $-28.7\%$, $-43.1\%$
 at $\kappa = 2, 5, 10$). The claim this paper makes is therefore the narrower
@@ -1970,6 +1970,12 @@ comprehensive evaluation,'' \emph{Proc. VLDB Endow.}, vol.~15, pp.~1779--1797,
   {\vskip \@IEEEBIOskipN}
   {\typeout{IEEEtran biography skip: patched}}
   {\typeout{** IEEEtran biography skip: PATCH FAILED **}}
+% With the stretch gone, what is left is the nominal gap, 4\baselineskip.
+% Halve it. The macro is redefined rather than the \vskip patched again
+% because IEEEtran also uses it to decide whether a biography still fits in
+% the current column (IEEEtran.cls l.5993); changing only the skip would make
+% that test disagree with the space actually inserted.
+\def\@IEEEBIOskipN{2\baselineskip}
 \makeatother
 \raggedbottom
 
