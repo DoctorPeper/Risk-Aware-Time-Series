@@ -56,8 +56,8 @@
 %DIF CFONT PREAMBLE %DIF PREAMBLE
 \RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
 \DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf} %DIF PREAMBLE
-\providecommand{\DIFadd}[1]{{\protect\color{blue} \sf #1}} %DIF PREAMBLE
-\providecommand{\DIFdel}[1]{{\protect\color{red} \scriptsize #1}} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{} %DIF PREAMBLE
 %DIF SAFE PREAMBLE %DIF PREAMBLE
 \providecommand{\DIFaddbegin}{} %DIF PREAMBLE
 \providecommand{\DIFaddend}{} %DIF PREAMBLE
@@ -170,13 +170,12 @@ Advancement of Technology (KIAT).}%
 
 \begin{center}
 \fbox{\parbox{0.92\columnwidth}{\footnotesize
-\textbf{Marked copy.} This version shows the changes made in response to the
-reviews, relative to the originally submitted manuscript. Text
-{\color{blue}\sf added in this revision appears in blue sans serif} and text
-{\color{red}\scriptsize removed appears in red}. Tables and figures are marked
-as whole blocks rather than cell by cell. A clean version without markup is
-submitted alongside this one, together with the supplementary material and the
-point-by-point response.}}
+\textbf{Marked copy.} Text {\color{blue}added or changed in this revision is
+shown in blue}; the rest is unchanged from the originally submitted
+manuscript. Passages that were removed are not displayed here --- they are
+described in the point-by-point response. Tables and figures are marked as
+whole blocks rather than cell by cell. A clean version without markup is
+submitted alongside this one, together with the supplementary material.}}
 \end{center}
 
 \begin{abstract}
@@ -323,7 +322,6 @@ loss.
 related work, methodology and
 evaluation design, experimental setup, results, and conclusions.
 }%DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend % =====================================================================
 \section{Related Work}
@@ -428,7 +426,6 @@ superiority\DIFdelbegin \DIFdel{of a forecasting configuration}\DIFdelend , but 
 %DIFDELCMD < \end{minipage}
 %DIFDELCMD < \end{table*}
 %DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend % =====================================================================
 \section{Methodology and Evaluation Design}
@@ -1243,7 +1240,6 @@ model fitting nor }\DIFaddend preprocessing, shock-definition, hyperparameter \D
 configuration }\DIFdelend \DIFaddbegin \DIFadd{, and paired }\DIFaddend comparisons use identical
 \DIFdelbegin \DIFdel{chronological }\DIFdelend partitions, contamination masks \DIFdelbegin \DIFdel{, }\DIFdelend and test observations at each \DIFdelbegin \DIFdel{input-window length.
 }%DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdel{Experiments are implemented }\DIFdelend \DIFaddbegin \DIFadd{window length.
 The implementation is }\DIFaddend in Python and \DIFdelbegin \DIFdel{executed }\DIFdelend \DIFaddbegin \DIFadd{runs }\DIFaddend on a single NVIDIA GeForce RTX 5070 Ti
@@ -1309,7 +1305,6 @@ benefit. Model configurations are summarized in Table~\DIFdelbegin \DIFdel{III}\
 %DIFDELCMD < \end{tabular}
 %DIFDELCMD < \end{table*}
 %DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend The cumulative configurations retain the GRU backbone. $S_1$--$S_3$ use a
 single regression head, whereas $S_4$--$S_6$ use outputs for the conditional
@@ -1381,31 +1376,26 @@ heteroscedastic model merely for being tuned on the outcome.
 \subsection{Evaluation Scenarios}
 The evaluation consists of five complementary studies\DIFdelbegin \DIFdel{:
 }%DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend \DIFaddbegin \DIFadd{.
 }\DIFaddend \emph{Study 1\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Cross-Network Evaluation\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Evaluates }\DIFdelend \DIFaddbegin \DIFadd{, covers }\DIFaddend the level-to-$\Delta$
 transition and \DIFaddbegin \DIFadd{the }\DIFaddend cumulative $S_1$--$S_6$ configurations across the four
 \DIFdelbegin \DIFdel{network
 environments. }%DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend \DIFaddbegin \DIFadd{environments. }\DIFaddend \emph{Study 2\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Conditional Benefit and Heterogeneity\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Examines }\DIFdelend \DIFaddbegin \DIFadd{, examines
 }\DIFaddend the association between forecasting headroom and $\Delta$-series benefit across
 \DIFdelbegin \DIFdel{traffic }\DIFdelend series, networks \DIFdelbegin \DIFdel{, and forecasting architectures. }%DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend \DIFaddbegin \DIFadd{and architectures. }\DIFaddend \emph{Study 3\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Shock-Threshold
 Sensitivity\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Retrains }\DIFdelend \DIFaddbegin \DIFadd{, retrains the }\DIFaddend shock-dependent configurations \DIFdelbegin \DIFdel{for each shock thresholdto evaluate sensitivity }\DIFdelend \DIFaddbegin \DIFadd{at each threshold, so
 sensitivity is measured }\DIFaddend without post hoc relabeling. \DIFdelbegin %DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend \emph{Study 4\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{,
 }\DIFaddend Uncertainty and Decision-Oriented Evaluation\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Assesses
 }\DIFdelend \DIFaddbegin \DIFadd{, assesses }\DIFaddend uncertainty ranking,
 shock discrimination, \DIFdelbegin \DIFdel{predictive-interval coverage , }\DIFdelend \DIFaddbegin \DIFadd{interval coverage }\DIFaddend and risk-conditioned inference under
 asymmetric costs. \DIFdelbegin %DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend \emph{Study 5\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Multi-Horizon Evaluation\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Evaluates }\DIFdelend \DIFaddbegin \DIFadd{, evaluates }\DIFaddend direct
 forecasting at $H \in \{1, 6, 24\}$ \DIFdelbegin \DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{with }\DIFaddend horizon-specific targets and models
@@ -1725,7 +1715,6 @@ positively associated with absolute forecasting error, with mean Spearman
 correlations ranging from 0.185 to 0.441. It also discriminates shock from
 normal targets in Abilene, CESNET, and G\'EANT (AUC 0.802, 0.921, and 0.678,
 respectively), whereas KOSPO is close to chance (0.509). \DIFdelbegin %DIFDELCMD < 
-
 %DIFDELCMD < \begin{figure*}[!t]
 %DIFDELCMD < \centering
 %DIFDELCMD < \subfloat[Reliability: all targets (solid) vs. shocks (dotted)]{%
@@ -1793,7 +1782,6 @@ than of the traffic alone. The one consistent case is risk-conditioned
 inference, which increases }\DIFaddend shock-region MAE in \DIFdelbegin \DIFdel{15 of 16 }\DIFdelend \DIFaddbegin \DIFadd{$15$ of the $16$
 }\DIFaddend threshold--network combinations\DIFdelbegin \DIFdel{.
 }%DIFDELCMD < 
-
 %DIFDELCMD < \begin{figure*}[!t]
 %DIFDELCMD < \centering
 %DIFDELCMD < \figorbox{fig5_threshold_sensitivity}{\textwidth}
@@ -1802,7 +1790,6 @@ inference, which increases }\DIFaddend shock-region MAE in \DIFdelbegin \DIFdel{
 %DIFDELCMD < \label{fig_tau}
 %DIFDELCMD < \end{figure*}
 %DIFDELCMD < 
-
 %DIFDELCMD < %%%
 \DIFdelend \DIFaddbegin \DIFadd{, the conclusion the decision analysis below
 reaches by another route. Fig.~S-2 of the supplementary material plots the
