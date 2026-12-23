@@ -24,10 +24,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+# Reviewer 2 asked for larger labels. The figure is drawn seven inches wide and
+# placed in a 3.5-inch column, so every text size is roughly halved on the page;
+# these are the enlarged values that make it legible there, matching the scale
+# tools/make_paper_figures.py applies to Figs. 2-5.
 PLOT = {
-    "figure.dpi": 150, "savefig.dpi": 300, "font.size": 9,
-    "axes.labelsize": 9, "axes.titlesize": 9.5, "legend.fontsize": 8,
-    "xtick.labelsize": 8, "ytick.labelsize": 8,
+    "figure.dpi": 150, "savefig.dpi": 300, "font.size": 13,
+    "axes.labelsize": 13, "axes.titlesize": 13.5, "legend.fontsize": 11.5,
+    "xtick.labelsize": 11.5, "ytick.labelsize": 11.5,
     "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.6,
     "axes.spines.top": False, "axes.spines.right": False,
     "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
@@ -53,7 +57,8 @@ def main():
     ep = tr[tr.epoch > 0]
 
     with plt.rc_context(PLOT):
-        fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
+        fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.9),
+                                 gridspec_kw={"wspace": 0.30})
 
         ax = axes[0]
         main = ep[ep.a_init == 0.0]
@@ -63,10 +68,12 @@ def main():
                         alpha=0.45, solid_capstyle="round")
         ax.axhline(np.log(2), color="0.35", ls=":", lw=1.0)
         ax.annotate(r"$\alpha_0=\ln 2$", xy=(1, np.log(2)),
-                    xytext=(2, np.log(2) + 0.035), fontsize=8, color="0.3")
+                    xytext=(2, np.log(2) + 0.035), fontsize=11, color="0.3")
         handles = [plt.Line2D([], [], color=COLORS[d], lw=1.6, label=LABEL[d])
                    for d in COLORS if d in set(main.dataset)]
-        ax.legend(handles=handles, loc="lower left", frameon=False, ncol=2)
+        ax.legend(handles=handles, loc="lower left", frameon=False,
+                  ncol=2, columnspacing=0.8, handlelength=1.2,
+                  borderaxespad=0.2)
         ax.set_xlabel("epoch")
         ax.set_ylabel(r"shock weight $\alpha$")
         ax.set_title("(a) every run, learned weight", loc="left")
@@ -86,7 +93,7 @@ def main():
                             (-2.0, r"$\alpha_0=0.127$")):
                 sub = ep[ep.a_init == ai]
                 ax.annotate(lab, xy=(ep.epoch.max() * 0.62,
-                                     sub.alpha.max() * 1.02), fontsize=8,
+                                     sub.alpha.max() * 1.02), fontsize=11,
                             color={-2.0: "#7570b3", 0.0: "#1b9e77",
                                    2.0: "#d95f02"}[ai])
         ax.set_yscale("log")

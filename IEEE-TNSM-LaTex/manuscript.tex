@@ -1190,8 +1190,13 @@ once the point estimate is the same but the interval is $[-60.44, +21.32]$. No
 cumulative contrast that is significant at the seed level remains so at the
 network level. We therefore report the seed-level interval as run-to-run
 variability and phrase the contributions against the network-level one. Three
-independent scale normalizations --- sMAPE, nMAE and seasonal MASE --- agree
-with this ordering, so it is not an artifact of the MASE denominator.
+independent scale normalizations agree with this ordering, so it is not an
+artifact of the MASE denominator: over $S_1 \rightarrow S_2$, sMAPE falls
+$8.32 \rightarrow 3.66$ on KOSPO against $5.21 \rightarrow 4.77$,
+$23.32 \rightarrow 22.43$ and $20.10 \rightarrow 16.48$ on the others, nMAE
+falls $8.11 \rightarrow 3.40\%$ against $5.19 \rightarrow 4.76$,
+$23.74 \rightarrow 23.01$ and $15.63 \rightarrow 14.17\%$, and seasonal MASE
+falls $1.806 \rightarrow 0.758$ on KOSPO but by $0.03$ or less elsewhere.
 
 Third, the gain belongs to the predicted quantity rather than to the inputs.
 Differencing the \emph{target} alone, with the level window unchanged, recovers
@@ -1434,17 +1439,19 @@ everywhere.
 \label{sec:res-cost}
 Despite this shock-region degradation, $S_6$ does reduce asymmetric cost
 relative to $S_5$: when underprediction is weighted 5:1 relative to
-overprediction, global cost decreases in all four networks by 7.6\% on average,
-and at 10:1 by 8.7\%, with the largest reduction of 29.4\% for KOSPO. These
-cost ratios are sensitivity settings rather than empirically calibrated
-operator costs.
+overprediction, global cost decreases in all four networks by 7.6\%, and at
+10:1 by 8.7\%, with the largest reduction of 29.4\% for KOSPO. Costs are
+averaged over observations within a network--seed cell and then over cells, so
+each network contributes equally and none dominates through its test length;
+every cost figure in this section follows that convention. These cost ratios
+are sensitivity settings rather than empirically calibrated operator costs.
 
 That comparison, however, is against the mean forecast rather than against the
-rule the same predictive distribution implies. Table~S-VIII of the supplementary material adds four
-controls. $S_6$ clears the floor: it beats test-period persistence by 7.9--15.9\%
-globally. The uncertainty ordering also carries information, since destroying
-it by permutation removes most of the gain, reducing $-2.9$ to $-8.7\%$ down to
-$-0.7$ to $-0.3\%$. But the cost-optimal quantile
+rule the same predictive distribution implies. Table~S-VIII of the
+supplementary material adds four controls. $S_6$ clears the floor, beating
+test-period persistence by $7.9$--$15.9\%$ globally, and the uncertainty
+ordering carries information, since permuting it removes most of the gain
+($-2.9$ to $-8.7\%$ becomes $-0.7$ to $-0.3\%$). But the cost-optimal quantile
 of~\eqref{eq:quantile-level} --- one closed-form expression in the quantities
 $S_5$ already produces --- dominates $S_6$ at exactly the asymmetries the claim
 concerns, reaching $-17.5\%$ at 5:1 and $-40.0\%$ at 10:1 against $S_6$'s
@@ -1456,13 +1463,11 @@ grid $S_6$ is significantly cheaper than a control in $6$ of $24$
 rule--ratio cells and significantly more expensive in $14$.
 
 The ordering holds on every network individually, which the pooled table
-conceals. At $\kappa = 10$ the quantile reduces global cost by $52.7\%$,
-$40.2\%$, $25.7\%$, and $41.2\%$ on Abilene, CESNET, G\'EANT, and KOSPO,
-against $1.1\%$, $2.6\%$, $1.8\%$, and $29.4\%$ for $S_6$; on the shock subset
-it reduces cost by $52.9\%$, $46.6\%$, $46.2\%$, and $20.7\%$ while $S_6$
-\emph{increases} it on three of the four networks ($+3.1\%$, $-4.8\%$,
-$+0.5\%$, and $+1.4\%$). Per-network costs for every rule and ratio are
-released with the result files.
+conceals. At $\kappa = 10$ the quantile reduces global cost by $52.7$, $40.2$,
+$25.7$ and $41.2\%$ on Abilene, CESNET, G\'EANT and KOSPO against $1.1$, $2.6$,
+$1.8$ and $29.4\%$ for $S_6$, and shock-subset cost by $52.9$, $46.6$, $46.2$
+and $20.7\%$ while $S_6$ \emph{increases} it on three of the four. Per-network
+costs for every rule and ratio are released with the result files.
 
 Two qualifications keep this from being stated more broadly than the evidence
 allows. The quantile's global advantage is a property of strong asymmetry: at
