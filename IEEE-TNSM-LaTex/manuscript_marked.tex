@@ -2094,31 +2094,13 @@ distribution shift.
 \DIFdelend %DIF >  =====================================================================
 \DIFaddbegin \section*{\DIFadd{Code and Data Availability}}
 %DIF >  =====================================================================
-\DIFadd{The complete implementation, the experiment runners, the analysis tools, and
-every aggregated result table and figure reported in this paper are openly
-available at }\url{https://github.com/DoctorPeper/Risk-Aware-Time-Series}\DIFadd{. The
-repository includes the experiment manifest of Table~S-III,
-generated from the result files themselves, and a verification script that
-re-derives every number quoted in the text from those files.
-}
-
-\DIFadd{A \texttt{RELEASE.md} in the repository enumerates the contents item by item:
-series identifiers and date ranges, sampling intervals and split boundaries,
-source-archive versions with checksums of the rebuilt files, the exact seed set
-of every study, the full $1{,}920$-row result grid from which the reported
-subsets are drawn, all selection outcomes (windows, $(\gamma, \tau_\sigma)$ and
-restored stopping epochs), the timestamps removed by the contamination rule,
-and the per-epoch $\alpha$ traces of all $84$ diagnostic runs.
-}
-
-\DIFadd{The three public benchmarks are redistributed as the preprocessing scripts that
-rebuild them from their original sources: Abilene and GEANT from the
-Totem/SNDlib traffic-matrix archives, and CESNET from the published
-institution-level dataset. The enterprise backbone measurements (KOSPO) are
-proprietary operational data and cannot be released; the repository therefore
-omits that series and the per-observation prediction dumps, which would permit
-its reconstruction. All results that depend on it are reported alongside the
-three public networks so that the public portion is independently reproducible.
+\DIFadd{Code, data-preparation scripts, and aggregated results are available at
+}\url{https://github.com/DoctorPeper/Risk-Aware-Time-Series}\DIFadd{, where
+\texttt{RELEASE.md} enumerates series identifiers, date ranges, dataset
+versions, preprocessing masks, model configurations, seed sets, and selection
+results. The enterprise backbone measurements (KOSPO) are proprietary
+operational data and are not released; the three public benchmarks are
+redistributed as the scripts that rebuild them from their original sources.
 }
 
 \begin{thebibliography}{41}
