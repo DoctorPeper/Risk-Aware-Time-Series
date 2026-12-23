@@ -20,7 +20,7 @@ presentation. Three of the manuscript's original claims did not survive the
 analyses the reviewers asked for, and we have withdrawn them rather than defended
 them:
 
-1. The shock weight of Eq. (12) is **not adaptive**. Reviewer 1's derivation is
+1. The shock weight of Eq. (13) is **not adaptive**. Reviewer 1's derivation is
    right: for a nonnegative base loss the gradient on the weight is nonnegative at
    every step, so joint minimization can only anneal it downward. We now say so,
    derive it, instrument it, and treat the weight as a fixed hyperparameter
@@ -41,6 +41,24 @@ We have also added the analyses that support the claims that did survive, and ha
 reported the negative outcomes in the abstract and conclusion rather than only in
 the body.
 
+**On equation numbers.** Adding the derivations the reviewers asked for shifted
+the numbering of twenty-six equations. **Throughout this letter, an equation
+number refers to the revised manuscript**, including inside our responses to
+comments that cite the submitted version. The equations the reviewers named map
+as follows:
+
+| Submitted | Revised | Equation |
+|---|---|---|
+| (12) | **(13)** | shock-weighted loss, the learnable weight |
+| (23) | **(25)** | Gaussian negative log-likelihood |
+| (24) | **(26)** | the S₅ objective |
+| (31) | **(35)** | the H-step forecast, in which xₜ appears |
+| (35) | **(38)** | the asymmetric piecewise-linear cost |
+
+Note that Eq. (12) of the *revised* manuscript is the prospective headroom
+ℋᵢᵛᵃˡ, which is a different equation from the one Reviewer 1's first comment
+cites.
+
 **On the marked copy.** Following the Associate Editor-in-Chief's instruction to
 "mark any text you update or add with a special color (e.g., blue)", all added and
 revised text in `manuscript_marked.pdf` is set in blue. Deleted text is *not*
@@ -54,6 +72,34 @@ text therefore carries every finding and its decisive numbers, and a companion
 `supplementary.pdf` carries the per-network tables, the full grids, and the
 derivations. Each response below names the supplementary section where the detail
 for that point now lives.
+
+---
+
+## Where each point is answered
+
+| Point | Subject | Location in the revision |
+|---|---|---|
+| R1.1 | The shock weight is not adaptive | §III-D1a, §V-C1, Fig. S-1, Tables S-V/S-VI, §S-III-A/B |
+| R1.2 | The weight under Gaussian NLL | §III-D1a, §S-III-A |
+| R1.3 | Headroom–benefit coupling | §V-B1, §V-B2, Table IV, Fig. 2 caption, §S-II |
+| R1.4 | Controls for the decision-cost gain | §III-G, §III-H, §V-D3, §V-D4, Table S-VIII, §S-V-A/B |
+| R1.5 | Objective, prediction scale, proper scores | §V-D, §V-D1, §IV-B, §S-IV-A |
+| R1.6 | Standalone and crossed controls | §III-J3, §V-A, §V-C, §S-II-C, §S-III-C |
+| R1.7 | Dependence, weighting, multiplicity | §III-J2, §V-A1, §S-II-A/B |
+| R1.8 | The contamination procedure | §IV-A |
+| R1.9 | Experiment counts and manifest | §IV-B1, Table S-III, Fig. 2 caption |
+| R1.10 | Baseline strength, naive forecasts, Informer | §III-I1, §V-A, Table S-IV, §S-II-C/D |
+| R1.11 | Multi-horizon time, alignment, counts | §III-I2a, §III-I2b, §V-E, Table V, Table S-VII |
+| R1.12 | Reporting and release | §III-J1, §IV-B, §V-A, §V-D3, availability statement, §S-I |
+| Ref. | Gneiting (2011) | Reference [1], cited in §III-H |
+| R2.1 | Justification of the adaptive weight | §III-D1a, §V-C1, §S-III-A/B |
+| R2.2 | Shock coverage; xₜ in Eq. (35) | §V-D1, §III-I2, Table I, §S-IV-A |
+| R2.3 | Figure labels and "MASE-1" | Figs. 2–3 and S-1–S-3, Fig. 2 caption, Table I |
+| R2.4 | Table of symbols | Table I |
+| R2.5 | Code and data availability | Availability statement before the references |
+| R2.6 | Headroom check, baselines, counts | §V-B1, §V-B2, §V-D3, §V-D4, §IV-B1, §V-A1 |
+
+Sections numbered S- are in the companion `supplementary.pdf`.
 
 ---
 
@@ -241,7 +287,8 @@ median, which we assert as a construction check.
 The quantile **dominates S₆**: −17.5% at 5:1 and −40.0% at 10:1 against S₆'s −7.6%
 and −8.7%. On the shock subset it wins on all four networks at every ratio from 2:1
 upward (−9.1%, −28.7%, −43.1% at κ = 2, 5, 10), where **S₆ is in fact more expensive
-than the plain mean forecast** (+7.1, +3.9, +1.2 and +0.0% at κ = 1, 2, 5, 10).
+than the plain mean forecast** (+7.1, +3.9, +1.2 and +0.0% at κ = 1, 2, 5, 10,
+significantly so at the first three).
 Across the full grid S₆ is significantly cheaper than a control in 6 of 24
 rule–ratio cells and significantly more expensive in 14.
 
@@ -715,7 +762,9 @@ and R1.2 for the complete treatment.
 
 ## R2.2 — Low shock coverage need not indicate miscalibration
 
-> Low interval coverage during shocks does not necessarily indicate poor calibration. Since shocks are selected from the observed outcomes, even a correct predictive distribution may have low coverage on this subset. The Authors should distinguish missed extreme observations from miscalibration and support the conclusions with appropriate probabilistic evaluation. [...] The Authors should also specify whether x_t in Equation (31) denotes level or differenced inputs.
+> Low interval coverage during shocks does not necessarily indicate poor calibration. Since shocks are selected from the observed outcomes, even a correct predictive distribution may have low coverage on this subset. The Authors should distinguish missed extreme observations from miscalibration and support the conclusions with appropriate probabilistic evaluation.
+>
+> *(from the following paragraph of the same review:)* The Authors should also specify whether x_t in Equation (31) denotes level or differenced inputs.
 
 **Response.** This is a selection-effect objection and it is correct as stated; our
 original conclusion did not distinguish the two cases. §V-D1 now makes the
@@ -736,7 +785,7 @@ selection — which is the defense coverage alone would have invited. Coverage f
 are retained as description (0.922–0.964 overall, falling to 0.575, 0.597, 0.240 and
 0.150 on shock targets) but no longer carry the conclusion.
 
-*x_t in Eq. (31).* Now specified in §III-I2: the input window is
+*xₜ in Eq. (35), which the reviewer cites as Eq. (31).* Now specified in §III-I2: the input window is
 xₜ = [Δ_H y_{t−W+1}, …, Δ_H yₜ] — it carries the **same H-step differenced
 representation as the target**, not the raw level and not the one-step difference —
 while S₁ uses the corresponding level window xₜ = [y_{t−W+1}, …, yₜ]. §S-II of the
@@ -865,3 +914,10 @@ the sensitivity analyses that were requested, and the decision-oriented section 
 been restructured around a rule we did not originally propose. We believe the paper is
 more useful for having been corrected in these ways, and we hope the reviewers find
 that the conditional framing it now defends is supported by the evidence as reported.
+
+Yours sincerely,
+
+**Seok Woo Park**, on behalf of all authors
+Corporate Research and Development Laboratory, JLT Company, Ltd. — `swpark@jltx.ai`
+
+Corresponding authors: Hyung-Jin Kim (`kim@jbnu.ac.kr`), In-Ho Ra (`ihra@kunsan.ac.kr`)
