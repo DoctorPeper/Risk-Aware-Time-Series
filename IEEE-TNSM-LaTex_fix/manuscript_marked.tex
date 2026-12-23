@@ -1,0 +1,2414 @@
+%% =====================================================================
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL old.tex   Wed Dec 23 06:34:11 2026
+%DIF ADD new.tex   Wed Dec 23 06:50:34 2026
+%%  Risk-Aware Network Traffic Forecasting under Rare Shock Events
+%%  IEEE Transactions on Network and Service Management (TNSM)
+%%
+%%  Derived from bare_jrnl_new_sample4.tex (IEEEtran v1.8b), which is left
+%%  untouched in this directory as the reference template.
+%%
+%%  Build:  pdflatex manuscript.tex  (twice)
+%%  Figures: figures/ (local)      Generated tables: ../paper/tables/
+%% =====================================================================
+\documentclass[letterpaper,journal]{IEEEtran}
+
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{etoolbox}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+
+\graphicspath{{figures/}}
+
+% ---------------------------------------------------------------- helpers
+% Visible marker for anything still outstanding. Set \draftfalse before
+% submission and the markers disappear instead of having to be hunted down.
+%DIF 32c32
+%DIF < \newif\ifdraft\drafttrue
+%DIF -------
+\newif\ifdraft\draftfalse %DIF > 
+%DIF -------
+\newcommand{\TODO}[1]{\ifdraft{\color{red}\textbf{[TODO: #1]}}\fi}
+
+% A figure whose file is not exported yet must still compile, so a missing
+% asset shows up as a visible box in the PDF rather than a build failure.
+\newcommand{\figorbox}[2]{%
+  \IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{figures/#1.pdf}}{%
+  \IfFileExists{figures/#1.png}{\includegraphics[width=#2]{figures/#1.png}}{%
+  \fbox{\parbox[c][1.6in][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
+        \centering\color{red}\small
+        MISSING FIGURE FILE\\[2pt]{\ttfamily\detokenize{#1}}}}}}}
+
+% Table I markers
+\newcommand{\yes}{\checkmark}
+\newcommand{\part}{$\triangle$}
+\newcommand{\no}{---}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF CFONT PREAMBLE %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+\newcommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\newcommand{\DIFaddincludegraphics}[2][]{\DIFOincludegraphics[#1]{#2}} %DIF PREAMBLE
+\newcommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_CFONT %DIF PREAMBLE
+  moredelim=[il][\color{red}\scriptsize]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\sffamily]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+
+\title{Risk-Aware Network Traffic Forecasting under Rare Shock Events:
+Conditional Benefits of $\Delta$-Series Representation and
+Uncertainty-Aware Learning}
+
+\author{Seok~Woo~Park, Sung~Sik~Kim,
+        Thiruvenkadam~Srinivasan,~\IEEEmembership{Senior~Member,~IEEE,}
+        Hyung-Jin~Kim,
+        and~In-Ho~Ra,~\IEEEmembership{Member,~IEEE}% <-this % stops a space
+\thanks{Seok Woo Park and Sung Sik Kim are with the Corporate Research and
+Development Laboratory, JLT Company, Ltd., Incheon 22013, Republic of Korea
+(e-mail: swpark@jltx.ai; sskim@jltx.ai).}%
+\thanks{Thiruvenkadam Srinivasan is with the School of Electrical Engineering,
+Vellore Institute of Technology, Vellore 632014, India
+(e-mail: thiruvenkadam.s@vit.ac.in).}%
+\thanks{Hyung-Jin Kim is with the Department of IT Applied System Engineering,
+Jeonbuk National University, Jeonju 54896, Republic of Korea
+(e-mail: kim@jbnu.ac.kr).}%
+\thanks{In-Ho Ra is with the Department of Artificial Intelligence
+Convergence, Kunsan National University, Gunsan 54150, Republic of Korea
+(e-mail: ihra@kunsan.ac.kr).}%
+\thanks{\emph{(Corresponding authors: Hyung-Jin Kim; In-Ho Ra.)}}%
+\thanks{This research was supported by the International Students and Local
+Industry Linkage Project (No.: RS-2026-25535088), funded by the Ministry of
+Trade, Industry and Energy (MOTIE) and administered by the Korea Institute for
+Advancement of Technology (KIAT).}%
+\DIFdelbegin %DIFDELCMD < \thanks{Manuscript received \TODO{date}; revised \TODO{date}.}%%%
+\DIFdelend %DIF >  The received/revised line is inserted by IEEE at production. It is omitted
+%DIF >  here rather than carried as a placeholder.
+}
+
+\markboth{IEEE Transactions on Network and Service Management,~Vol.~XX, No.~X, Month~Year}%
+{Park \MakeLowercase{\textit{et al.}}: Risk-Aware Network Traffic Forecasting under Rare Shock Events}
+
+\maketitle
+
+\begin{abstract}
+Rare traffic shocks challenge network traffic forecasting because improvements
+in average accuracy do not necessarily translate into reliable performance
+during abrupt changes. This study investigates risk-aware forecasting from a
+conditional perspective, examining when $\Delta$-series reformulation,
+shock-aware learning, predictive uncertainty, and risk-conditioned inference
+provide measurable benefits. Experiments across four heterogeneous network
+environments and 84 shock-eligible traffic series show that $\Delta$-series
+forecasting provides a significant but heterogeneous global benefit, improving
+global MAE in 54 of 84 series \DIFaddbegin \DIFadd{and in all four networks when each is weighted
+once}\DIFaddend , while providing no significant overall advantage in shock-region
+accuracy\DIFaddbegin \DIFadd{; the benefit is carried by differencing the prediction target rather
+than the input window}\DIFaddend . Forecasting headroom is \DIFdelbegin \DIFdel{significantly }\DIFdelend associated with realized \DIFdelbegin \DIFdel{$\Delta$-series benefit
+in within-network pooled and
+architecture-level analyses, although the relationship varies across networks. Adaptive shock-aware learning improves shock-region accuracy while degrading
+global accuracy, whereas heteroscedastic uncertainty provides useful relative
+ranking information but exhibits poor calibration during shocks.
+Risk-conditioned inference does not generally improve }\DIFdelend \DIFaddbegin \DIFadd{benefit
+within the evaluation period, but the association does not transfer when
+headroom is measured prospectively on held-out data; what does transfer is a
+conservative screening rule that selects, before any test observation is seen,
+series on which the reformulation pays. The shock weighting is shown to be an
+annealed schedule rather than a learned quantity, and is accordingly reported
+as a validation-selected hyperparameter. Selected that way it exchanges global
+accuracy for rare-event accuracy, more than doubling the measured }\DIFaddend shock-region
+\DIFdelbegin \DIFdel{point
+accuracy but can reduce asymmetric }\DIFdelend \DIFaddbegin \DIFadd{benefit of the weighted loss over the plain $\Delta$-series model while raising
+its global error; the remaining three components are not rescued by a
+well-chosen weight, and a crossed factorial finds no component interaction. Heteroscedastic uncertainty ranks
+errors usefully but is worse than a constant variance under strictly proper
+scores during shocks, which outcome-conditioned selection does not explain. For
+asymmetric costs, the cost-optimal predictive quantile beats
+uncertainty-conditioned shrinkage on all four networks by $32$ to $43\%$ at
+strong asymmetry, including when the shrinkage rule's parameters are selected
+on the asymmetric cost itself rather than on a symmetric criterion; what
+remains of its advantage is shown to be a directional bias reproduced by a rule
+that uses no uncertainty at all, indicating that }\DIFaddend decision-oriented \DIFdelbegin \DIFdel{cost when underprediction
+is sufficiently penalized}\DIFdelend \DIFaddbegin \DIFadd{value comes
+from the predictive distribution through a standard decision rule rather than
+from an additional inference stage}\DIFaddend .
+Multi-horizon evaluation further reveals non-monotonic behavior\DIFdelbegin \DIFdel{, with global $\Delta$-series benefit re-emerging at
+$H = 24$ while shock-region performance deteriorates}\DIFdelend . These findings
+demonstrate that forecasting mechanisms should be selected according to
+forecasting conditions and operational objectives rather than assumed to
+provide universal accuracy gains.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Network traffic forecasting, time-series forecasting, rare shock events,
+$\Delta$-series representation, risk-aware forecasting, predictive uncertainty,
+multi-horizon forecasting.
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+\IEEEPARstart{A}{ccurate} network traffic forecasting supports proactive
+\DIFdelbegin \DIFdel{resource }\DIFdelend provisioning, capacity planning, congestion mitigation \DIFdelbegin \DIFdel{, }\DIFdelend and service assurance
+\cite{ref1,ref2}\DIFdelbegin \DIFdel{. However, modern communication networks must remain
+}\DIFdelend \DIFaddbegin \DIFadd{, and modern networks must stay }\DIFaddend reliable not only under typical
+\DIFdelbegin \DIFdel{traffic conditions but also during rareand
+abrupt changes . Such traffic shocks may result from }\DIFdelend \DIFaddbegin \DIFadd{conditions but during rare, abrupt changes --- }\DIFaddend flash crowds, infrastructure
+failures, large-scale events \DIFdelbegin \DIFdel{, or other disruptive processes
+\cite{ref3,ref4,ref5,ref6}. Although infrequent, underestimating these events
+may cause }\DIFdelend \DIFaddbegin \DIFadd{\cite{ref3,ref4,ref5,ref6}. Infrequent as they
+are, underestimating them risks }\DIFaddend insufficient provisioning or service
+degradation, \DIFdelbegin \DIFdel{whereas excessive
+overestimation may waste network }\DIFdelend \DIFaddbegin \DIFadd{while overestimating wastes }\DIFaddend resources \cite{ref7,ref8,ref9}.
+
+This creates a mismatch between conventional forecasting evaluation and
+risk-sensitive network operation. Aggregate metrics such as MAE and RMSE are
+dominated by normal observations and may therefore obscure performance during
+rare shocks. Existing studies have addressed non-stationary traffic forecasting
+\cite{ref1,ref5,ref6,ref12,ref13}, rare-event and imbalance-aware learning
+\cite{ref3,ref4,ref10,ref11}, predictive uncertainty \cite{ref8,ref9,ref15},
+and change-oriented representations. However, less attention has been paid to
+when these mechanisms provide benefit, how their effects vary across
+forecasting conditions, and what trade-offs they introduce.
+
+A $\Delta$-series formulation illustrates this issue. By representing inputs
+and targets as temporal changes rather than absolute traffic levels, it
+modifies the forecasting problem without necessarily increasing model
+complexity. Its benefit, however, need not be universal. We therefore examine
+whether the effectiveness of $\Delta$-series forecasting is associated with
+forecasting headroom, defined relative to the error of the corresponding level
+model and a development-period naive scaling reference. In parallel, we examine
+whether increased emphasis on rare shocks improves shock-region accuracy at the
+expense of global performance.
+
+Predictive uncertainty introduces a complementary operational question.
+Heteroscedastic regression can provide input-dependent information about
+forecast reliability, but uncertainty estimation does not necessarily improve
+point accuracy or downstream network-management decisions. We therefore
+separate uncertainty estimation from uncertainty-conditioned inference and
+evaluate whether uncertainty-guided adjustments provide decision-oriented value
+when underprediction and overprediction have asymmetric consequences.
+
+Motivated by these considerations, this study evaluates a cumulative sequence
+of level forecasting, $\Delta$-series reformulation, adaptive shock-aware
+learning, auxiliary shock-risk estimation, heteroscedastic regression, and
+risk-conditioned inference. Successive configurations are compared with their
+immediate predecessors across heterogeneous networks, individual traffic
+series, forecasting architectures, shock definitions, and prediction horizons.
+Rather than seeking a universally superior configuration, the analysis focuses
+on which mechanisms help, under what conditions, and at what operational cost.
+
+The main contributions are as follows:
+\begin{enumerate}
+\item \textit{Conditional\DIFdelbegin \DIFdel{and }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend multi-level evaluation\DIFdelbegin \DIFdel{:}\DIFdelend } \DIFdelbegin \DIFdel{We evaluate }\DIFdelend \DIFaddbegin \DIFadd{of }\DIFaddend successive risk-aware
+\DIFdelbegin \DIFdel{forecasting configurations across network environments, traffic
+}\DIFdelend \DIFaddbegin \DIFadd{configurations across environments, }\DIFaddend series, architectures, shock definitions
+\DIFdelbegin \DIFdel{, and prediction horizons, while
+}\DIFdelend \DIFaddbegin \DIFadd{and horizons, }\DIFaddend distinguishing within-network, between-network \DIFdelbegin \DIFdel{, }\DIFdelend and
+architecture-level variation.
+\item \textit{Forecasting headroom\DIFdelbegin \DIFdel{as an indicator of representation benefit}\DIFdelend \DIFaddbegin \DIFadd{, measured prospectively}\DIFaddend :} \DIFdelbegin \DIFdel{We define forecasting headroom relative to a development-period naive scaling
+reference and examine }\DIFdelend \DIFaddbegin \DIFadd{we separate the
+part of }\DIFaddend its association with \DIFdelbegin \DIFdel{the magnitude and direction of
+}\DIFdelend $\Delta$-series benefit \DIFaddbegin \DIFadd{that the shared
+level-model error produces from the part that does not, and show that although
+the association does not transfer out of period, a threshold on a held-out
+headroom gives a usable deployment rule}\DIFaddend .
+\item \textit{Trade-off-aware analysis \DIFdelbegin \DIFdel{of shock-sensitive learning}\DIFdelend \DIFaddbegin \DIFadd{with the components isolated}\DIFaddend :} \DIFdelbegin \DIFdel{We jointly
+evaluate }\DIFdelend \DIFaddbegin \DIFadd{we score
+}\DIFaddend shock-region and global \DIFdelbegin \DIFdel{forecasting performance to determine whether
+improved rare-shock sensitivity is accompanied by degradation in overall
+forecasting accuracy .
+}\DIFdelend \DIFaddbegin \DIFadd{accuracy jointly, split the representation change into
+its input and target parts, and cross the three shock-aware components in a
+factorial with the backbone held fixed.
+}\DIFaddend \item \DIFdelbegin \DIFdel{\textit{Separation of uncertainty estimation and decision-oriented
+inference:} We distinguish heteroscedastic uncertainty modeling from
+}\DIFdelend \DIFaddbegin \DIFadd{\textit{Separation of uncertainty, calibration and the decision rule:} we
+assess calibration with strictly proper scores against a reference facing the
+same outcome-conditioned selection, and compare }\DIFaddend uncertainty-conditioned
+\DIFdelbegin \DIFdel{prediction and evaluate whether uncertainty-guided
+adjustments provide value under asymmetric under- and over-prediction costs.
+}\DIFdelend \DIFaddbegin \DIFadd{shrinkage with the cost-optimal predictive quantile implied by the asymmetric
+loss.
+}\DIFaddend \end{enumerate}
+
+\DIFdelbegin \DIFdel{The remainder of this paper presents the
+related work, methodology and
+evaluation design, experimental setup, results, and conclusions.
+}%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend % =====================================================================
+\section{Related Work}
+% =====================================================================
+
+\subsection{Network Traffic Forecasting under Non-Stationarity}
+Network traffic forecasting has been widely studied for proactive resource
+management and service assurance using recurrent, convolutional, graph-based,
+and spatiotemporal models \cite{ref18,ref19,ref20}. Recent studies further
+address traffic non-stationarity through decomposition, adaptive learning,
+ensemble methods, and related representations
+\cite{ref5,ref12,ref13,ref21}, while real-world ISP evaluations show that model
+performance can vary substantially across traffic traces and operating
+conditions \cite{ref1,ref6}. These findings motivate evaluating forecasting
+methods not only by aggregate accuracy but also by the traffic conditions under
+which their benefits emerge.
+
+\subsection{Rare-Event and Shock-Aware Time-Series Learning}
+Rare observations are often underrepresented in conventional learning
+objectives, motivating reweighting, sampling, and specialized objectives for
+imbalanced and extreme-event learning
+\cite{ref10,ref11,ref22,ref23,ref24,ref25}. Network outage and anomaly studies
+similarly emphasize explicit treatment of unusual observations
+\cite{ref3,ref4}. However, these problems are commonly formulated as
+classification or anomaly detection, whereas traffic forecasting requires
+continuous regression. Improved rare-event sensitivity therefore does not
+necessarily imply improved forecasting accuracy, motivating joint evaluation of
+shock-region and global forecasting performance.
+
+\subsection{Representation and Architecture for Time-Series Forecasting}
+Temporal representation can materially affect forecasting performance.
+Classical differencing removes persistent levels or trends
+\cite{ref16,ref17}, while recent methods use decomposition and attention-based
+representations to capture temporal structure
+\cite{ref29,ref30,ref31,ref32}. Moreover, increased architectural complexity
+does not guarantee better forecasting; NLinear, for example, achieves
+substantial gains through last-value-centered reparameterization without
+additional nonlinear complexity \cite{ref33}. Motivated by this observation, we
+examine $\Delta$-series forecasting as a change-oriented representation and
+investigate whether its benefit is associated with forecasting headroom
+relative to a development-period naive scaling reference.
+
+\subsection{Probabilistic and Risk-Aware Forecasting}
+Predictive uncertainty has been modeled through Bayesian approximations,
+heteroscedastic regression, deep ensembles, and autoregressive probabilistic
+methods \cite{ref8,ref9,ref15,ref34,ref35}, including studies under
+non-stationary or anomalous conditions \cite{ref36,ref37,ref38}. Most work
+emphasizes likelihood, calibration, or interval coverage, while the operational
+consequences of uncertainty-aware decisions are less frequently examined.
+Because network underprediction and overprediction may have asymmetric
+consequences, this study separates uncertainty estimation from
+uncertainty-conditioned inference and evaluates the latter using an asymmetric
+decision-oriented cost.
+
+\subsection{Research Gap and Positioning}
+Existing studies address \DIFdelbegin \DIFdel{network }\DIFdelend traffic forecasting, rare-event learning, temporal
+representation, predictive uncertainty, multi-horizon forecasting \DIFdelbegin \DIFdel{, }\DIFdelend and
+cross-dataset evaluation, but their conditional benefits and \DIFdelbegin \DIFdel{associated
+}\DIFdelend trade-offs are
+less systematically characterized \DIFdelbegin \DIFdel{. As summarized in
+Table~I, the present work therefore examines three
+complementary questions: }\DIFdelend \DIFaddbegin \DIFadd{(Table~S-I of the supplementary material).
+This work therefore asks }\DIFaddend whether forecasting headroom is associated with
+$\Delta$-series benefit, whether shock-aware learning trades global accuracy
+for shock-region performance, and whether predictive uncertainty provides
+decision-oriented value under asymmetric costs \DIFdelbegin \DIFdel{. The objective is }\DIFdelend \DIFaddbegin \DIFadd{--- }\DIFaddend not to establish universal
+superiority\DIFdelbegin \DIFdel{of a forecasting configuration}\DIFdelend , but to identify which mechanisms help, \DIFdelbegin \DIFdel{under what conditions}\DIFdelend \DIFaddbegin \DIFadd{when}\DIFaddend , and at what cost.
+
+
+%DIF >  =====================================================================
+\DIFaddbegin \section{Methodology and Evaluation Design}
+%DIF >  =====================================================================
+
+\DIFaddend \begin{table*}[!t]
+\caption{\DIFdelbeginFL \DIFdelFL{Comparison }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Summary }\DIFaddendFL of \DIFdelbeginFL \DIFdelFL{Related Research Directions and the Present Work}%DIFDELCMD < \label{tab:related}%%%
+\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Notation}\label{tab:notation}\DIFaddendFL }
+\centering
+\footnotesize
+\DIFdelbeginFL %DIFDELCMD < \setlength{\tabcolsep}{4pt}
+%DIFDELCMD < \begin{tabular}{@{}p{0.22\textwidth}ccccccc@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < Approach & $\Delta$/Change & Shock-aware & Predictive & Conditional & Multi-level & Multi-horizon & Operational \\
+%DIFDELCMD <          & Representation  & Learning    & Uncertainty & Benefit Analysis & Heterogeneity & Evaluation & Cost \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Network traffic forecasting \cite{ref1,ref5,ref6,ref12,ref13,ref18,ref19,ref20,ref21}
+%DIFDELCMD <   & \part & \no   & \part & \no   & \part & \part & \no   \\
+%DIFDELCMD < Change-oriented forecasting \cite{ref21,ref26,ref27,ref28,ref29,ref30,ref31,ref32,ref33}
+%DIFDELCMD <   & \yes  & \no   & \no   & \no   & \part & \yes  & \no   \\
+%DIFDELCMD < Rare-event learning \cite{ref3,ref10,ref11,ref23,ref24,ref25}
+%DIFDELCMD <   & \no   & \yes  & \part & \no   & \no   & \part & \part \\
+%DIFDELCMD < Anomaly-aware modeling \cite{ref4,ref37,ref39,ref40}
+%DIFDELCMD <   & \part & \yes  & \part & \no   & \no   & \no   & \no   \\
+%DIFDELCMD < Probabilistic forecasting \cite{ref8,ref9,ref15,ref34,ref35,ref38}
+%DIFDELCMD <   & \no   & \no   & \yes  & \no   & \no   & \part & \part \\
+%DIFDELCMD < Cross-dataset evaluation \cite{ref1,ref6,ref14,ref26}
+%DIFDELCMD <   & \part & \no   & \no   & \no   & \yes  & \part & \no   \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Present work
+%DIFDELCMD <   & \yes  & \yes  & \yes  & \yes  & \yes  & \yes  & \yes  \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < \vspace{2pt}
+%DIFDELCMD < \begin{minipage}{\linewidth}\footnotesize
+%DIFDELCMD < %%%
+\DIFdelFL{Symbols indicate whether each research direction, rather than every individual
+cited study, explicitly (}%DIFDELCMD < \yes%%%
+\DIFdelFL{), partially (\part), or not primarily (\no)
+addresses the corresponding aspect.
+}%DIFDELCMD < \end{minipage}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular}{@{}l p{0.33\textwidth} l p{0.33\textwidth}@{}}
+\toprule
+Symbol & Meaning & Symbol & Meaning \\
+\midrule
+$y_t^{(i)}$ & traffic level of series $i$ at time $t$ &
+  $s_t$, $z_t(\tau)$ & shock indicator of the target, \eqref{eq:shock-label} \\
+$\Delta y_t$ & one-step change $y_t - y_{t-1}$ &
+  $\tau$ & shock-threshold multiplier \\
+$\Delta_H y_t$ & $H$-step change $y_{t+H} - y_t$ &
+  $\mu_\Delta^{\mathrm{dev}}, \sigma_\Delta^{\mathrm{dev}}$ &
+  development-period moments of $\Delta y_t$ \\
+$x_t$ & input window, in the same representation as the target &
+  $\alpha = \mathrm{softplus}(a)$ & shock weight, \eqref{eq:shock-loss} \\
+$W$ & input-window length (steps) &
+  $\pi$ & positive class weight, \eqref{eq:pos-weight} \\
+$H$ & forecast horizon (steps, not a duration) &
+  $\lambda_{\mathrm{BCE}}$ & auxiliary-loss weight \\
+$m$ & seasonal period of the sampling grid &
+  $\hat{\mu}_t, \hat{\sigma}_t$ & predictive mean and standard deviation \\
+$S_1 \ldots S_6$ & cumulative configurations &
+  $u_t$ & validation-standardized $\hat{\sigma}_t$, \eqref{eq:sigma-norm} \\
+$\mathcal{M}(S_k)$ & metric value of configuration $S_k$ &
+  $r_t$ & risk factor, \eqref{eq:risk-factor} \\
+$\Delta\mathcal{M}_k, R_k$ & absolute and relative change at step $k$ &
+  $\gamma, \tau_\sigma$ & risk-factor slope and offset \\
+$\mathcal{H}_i$ & forecasting headroom, \eqref{eq:headroom} &
+  $q$ & cost-optimal quantile level, \eqref{eq:qlevel} \\
+$B_{\Delta,i}$ & realized $\Delta$-series benefit, \eqref{eq:benefit} &
+  $c_{\mathrm{under}}, c_{\mathrm{over}}$ & under- and over-prediction unit costs \\
+$N_i$ & evaluable test targets of series $i$ &
+  $\kappa$ & cost asymmetry $c_{\mathrm{under}}/c_{\mathrm{over}}$,
+  \eqref{eq:kappa} \\
+$\mathcal{S}$ & shock subset of the test period &
+  $\bar{C}$ & mean asymmetric cost, \eqref{eq:avg-cost} \\
+\bottomrule
+\end{tabular}
+\DIFaddendFL \end{table*}
+
+%DIF <  =====================================================================
+\DIFdelbegin %DIFDELCMD < \section{Methodology and Evaluation Design}
+%DIFDELCMD < %%%
+%DIF <  =====================================================================
+%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \subsection{Problem Formulation and Configuration Design}
+\DIFaddbegin \DIFadd{Table~\ref{tab:notation} collects the symbols used throughout. }\DIFaddend Let
+$y_t^{(i)}$ denote the observed traffic volume of series $i$ at time $t$.
+Given an observation window of length $L$,
+\begin{equation}
+x_t^{(i)} = \left[y_{t-L+1}^{(i)}, \ldots, y_t^{(i)}\right],
+\label{eq:window}
+\end{equation}
+the forecasting objective is to estimate $y_{t+H}^{(i)}$ at horizon $H$:
+\begin{equation}
+\hat{y}_{t+H}^{(i)} = f_\theta\!\left(x_t^{(i)}\right),
+\label{eq:forecast}
+\end{equation}
+where $f_\theta$ denotes a forecasting model parameterized by $\theta$.
+
+We evaluate the following cumulative configurations:
+\begin{align*}
+S_1 &: \text{Level forecasting},\\
+S_2 &: S_1 + \Delta\text{-series reformulation},\\
+S_3 &: S_2 + \text{adaptive shock-aware learning},\\
+S_4 &: S_3 + \text{auxiliary shock-risk estimation},\\
+S_5 &: S_4 + \text{heteroscedastic regression},\\
+S_6 &: S_5 + \text{risk-conditioned inference}.
+\end{align*}
+
+For an error or operational-cost metric $\mathcal{M}$, the change associated
+with $S_k$ relative to its immediate predecessor is
+\begin{equation}
+\Delta\mathcal{M}_k = \mathcal{M}(S_{k-1}) - \mathcal{M}(S_k),
+\quad k = 2,\ldots,6,
+\label{eq:delta-metric}
+\end{equation}
+such that $\Delta\mathcal{M}_k > 0$ indicates improvement for metrics in which
+lower values are better. These comparisons quantify changes between successive
+configurations rather than strict isolated-component ablations. For
+visualization, Fig.~\ref{fig_components} reports the corresponding relative
+change,
+\begin{equation}
+R_k = \frac{\mathcal{M}(S_k) - \mathcal{M}(S_{k-1})}{\mathcal{M}(S_{k-1})}
+      \times 100,
+\label{eq:rel-change}
+\end{equation}
+for which $R_k < 0$ indicates improvement. Tables~\ref{tab:crossnet}
+and~\ref{tab:horizon} instead report reduction-oriented quantities, for which
+positive values indicate improvement.
+
+All trainable configurations share the same optimization budget and
+validation-based model-selection protocol. In particular, model selection is
+consistently based on validation point-prediction error, including for $S_5$,
+although its training objective uses heteroscedastic Gaussian negative
+log-likelihood. This common selection procedure limits confounding from
+configuration-specific selection rules when interpreting successive
+comparisons.
+
+\begin{figure*}[!t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \figorbox{fig1}{\textwidth}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \figorbox{fig1}{0.76\textwidth}
+\DIFaddendFL \caption{Cumulative risk-aware forecasting pipeline and conditional evaluation
+framework. \DIFaddbeginFL \DIFaddFL{The inference-time block shows $S_6$, the uncertainty-conditioned
+shrinkage of the cumulative sequence; following
+Section~\ref{sec:res-cost} the rule adopted for asymmetric costs is instead the
+cost-optimal quantile of~\eqref{eq:quantile-level} on the same $S_5$
+predictive distribution, and $S_6$ is retained as the ablation that shows why
+shrinkage is the wrong form of conservatism.}\DIFaddendFL }
+\label{fig_framework}
+\end{figure*}
+
+Fig.~\ref{fig_framework} \DIFdelbegin \DIFdel{summarizes the overall methodology and evaluation
+design, linking }\DIFdelend \DIFaddbegin \DIFadd{links }\DIFaddend the chronological data protocol and \DIFaddbegin \DIFadd{the
+}\DIFaddend cumulative $S_1$--$S_6$ \DIFdelbegin \DIFdel{forecasting }\DIFdelend pipeline to the \DIFdelbegin \DIFdel{corresponding }\DIFdelend conditional and decision-oriented
+evaluations. The framework \DIFdelbegin \DIFdel{does not assume }\DIFdelend \DIFaddbegin \DIFadd{assumes no }\DIFaddend monotonic improvement across
+configurations; \DIFdelbegin \DIFdel{rather, }\DIFdelend each mechanism is evaluated \DIFdelbegin \DIFdel{according to the forecasting or operational }\DIFdelend \DIFaddbegin \DIFadd{against the }\DIFaddend property it is intended
+to introduce.
+
+\subsection{Data Partitioning and Preprocessing}
+\label{sec:protocol}
+The evaluation uses four heterogeneous network environments: KOSPO daily
+traffic and Abilene, G\'EANT, and CESNET hourly traffic. Each series is
+chronologically divided into an 80\% development period and a 20\% held-out
+test period. The development period is further divided into fitting and
+validation subsets corresponding to 64\% and 16\% of the complete series,
+respectively. The fitting subset is used for gradient-based optimization,
+whereas validation data are reserved for early stopping and
+configuration-dependent parameter selection.
+
+Standardization statistics are estimated exclusively from the fitting subset
+and remain fixed during validation and testing. Shock-class weights are
+likewise computed from fitting data. In contrast, the change-distribution
+statistics used for shock labeling and the naive scaling denominators used for
+MASE are estimated from the complete development period and fixed before test
+evaluation. No held-out observations are used for model fitting,
+preprocessing-statistic estimation, early stopping, hyperparameter selection,
+or inference-time risk-parameter selection. Test-period shock labels are used
+only to define shock-specific evaluation subsets and the minimum-shock
+eligibility criterion described in Section~\ref{sec:datasets}.
+
+Inputs and targets are standardized separately as
+\begin{equation}
+\bar{x}_t = \frac{x_t - \mu_x}{\sigma_x}, \qquad
+\bar{y}_{t+H} = \frac{y_{t+H} - \mu_y}{\sigma_y},
+\label{eq:standardize}
+\end{equation}
+where the statistics are estimated from the fitting subset. Predictions are
+inverse-transformed before evaluation. For $\Delta$-series configurations,
+standardization is applied after differencing.
+
+\subsection{$\Delta$-Series Reformulation and Forecasting Headroom}
+
+\subsubsection{$\Delta$-Series Reformulation}
+The change-oriented representation is defined by
+\begin{equation}
+\Delta y_t = y_t - y_{t-1}.
+\label{eq:delta}
+\end{equation}
+For an input window of length $L$,
+\begin{equation}
+x_t^{\Delta} = \left[\Delta y_{t-L+1}, \ldots, \Delta y_t\right].
+\label{eq:delta-window}
+\end{equation}
+For one-step forecasting,
+\begin{equation}
+\widehat{\Delta y}_{t+1} = f_\theta\!\left(x_t^{\Delta}\right),
+\label{eq:delta-forecast}
+\end{equation}
+and the traffic level is reconstructed as
+\begin{equation}
+\hat{y}_{t+1} = y_t + \widehat{\Delta y}_{t+1}.
+\label{eq:reconstruct}
+\end{equation}
+Thus, $S_2$ reformulates both inputs and targets from absolute levels to
+temporal changes while retaining the underlying forecasting architecture.
+
+\subsubsection{Forecasting Headroom}
+For traffic series $i$, forecasting headroom is defined as
+\begin{equation}
+\mathcal{H}_i = \mathrm{MASE}_{i,\mathrm{level}},
+\label{eq:headroom}
+\end{equation}
+where the MASE denominator is computed from the development-period in-sample
+naive error. Accordingly, $\mathcal{H}_i > 1$ indicates that the level model
+performs worse than the naive scaling reference.
+
+The relative $\Delta$-series benefit is
+\begin{equation}
+B_{\Delta,i} = \frac{E_{\mathrm{level},i} - E_{\Delta,i}}{E_{\mathrm{level},i}},
+\label{eq:benefit}
+\end{equation}
+where both errors are evaluated on identical test observations. Hence,
+$B_{\Delta,i} > 0$ indicates improvement after $\Delta$-series reformulation.
+The association between $\mathcal{H}_i$ and $B_{\Delta,i}$ is evaluated at the
+series, within-network, between-network, and architecture levels as detailed in
+Section~\ref{sec:stats}.
+
+\DIFaddbegin \paragraph{A shared term, and how it is controlled}
+\DIFadd{$E_{\mathrm{level},i}$ appears in the denominator of $\mathcal{H}_i$ and on both
+sides of $B_{\Delta,i}$, so part of any association between them is produced by
+the definitions rather than by the data. Two controls bound that contribution,
+and both are reported in Section~\ref{sec:res-headroom}.
+}
+
+\DIFadd{A permutation null permutes $E_{\Delta,i}$ across series within each network
+while holding $E_{\mathrm{level},i}$ fixed, which destroys any genuine relation
+between the two models' errors and preserves the shared denominator exactly.
+Its distribution is centered at $\rho = 0.046$, so the arithmetic alone accounts
+for roughly one tenth of the observed within-network association, and the two
+contrasts that share no term with $\mathcal{H}_i$ sit on the null as expected.
+}
+
+\DIFadd{A \emph{prospective} headroom removes the coupling by construction instead of
+modeling it. Let
+}\begin{equation}
+\DIFadd{\mathcal{H}_i^{\mathrm{val}}
+  = \frac{\mathrm{MAE}_{i,\mathrm{level}}^{\mathrm{val}}}{\mathrm{MAE}_{i,\mathrm{naive}}^{\mathrm{val}}}
+\label{eq:headroom-val}
+}\end{equation}
+\DIFadd{be the same ratio computed entirely on the held-out monitoring slice, so that
+predictor and outcome share no observation. Because
+$\mathcal{H}_i^{\mathrm{val}}$ is available before any test observation is seen,
+it is also usable as a deployment rule, and is evaluated as one.
+}
+
+\DIFaddend \subsection{Risk-Aware Forecasting Configurations}
+
+\subsubsection{Adaptive Shock-Aware Learning}
+Configuration $S_3$ introduces a learnable nonnegative weight for shock
+observations:
+\begin{equation}
+\mathcal{L}_{\mathrm{shock}} = \frac{1}{N}\sum_{t=1}^{N}
+  (1 + \alpha s_t)\,\ell_t, \qquad \alpha = \mathrm{softplus}(a),
+\label{eq:shock-loss}
+\end{equation}
+where $s_t \in \{0,1\}$ denotes whether the prediction target is a shock and
+$\ell_t$ is the base forecasting loss\DIFaddbegin \DIFadd{, here the squared error on the
+standardized target}\DIFaddend . The parameter $a$ is \DIFdelbegin \DIFdel{jointly optimized
+with the forecasting model and }\DIFdelend initialized at $a_0 = 0$, giving
+\DIFdelbegin \DIFdel{$\alpha_0 = \ln 2$. A }\DIFdelend \DIFaddbegin \DIFadd{$\alpha_0 = \ln 2 \approx 0.693$, and a }\DIFaddend separate $a$ is \DIFdelbegin \DIFdel{learned }\DIFdelend \DIFaddbegin \DIFadd{maintained }\DIFaddend for each
+traffic series. The same weighting is retained when the point loss is replaced
+by Gaussian negative log-likelihood in $S_5$.
+
+\DIFaddbegin \paragraph{Why $\alpha$ is not adaptive}
+\DIFadd{In the released configuration $a$ was placed in the optimizer alongside the
+model parameters. That parameterization cannot learn an appropriate emphasis,
+and we state the reason rather than the intention. For a nonnegative base loss,
+}\begin{equation}
+\DIFadd{\frac{\partial \mathcal{L}_{\mathrm{shock}}}{\partial \alpha}
+  = \frac{1}{N}\sum_{t=1}^{N} s_t\,\ell_t \;\ge\; 0
+\label{eq:alpha-grad}
+}\end{equation}
+\DIFadd{holds at every step, so a gradient step on $a$ can only move it downward:
+joint minimization anneals $\alpha$ from its initialization rather than fitting
+it. Instrumenting $\alpha$ over $84$ runs and $3{,}107$ epochs confirms this
+exactly --- the gradient in~\eqref{eq:alpha-grad} was negative in $0$ epochs and
+$\alpha$ decreased monotonically in $84$ of $84$ runs.
+}
+
+\DIFadd{The consequence is not that the weighting vanishes. At the restored
+early-stopping checkpoint $\alpha$ retains between $36\%$ and $96\%$ of
+$\alpha_0$, so a shock emphasis of roughly $1.2$ to $1.6$ is active throughout
+training. The consequence is that its value is set by the optimizer budget
+rather than by the data: across runs,
+$\rho(\text{optimizer steps}, \alpha) = -0.967$
+($p = 2.8 \times 10^{-36}$), so networks with longer series stop at smaller
+$\alpha$. Sweeping the initialization over
+$\alpha_0 \in \{0.127,\, 0.693,\, 2.127\}$ produces three non-overlapping bands
+of final values, $[0.041, 0.114]$, $[0.259, 0.629]$ and $[1.138, 2.049]$:
+$\alpha$ never leaves the neighborhood of where it started.
+}
+
+\DIFadd{We therefore treat $\alpha$ as a \emph{fixed hyperparameter selected on
+validation data} and report its effect as a sensitivity sweep
+(Section~S-III of the supplementary material). The released runs correspond to
+an implicit $\alpha$ in $[0.20, 0.63]$, near the lower end of the range where
+the weighting has any measurable effect.
+}
+
+\DIFadd{For $S_5$ the base loss is a Gaussian negative log-likelihood, which may be
+negative; \eqref{eq:alpha-grad} then has no fixed sign, and a sufficiently
+negative mean shock-sample likelihood would drive $\alpha$ upward without
+bound. This did not occur --- over $1{,}137$ $S_5$ epochs that mean was
+positive in every one, with a minimum of $+2.109$ --- but it is an empirical
+observation, not a structural guarantee: nothing in the released formulation
+prevents the divergence, since softplus is unbounded above, clamping the
+log-variance bounds $\ell_{\mathrm{NLL},t}$ from below but leaves $\alpha$
+free, and no penalty or projection acts on $a$. The remedy adopted here removes
+the possibility rather than bounding it. Treating
+$\alpha$ as a fixed, validation-selected constant takes $a$ out of the
+optimizer altogether, so neither the collapse of~\eqref{eq:alpha-grad} nor the
+unbounded growth it loses when the base loss may be negative can occur, and the
+weighting means the same thing under point and likelihood training. Where the
+learned parameterization is reported, it is reported as the released
+configuration and labeled as such, not as a mechanism we recommend.
+}
+
+\DIFaddend \subsubsection{Auxiliary Shock-Risk Estimation}
+Configuration $S_4$ adds an auxiliary shock-probability head to the shared GRU
+representation $h_t$:
+\begin{equation}
+\hat{p}_t = \sigma\!\left(w_s^{\top} h_t + b_s\right).
+\label{eq:shock-head}
+\end{equation}
+Class imbalance is handled using weighted binary cross-entropy,
+\begin{equation}
+\mathcal{L}_{\mathrm{BCE}} = -\frac{1}{N}\sum_{t=1}^{N}
+  \left[\pi s_t \log \hat{p}_t + (1 - s_t)\log(1 - \hat{p}_t)\right],
+\label{eq:bce}
+\end{equation}
+with
+\begin{equation}
+\pi = \frac{N_{\mathrm{normal}}}{N_{\mathrm{shock}}}
+\label{eq:pos-weight}
+\end{equation}
+computed exclusively from the fitting subset. The joint objective is
+\begin{equation}
+\mathcal{L}_{S_4} = \mathcal{L}_{\mathrm{shock}}
+  + \lambda_{\mathrm{BCE}}\mathcal{L}_{\mathrm{BCE}}, \qquad
+\lambda_{\mathrm{BCE}} = 0.5.
+\label{eq:obj-s4}
+\end{equation}
+The shock-risk head is treated as an auxiliary learning objective; its
+contribution to point forecasting is assessed through the $S_3 \rightarrow S_4$
+comparison.
+
+\subsection{Shock Definition and Threshold Sensitivity}
+\label{sec:shock}
+Shock events are defined using one-step traffic changes,
+\begin{equation}
+\Delta y_t = y_t - y_{t-1}.
+\label{eq:shock-change}
+\end{equation}
+Let $\mu_{\Delta}^{\mathrm{dev}}$ and $\sigma_{\Delta}^{\mathrm{dev}}$ denote
+the mean and standard deviation of $\Delta y_t$ estimated exclusively from the
+development period. For threshold multiplier $\tau$,
+\begin{equation}
+z_t(\tau) = \mathbb{I}\!\left(
+  \left|\Delta y_t - \mu_{\Delta}^{\mathrm{dev}}\right|
+  > \tau \sigma_{\Delta}^{\mathrm{dev}}\right).
+\label{eq:shock-label}
+\end{equation}
+The primary analysis uses a reference threshold $\tau_{\mathrm{ref}}$, while
+sensitivity is evaluated over $\tau \in \mathcal{T}$. For each $\tau$, shock
+labels are regenerated using the fixed development-period statistics and all
+shock-dependent configurations are retrained:
+\begin{equation}
+\theta_\tau = \arg\min_\theta \mathcal{L}\!\left(\theta; z(\tau)\right).
+\label{eq:retrain}
+\end{equation}
+The same development-period statistics are used to label validation and test
+observations; no test-period information is used to define shocks. $S_1$ and
+$S_2$ remain unchanged across thresholds because their training is independent
+of shock labels. Series with fewer than the predefined minimum number of
+evaluable test shocks are excluded from shock-specific comparisons.
+
+\subsection{Heteroscedastic Regression for Predictive Uncertainty}
+Configuration $S_5$ models the $\Delta$-series target using input-dependent
+heteroscedastic uncertainty:
+\begin{equation}
+p\!\left(\Delta y_{t+H} \mid x_t\right) = \mathcal{N}\!\left(\mu_t,
+\sigma_t^2\right).
+\label{eq:gaussian}
+\end{equation}
+The network outputs
+\begin{equation}
+\left[\hat{\mu}_t, \widehat{\log \sigma_t^2}\right],
+\label{eq:heads}
+\end{equation}
+with log-variance clamped to $[-10, 10]$ for numerical stability and
+\begin{equation}
+\hat{\sigma}_t = \exp\!\left(\tfrac{1}{2}\widehat{\log \sigma_t^2}\right).
+\label{eq:sigma}
+\end{equation}
+The Gaussian negative log-likelihood is
+\begin{equation}
+\ell_{\mathrm{NLL},t} =
+  \frac{\left(\Delta y_{t+H} - \hat{\mu}_t\right)^2}{2\hat{\sigma}_t^2}
+  + \frac{1}{2}\log \hat{\sigma}_t^2 .
+\label{eq:nll}
+\end{equation}
+Retaining the adaptive shock weighting and auxiliary objective from $S_3$ and
+$S_4$, respectively,
+\begin{equation}
+\mathcal{L}_{S_5} = \frac{1}{N}\sum_{t=1}^{N}
+  (1 + \alpha s_t)\,\ell_{\mathrm{NLL},t}
+  + \lambda_{\mathrm{BCE}}\mathcal{L}_{\mathrm{BCE}}, \quad
+\lambda_{\mathrm{BCE}} = 0.5 .
+\label{eq:obj-s5}
+\end{equation}
+For point evaluation, $\hat{\mu}_t$ is inverse-transformed to the original
+target scale, whereas $\hat{\sigma}_t$ remains in standardized target space and
+is normalized using validation data for $S_6$. The resulting variance is
+interpreted as input-dependent conditional uncertainty and evaluated separately
+from uncertainty-conditioned inference.
+
+\subsection{Risk-Conditioned Inference}
+Configuration $S_6$ uses the uncertainty estimated by $S_5$ as an
+inference-time decision variable. Predicted uncertainty is standardized using
+validation statistics:
+\begin{equation}
+u_t = \frac{\hat{\sigma}_t - \mu_{\sigma}^{\mathrm{val}}}{\sigma_{\sigma}^{\mathrm{val}}},
+\label{eq:sigma-norm}
+\end{equation}
+and converted to a risk factor
+\begin{equation}
+r_t = \mathrm{sigmoid}\!\left[\gamma\left(u_t - \tau_\sigma\right)\right].
+\label{eq:risk-factor}
+\end{equation}
+The parameters are selected from
+\begin{equation}
+\gamma \in \{1, 2, 4\}, \qquad \tau_\sigma \in \{1.0, 1.5, 2.0\},
+\label{eq:risk-grid}
+\end{equation}
+by minimizing reconstructed-level global MAE on the validation subset and are
+fixed before test evaluation.
+
+Using the zero-change baseline $\Delta y_{\mathrm{base}} = 0$, the
+risk-conditioned prediction is
+\begin{equation}
+\widehat{\Delta y}_{t+H}^{\mathrm{risk}}
+  = (1 - r_t)\widehat{\Delta y}_{t+H} + r_t \Delta y_{\mathrm{base}}
+  = (1 - r_t)\widehat{\Delta y}_{t+H},
+\label{eq:risk-delta}
+\end{equation}
+with reconstructed level
+\begin{equation}
+\hat{y}_{t+H}^{\mathrm{risk}} = y_t + \widehat{\Delta y}_{t+H}^{\mathrm{risk}}.
+\label{eq:risk-level}
+\end{equation}
+Thus, increasing uncertainty progressively shrinks the predicted change toward
+zero. $S_6$ is applied only at inference time and requires no retraining.
+
+\DIFaddbegin \DIFadd{Two properties of this rule should be noted before its results are read. First,
+$\gamma$ and $\tau_\sigma$ are selected by minimizing global MAE, a
+\emph{symmetric} criterion, while the decision-oriented claim concerns an
+\emph{asymmetric} cost. Second, the rule shrinks toward zero change, which is a
+symmetric contraction: it reduces the magnitude of the predicted move without
+displacing it in the direction an asymmetric loss rewards. Both are reasons to
+expect it to underperform the rule derived next, and Section~\ref{sec:res-cost}
+confirms that it does.
+}
+
+\subsection{Cost-Optimal Quantile Decision Rule}
+\label{sec:quantile}
+\DIFadd{Configuration $S_5$ already supplies a predictive distribution, and under the
+piecewise-linear cost of~\eqref{eq:cost} the optimal point forecast is a known
+functional of that distribution rather than a shrinkage of its mean: it is the
+$q$-th predictive quantile with
+}\begin{equation}
+\DIFadd{q = \frac{c_{\mathrm{under}}}{c_{\mathrm{under}} + c_{\mathrm{over}}}
+  = \frac{\kappa}{\kappa + 1} ,
+\label{eq:qlevel}
+}\end{equation}
+\DIFadd{so that $\kappa = 1$ recovers the median and larger $\kappa$ moves the forecast
+upward \cite{gneiting2011}. Under the Gaussian predictive law
+of~\eqref{eq:gaussian} this is available in closed form,
+}\begin{equation}
+\DIFadd{\hat{y}_{t+H}^{(q)} = y_t + \hat{\mu}_t
+  + \Phi^{-1}(q)\,\hat{\sigma}_t^{\mathrm{level}} ,
+\label{eq:quantile-level}
+}\end{equation}
+\DIFadd{where $\Phi^{-1}$ is the standard normal quantile function and
+$\hat{\sigma}_t^{\mathrm{level}} = \hat{\sigma}_t \cdot s_{\mathrm{target}}$
+converts the predictive standard deviation from standardized target space to
+the level scale using the deterministic target scaling constant.
+}
+
+\DIFadd{We adopt~\eqref{eq:quantile-level} as the decision rule evaluated against the
+asymmetric cost, and retain $S_6$ as an ablation that isolates what the
+shrinkage form of conservatism contributes. Neither requires retraining: both
+are inference-time transformations of the same $S_5$ predictive distribution,
+so the comparison is between decision rules applied to one forecaster.
+}
+
+\DIFaddend \subsection{Forecasting Controls and Multi-Horizon Design}
+
+\subsubsection{Architectures and Reparameterization Controls}
+\DIFaddbegin \label{sec:controls}
+\DIFaddend The evaluation includes LSTM, GRU, Transformer, \DIFdelbegin \DIFdel{Informer}\DIFdelend \DIFaddbegin \DIFadd{an Informer-style encoder}\DIFaddend ,
+DLinear, and NLinear, spanning recurrent, attention-based, and linear
+forecasting families. DLinear and NLinear provide linear controls, with NLinear
+additionally serving as a reparameterization control through
+last-value-centered prediction.
+\DIFdelbegin \DIFdel{The naive
+forecast is used only as }\DIFdelend \DIFaddbegin 
+
+\DIFadd{The Informer-style entry is a \emph{modified control} rather than the published
+Informer architecture, and is reported as such. It uses standard full
+self-attention in place of ProbSparse attention, has no decoder --- a linear
+head reads the final encoder state --- and its convolutional layer is applied at
+unit stride, so it does not perform the length-halving self-attention
+distillation of the original design. It is included to represent the
+attention-with-convolution family under the same training protocol as every
+other entry, not to reproduce or to benchmark against Informer.
+}
+
+\DIFadd{Naive forecasts enter the evaluation in two distinct roles that are kept
+separate throughout. As a \emph{scaling reference} }\DIFaddend the \DIFdelbegin \DIFdel{scaling reference for MASE and forecasting
+headroom. }\DIFdelend \DIFaddbegin \DIFadd{development-period naive
+error forms the denominator of MASE in~\eqref{eq:mase} and of forecasting
+headroom in~\eqref{eq:headroom}. As \emph{competing forecasters}, persistence
+and a seasonal naive are additionally evaluated on the test period itself and
+reported in Table~S-IV. The two are not interchangeable, and a MASE
+below one does not by itself establish that a model beats a naive forecast on
+the test period.
+}
+
+\DIFaddend Compared configurations use identical chronological partitions and evaluation
+masks at each input-window length.
+
+\subsubsection{Direct Multi-Horizon Forecasting}
+For horizon $H$, the change target is
+\begin{equation}
+\Delta_H y_t = y_{t+H} - y_t,
+\label{eq:h-target}
+\end{equation}
+and a horizon-specific model predicts
+\begin{equation}
+\widehat{\Delta_H y_t} = f_{\theta_H}(x_t),
+\label{eq:h-forecast}
+\end{equation}
+with level reconstruction
+\begin{equation}
+\hat{y}_{t+H} = y_t + \widehat{\Delta_H y_t}.
+\label{eq:h-reconstruct}
+\end{equation}
+\DIFaddbegin \DIFadd{The input window is
+$x_t = \left[\Delta_H y_{t-W+1}, \ldots, \Delta_H y_t\right]$: it carries the
+\emph{same} $H$-step differenced representation as the target, not the raw
+level and not the one-step difference, while $S_1$ uses the corresponding level
+window $x_t = \left[y_{t-W+1}, \ldots, y_t\right]$. Section~S-II of the
+supplementary material reports what happens when the two are set
+independently. }\DIFaddend A separate direct model is trained \DIFdelbegin \DIFdel{for each }\DIFdelend \DIFaddbegin \DIFadd{per }\DIFaddend horizon, avoiding
+recursive rollout\DIFdelbegin \DIFdel{. Horizon-specific headroom
+is
+}\begin{displaymath}
+\DIFdel{\mathcal{H}_i^{(H)} = \mathrm{MASE}_{i,\mathrm{level}}^{(H)},
+%DIFDELCMD < \label{eq:h-headroom}%%%
+}\end{displaymath}%DIFAUXCMD
+\DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{, and horizon-specific headroom
+$\mathcal{H}_i^{(H)} = \mathrm{MASE}_{i,\mathrm{level}}^{(H)}$ uses }\DIFaddend the
+corresponding $H$-step development-period naive \DIFdelbegin \DIFdel{scaling error.
+}\DIFdelend \DIFaddbegin \DIFadd{error.
+}
+
+\paragraph{$H$ is a step count, not a duration}
+\DIFadd{Horizons are reported in steps and the sampling grids differ, so the same $H$
+spans different durations: $H = 24$ is one day on the three hourly networks and
+twenty-four days on the daily enterprise series, where it is $3.4\times$ longer
+than that series' own $7$-step input window. On the hourly datasets $H = 24$
+also coincides with the daily seasonal cycle, so the long-horizon scaling
+reference, headroom and $\Delta$-series benefit are read against a seasonally
+aligned lag. Horizons are not compared across resolutions.
+}
+
+\paragraph{How a one-step shock label attaches to an $H$-step target}
+\DIFaddend Shock labels retain the one-step change definition \DIFdelbegin \DIFdel{in }\DIFdelend \DIFaddbegin \DIFadd{of
+}\DIFaddend Section~\ref{sec:shock} \DIFdelbegin \DIFdel{across
+all horizons . For the hourly datasets, }\DIFdelend \DIFaddbegin \DIFadd{at every horizon, so that the shock population is held
+fixed and horizons remain comparable. The label carried by an $H$-step target
+at time $t+H$ is therefore that of the \emph{final one-step change into that
+timestamp}, $z_{t+H}(\tau)$, and not a property of the $H$-step change
+$\Delta_H y_t$ the model predicts. This choice has a consequence that should be
+stated plainly: at }\DIFaddend $H = 24$ \DIFdelbegin \DIFdel{coincides with the daily
+seasonal cycle. This periodic alignment should therefore be
+considered when
+interpreting the }\DIFdelend \DIFaddbegin \DIFadd{the model is asked to predict a twenty-four-step
+movement while the shock subset is selected by whether the single step
+immediately before the target was large, which a forecast made twenty-four
+steps earlier cannot be expected to anticipate. Quantifying the gap, the
+overlap between this subset and the alternative definition --- that
+$\Delta_H y_t$ itself exceeds $\tau$ standard deviations of the $H$-step change
+distribution --- falls from $1.000$ at $H = 1$, where the two coincide by
+construction, to between $0.015$ and $0.283$ at }\DIFaddend $H = 24$\DIFdelbegin \DIFdel{persistence-based scaling reference and the corresponding long-horizon headroom and $\Delta$-series benefit}\DIFdelend \DIFaddbegin \DIFadd{. Long-horizon
+shock-subset results are accordingly interpreted as performance on targets
+preceded by a large single step, not as shock forecasting at that horizon}\DIFaddend .
+
+\subsection{Evaluation Metrics, Statistical Analysis, and Operational Cost}
+\label{sec:stats}
+
+\subsubsection{Forecasting Metrics}
+Performance is evaluated on both the full test set and shock subset
+$\mathcal{S} = \{t : z_t = 1\}$ using MAE and RMSE, with MASE, seasonal MASE,
+sMAPE, and nMAE additionally reported for cross-scale comparison. For series
+$i$,
+\begin{equation}
+\mathrm{MASE}_i = \frac{\dfrac{1}{N_i}\sum_{t \in \mathcal{T}_i^{\mathrm{test}}}
+                        \left|y_t^{(i)} - \hat{y}_t^{(i)}\right|}{\dfrac{1}{T_{\mathrm{dev},i} - 1}
+                        \sum_{t=2}^{T_{\mathrm{dev},i}}
+                        \left|y_t^{(i)} - y_{t-1}^{(i)}\right|} .
+\label{eq:mase}
+\end{equation}
+For $H > 1$, the corresponding $H$-step development-period naive error is used.
+Seasonal MASE uses the development-period seasonal naive error with period $m$.
+For sMAPE, observations with $y_t = \hat{y}_t = 0$ are excluded; nMAE is
+reported only when the mean absolute observed traffic level is positive.
+
+\subsubsection{Statistical Analysis}
+For each $S_{k-1} \rightarrow S_k$ comparison, improvement counts $k/n$ are
+reported across eligible traffic series. Two-sided exact sign tests assess
+whether improvement and degradation are equally frequent, with Wilcoxon
+signed-rank tests additionally applied to paired error differences where
+appropriate.
+
+%DIF <  ADDED (verified against the implementation): makes the replication unit of
+%DIF <  each test explicit. Remove if the current manuscript states this elsewhere.
+\DIFdelbegin \DIFdel{All repeated experiments follow a paired seed design in which every
+}\DIFdelend \DIFaddbegin \DIFadd{Every }\DIFaddend configuration entering a comparison is trained on the same seed set. For
+series-level analyses \DIFdelbegin \DIFdel{, the forecasting }\DIFdelend \DIFaddbegin \DIFadd{the }\DIFaddend error of each configuration is first averaged over
+seeds within a \DIFdelbegin \DIFdel{traffic series, and paired differences,
+improvement counts, and relative gains are computed from those seed-averaged
+errors; a series therefore }\DIFdelend \DIFaddbegin \DIFadd{series, so a series }\DIFaddend contributes exactly one paired observation
+\DIFdelbegin \DIFdel{irrespective of the number of seeds . For }\DIFdelend \DIFaddbegin \DIFadd{however many seeds it has; for }\DIFaddend network-level analyses \DIFdelbegin \DIFdel{conducted }\DIFdelend on a single primary
+series \DIFdelbegin \DIFdel{per network, }\DIFdelend the seed is \DIFdelbegin \DIFdel{instead }\DIFdelend the unit of replication and \DIFdelbegin \DIFdel{paired tests are applied to matched seeds within each }\DIFdelend \DIFaddbegin \DIFadd{tests are paired within }\DIFaddend network.
+Where an input-window grid is \DIFdelbegin \DIFdel{also present, window sizes }\DIFdelend \DIFaddbegin \DIFadd{present, windows }\DIFaddend are averaged within a seed
+\DIFdelbegin \DIFdel{before aggregation}\DIFdelend \DIFaddbegin \DIFadd{first}\DIFaddend .
+
+\DIFdelbegin \DIFdel{Because multiple series originate from the same network environment, series-level tests are interpreted as consistency measures within the evaluated
+shock-eligible population rather than unrestricted population-level inference. Results are therefore complemented by network-stratified and }\DIFdelend \DIFaddbegin \DIFadd{Two replication units are reported side by side wherever the design permits,
+because they answer different questions and give very different intervals. A
+\emph{seed-level} interval asks how much a result varies between training runs
+on the networks at hand; a \emph{network-level} interval, over }\DIFaddend per-network
+\DIFdelbegin \DIFdel{analyses where sample size permits}\DIFdelend \DIFaddbegin \DIFadd{means with each network weighted once, asks what to expect on a network not in
+the study. The contributions are phrased in the latter, which with four
+environments cannot be tight --- reporting only the former would overstate
+precision, since $58$ CESNET series and $10$ seeds are not $58$ and $10$
+independent observations. Network-level results carry a cluster bootstrap over
+networks and a stratified bootstrap over series within network.
+}
+
+\DIFadd{Exact small-sample floors are stated where they matter: the two-sided exact
+sign and Wilcoxon tests cannot return $p < 2/2^{n}$, which is $0.0625$ at
+$n = 5$ seeds and $0.125$ at $n = 4$ networks, so at those sizes a
+non-significant rank test is uninformative and paired $t$-tests with intervals,
+or the bootstraps above, are reported instead. Multiplicity across families is
+controlled with Benjamini--Hochberg, with adjusted values alongside raw ones.
+}
+
+\subsubsection{Component Isolation}
+\label{sec:factorial}
+\DIFadd{The comparisons in~\eqref{eq:delta-metric} are cumulative, so a component is
+only ever observed on top of those preceding it. Two designs isolate the
+components, and both hold fixed everything the cumulative ladder allows to
+change with them.
+}
+
+\DIFadd{The $\Delta$-series step changes the input window and the prediction target
+together. Setting the two representations independently gives four cells ---
+level input with level target, $\Delta$ input with $\Delta$ target, and the two
+mixed combinations --- scored on identical test targets, which separates
+differencing the predicted quantity from differencing the observed window.
+}
+
+\DIFadd{The three shock-aware components are crossed in a $2 \times 2 \times 2$ design
+over the shock weighting, the auxiliary head, and the heteroscedastic
+objective, which contains the four cells the ladder visits and the four it does
+not. One confound is removed first: the released ladder changes backbone with
+the component, using the plain recurrent forecaster for $S_2$ and $S_3$ and the
+multi-head network for $S_4$ and $S_5$. All eight factorial cells therefore use
+the multi-head network, with the outputs a cell does not use left unread, so
+that the factorial varies the components and nothing else. The two cells that
+correspond to $S_2$ and $S_3$ consequently do not reproduce those configurations
+exactly, and the difference is the backbone}\DIFaddend .
+
+Associations between forecasting headroom $\mathcal{H}_i$ and $\Delta$-series
+benefit $B_{\Delta,i}$ are examined using Spearman correlation at the series,
+within-network, and per-network levels, with Pearson correlation additionally
+reported for aggregated between-network and architecture-level analyses.
+Between-network results are interpreted descriptively because only four network
+environments are available.
+
+\subsubsection{Asymmetric Decision-Oriented Cost}
+To evaluate decision-oriented utility under asymmetric prediction consequences,
+the per-observation cost is
+\begin{equation}
+C_t = c_{\mathrm{under}}\max(0, y_t - \hat{y}_t)
+    + c_{\mathrm{over}}\max(0, \hat{y}_t - y_t),
+\label{eq:cost}
+\end{equation}
+with average cost
+\begin{equation}
+\bar{C} = \frac{1}{N}\sum_{t=1}^{N} C_t .
+\label{eq:avg-cost}
+\end{equation}
+The relative cost reduction of $S_6$ over $S_5$ is
+\begin{equation}
+B_C = \frac{\bar{C}_{S_5} - \bar{C}_{S_6}}{\bar{C}_{S_5}},
+\label{eq:cost-benefit}
+\end{equation}
+where $B_C > 0$ indicates lower asymmetric cost under $S_6$. Operational
+asymmetry is controlled by
+\begin{equation}
+\kappa = \frac{c_{\mathrm{under}}}{c_{\mathrm{over}}} .
+\label{eq:kappa}
+\end{equation}
+The analysis across $\kappa$ is treated as a sensitivity study using a
+normalized decision-oriented proxy rather than an operator-specific monetary
+cost model.
+
+% =====================================================================
+\section{Experimental Setup}
+% =====================================================================
+
+\subsection{Network Traffic Datasets}
+\label{sec:datasets}
+The experiments use four heterogeneous network environments: daily KOSPO
+traffic and hourly Abilene, G\'EANT, and CESNET traffic. As summarized in
+Table~\ref{tab:datasets}, the datasets differ in temporal resolution, traffic
+scale, series length, and shock frequency.
+
+For cross-series analyses, a series is retained if its held-out test period
+contains at least 10 evaluable shock targets under the reference shock
+definition. This criterion retains 84 of 109 registered series (7 KOSPO, 9
+Abilene, 10 G\'EANT, and 58 CESNET). The same eligible population is used for
+paired global and shock-specific comparisons. Because eligibility depends on
+test-period shock availability, cross-series conclusions are explicitly
+conditional on this shock-eligible population. The primary series for each
+network is the highest-volume series satisfying this criterion.
+
+\begin{table*}[!t]
+\caption{Summary of Network Traffic Datasets\label{tab:datasets}}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccrrrrr}
+\toprule
+Dataset & Resolution & Series & Observations per Series & Test Windows &
+Shock Rate (\%) & Test Shock Targets & Eligible Series \\
+\midrule
+KOSPO   & Daily  & 14 &   757 &   150 & 6.11 &   173 &  7 \\
+Abilene & Hourly & 12 & 4,032 &   805 & 3.79 &   444 &  9 \\
+G\'EANT & Hourly & 23 & 2,698 &   538 & 3.48 &   284 & 10 \\
+CESNET  & Hourly & 60 & 6,717 & 1,342 & 4.49 & 2,242 & 58 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\DIFaddbegin \DIFadd{Absolute errors are reported in each dataset's own display units, which are not
+a common scale. Each series is divided by a dataset-specific constant before
+modeling: $1$ for KOSPO, whose measurements are already recorded in gigabytes;
+$10^{9}$ for Abilene and CESNET, whose traffic-matrix entries are in bytes; and
+$8888.89$ for G\'EANT, converting its $100$-second bitrate samples. Absolute
+magnitudes are therefore comparable \emph{within} a network and across
+configurations, but not \emph{between} networks; cross-network comparison uses
+the scale-free metrics throughout.
+}
+
+\DIFaddend A small fraction ($<0.1\%$) of contaminated G\'EANT observations was identified
+during benchmark construction and removed using a preprocessing rule fixed
+before comparative evaluation. Observations were flagged at the network level
+when at least one-quarter of the series simultaneously exceeded $25\times$
+their respective medians, and at the series level when values were nonpositive
+or exceeded $100\times$ the corresponding series median. The \DIFaddbegin \DIFadd{medians are taken
+over the positive observations of the \emph{whole} series rather than over the
+development period alone; because the rule is fixed before any model is fitted
+and every flagged target is excluded from scoring rather than used, this does
+not place test information into training, but it is stated because a
+development-period median would be the stricter choice. The }\DIFaddend same contamination
+mask is applied to all configurations.
+
+\DIFaddbegin \DIFadd{The network-level criterion is about simultaneity rather than magnitude, which
+is what separates a corrupted export from a genuine shock: a single series
+reaching $25\times$ its median is retained, and only a timestamp at which a
+quarter of the matrix does so at once is condemned. The flagged timestamps form
+contiguous runs rather than isolated points, consistent with export faults, and
+the complete list is released with the preprocessing scripts. For CESNET the
+published aggregates carry no separate record of monitoring interruptions, so
+an interruption is indistinguishable from an absent bin and is dropped the same
+way.
+}
+
+\DIFadd{The mask's reach was quantified rather than assumed: of the $84$ shock-eligible
+series exactly one loses any evaluable test target ($84$ of $1255$ on one
+CESNET series), the other $83$ lose none, and no primary-series test period
+loses any at any horizon. The mask therefore cannot account for any reported
+effect.
+}
+
+\DIFadd{Two aspects of the time axis affect how a one-step change should be read. The
+builders never interpolate a missing sampling bin --- an empty bin is dropped,
+so no fabricated value enters shock labeling --- so series are indexed by
+position and a dropped bin leaves a difference spanning more than one nominal
+step. This is rare: on the primary series the number of such pairs is $3$, $0$,
+$3$ and $1$ out of $757$, $4{,}032$, $2{,}698$ and $6{,}717$ observations, and
+those differences are retained, so the shock population is defined on the
+realized grid. The contamination rule above is a separate mechanism acting on
+present-but-implausible values, which are interpolated to keep the grid regular
+and then excluded from scoring by the mask; an interpolated value therefore
+never contributes a scored target.
+}
+
+\DIFaddend \subsection{Experimental Protocol and Implementation}
+All experiments follow the chronological partitioning and model-selection
+protocol \DIFdelbegin \DIFdel{defined in }\DIFdelend \DIFaddbegin \DIFadd{of }\DIFaddend Section~\ref{sec:protocol}\DIFdelbegin \DIFdel{. The }\DIFdelend \DIFaddbegin \DIFadd{: the }\DIFaddend held-out test period \DIFdelbegin \DIFdel{is
+excluded from model fitting and from }\DIFdelend \DIFaddbegin \DIFadd{enters neither
+model fitting nor }\DIFaddend preprocessing, shock-definition, hyperparameter \DIFdelbegin \DIFdel{, and }\DIFdelend \DIFaddbegin \DIFadd{or
+}\DIFaddend inference-time risk-parameter selection\DIFdelbegin \DIFdel{. Paired
+configuration }\DIFdelend \DIFaddbegin \DIFadd{, and paired }\DIFaddend comparisons use identical
+\DIFdelbegin \DIFdel{chronological }\DIFdelend partitions, contamination masks \DIFdelbegin \DIFdel{, }\DIFdelend and test observations at each \DIFdelbegin \DIFdel{input-window length.
+}%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdel{Experiments are implemented }\DIFdelend \DIFaddbegin \DIFadd{window length.
+The implementation is }\DIFaddend in Python and \DIFdelbegin \DIFdel{executed }\DIFdelend \DIFaddbegin \DIFadd{runs }\DIFaddend on a single NVIDIA GeForce RTX 5070 Ti
+GPU.
+\DIFdelbegin \DIFdel{The pipeline supports cross-network and cross-series
+evaluation, architecture-level analysis, shock-threshold sensitivity,
+decision-oriented evaluation, and direct multi-horizon forecasting.
+}\DIFdelend 
+
+The multi-horizon pipeline was verified against the one-step implementation at
+$H = 1$\DIFdelbegin \DIFdel{. Inputs}\DIFdelend \DIFaddbegin \DIFadd{: inputs}\DIFaddend , targets, shock labels, contamination masks, reconstruction
+references \DIFdelbegin \DIFdel{, and MASE scaling }\DIFdelend \DIFaddbegin \DIFadd{and MASE }\DIFaddend denominators produced zero array-level mismatches\DIFdelbegin \DIFdel{,
+confirming implementation equivalence at the one-step setting}\DIFdelend .
+
+\DIFaddbegin \subsubsection{Experiment Manifest}
+\DIFadd{Table~S-III of the supplementary material enumerates every experiment block,
+its stored artifact and its factor levels, generated from the result files
+rather than transcribed. Because counts reported in different parts of this
+paper enumerate different things, they are reconciled here once: the
+per-dataset architecture grid spans $6 \times 4 = 24$ architecture--window
+combinations; the pooled $\Delta$-versus-level denominators are
+$5 \times 10 = 50$, NLinear being excluded from pooled figures and reported
+separately as the reparameterization control; and the architecture-level
+headroom analysis uses $5 \times 4 = 20$ cells. The full grid is
+$4 \times 4 \times 6 \times 2 \times 10 = 1920$ fitted models. Window sets are
+anchored on each dataset's seasonal period and differ accordingly:
+$\{1, 12, 24, 48\}$ hourly, $\{1, 7, 14, 21\}$ daily.
+}
+
+%DIF >  generated: python tools/make_manifest.py --latex
+%DIF >             IEEE-TNSM-LaTex/tables/table_manifest.tex
+
+\DIFaddend \subsection{Forecasting Models and Training Settings}
+The architecture-level evaluation includes LSTM, GRU, Transformer, \DIFdelbegin \DIFdel{Informer}\DIFdelend \DIFaddbegin \DIFadd{an
+Informer-style encoder (a modified control; see
+Section~\ref{sec:controls})}\DIFaddend , DLinear, and NLinear, spanning recurrent,
+attention-based, and linear
+forecasting families. GRU is used as the primary backbone for the cumulative
+$S_1$--$S_6$ evaluation, while the complete model set is used for
+architecture-level analysis of forecasting headroom and $\Delta$-series
+benefit. Model configurations are summarized in Table~\DIFdelbegin \DIFdel{III}\DIFdelend \DIFaddbegin \DIFadd{S-IX}\DIFaddend .
+
+
+\DIFdelbegin %DIFDELCMD < \begin{table*}[!t]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Forecasting Model Configurations}%DIFDELCMD < \label{tab:models}%%%
+}
+%DIFAUXCMD
+%DIFDELCMD < \centering
+%DIFDELCMD < \footnotesize
+%DIFDELCMD < \setlength{\tabcolsep}{6pt}
+%DIFDELCMD < \begin{tabular}{@{}llp{0.40\textwidth}p{0.22\textwidth}@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < Model & Family & Configuration & Role in This Study \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < LSTM & Recurrent & Hidden 64, 1 layer & Architecture set \\
+%DIFDELCMD < GRU & Recurrent & Hidden 64, 1 layer & Primary $S_1$--$S_6$ backbone; architecture set \\
+%DIFDELCMD < Transformer & Attention & $d_{\mathrm{model}} = 64$, 4 heads, 2 layers, FFN 128, sinusoidal PE & Architecture set \\
+%DIFDELCMD < Informer & Attention & Transformer configuration + Conv1d distillation, kernel 3 & Architecture set \\
+%DIFDELCMD < DLinear & Linear & Trend/remainder decomposition; linear mapping per component & Linear control \\
+%DIFDELCMD < NLinear & Linear & Last-value-centered linear mapping with level restoration & Reparameterization control \\
+%DIFDELCMD < Naive ($H$-step) & --- & Not trained & MASE/headroom reference \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < \end{table*}
+%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend The cumulative configurations retain the GRU backbone. $S_1$--$S_3$ use a
+single regression head, whereas $S_4$--$S_6$ use outputs for the conditional
+mean, log-variance, and shock logit. In $S_4$, the log-variance head is
+retained only for architectural consistency with $S_5$--$S_6$ and receives no
+optimization signal.
+
+All trainable configurations use Adam with a learning rate of $10^{-3}$, batch
+size 64, a maximum of 60 epochs, and early stopping with patience 10. The best
+validation state is restored. Remaining training, data, and selection settings
+are summarized in Table~\DIFdelbegin \DIFdel{IV}\DIFdelend \DIFaddbegin \DIFadd{S-II of the supplementary material}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{table*}[!t]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Training, Data, and Selection Settings}%DIFDELCMD < \label{tab:settings}%%%
+}
+%DIFAUXCMD
+%DIFDELCMD < \centering
+%DIFDELCMD < \footnotesize
+%DIFDELCMD < \setlength{\tabcolsep}{4pt}
+%DIFDELCMD < \begin{tabular}{@{}llp{0.40\textwidth}l@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < Category & Setting & Value & Applies to \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < \multirow{5}{*}{Optimization}
+%DIFDELCMD <  & Optimizer / Learning rate & Adam / $10^{-3}$ & All trainable \\
+%DIFDELCMD <  & Batch size & 64 & All trainable \\
+%DIFDELCMD <  & Maximum epochs & 60 & All trainable \\
+%DIFDELCMD <  & Early stopping & Patience 10; best state restored & All trainable \\
+%DIFDELCMD <  & Selection criterion & Point-prediction error on validation subset & All trainable \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < \multirow{4}{*}{Objective}
+%DIFDELCMD <  & Shock weight $\alpha$ & Learnable; $\alpha = \mathrm{softplus}(a)$, $a_0 = 0$ & $S_3$--$S_6$ \\
+%DIFDELCMD <  & Auxiliary weight $\lambda$ & 0.5 & $S_4$--$S_6$ \\
+%DIFDELCMD <  & BCE positive weight & $n_{\mathrm{neg}} / n_{\mathrm{pos}}$, fitting only & $S_4$--$S_6$ \\
+%DIFDELCMD <  & Log-variance clamp & $[-10, 10]$ & $S_5$--$S_6$ \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < \multirow{2}{*}{Risk inference}
+%DIFDELCMD <  & Parameter grid & $\gamma \in \{1, 2, 4\}$, $\tau_\sigma \in \{1, 1.5, 2\}$ & $S_6$ \\
+%DIFDELCMD <  & Selection criterion & Validation global MAE & $S_6$ \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < \multirow{7}{*}{Data}
+%DIFDELCMD <  & Input windows & $\{1, 7, 14, 21\}$ daily; $\{1, 12, 24, 48\}$ hourly & All \\
+%DIFDELCMD <  & $S_1$--$S_6$ window & One seasonal cycle: 7 daily; 24 hourly & $S_1$--$S_6$ \\
+%DIFDELCMD <  & Reference shock threshold & $\tau = 2.0$ & All \\
+%DIFDELCMD <  & Threshold sensitivity & $\tau \in \{1.5, 2.0, 2.5, 3.0\}$ & Threshold study \\
+%DIFDELCMD <  & Forecast horizons & $H \in \{1, 6, 24\}$, direct & Horizon study \\
+%DIFDELCMD <  & Split & 64\% fitting / 16\% validation / 20\% test & All \\
+%DIFDELCMD <  & Random seeds & 10 architecture / primary; 5 cross-series / threshold; 5/3 horizon primary / per-series & Study-dependent \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < \end{table*}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{The early-stopping monitor is validation point error for every stage,
+including the heteroscedastic ones, so the variance head is never selected on a
+criterion of its own: the checkpoint that minimizes validation MAE is restored,
+and whatever $\sigma$ that checkpoint happens to produce is the one evaluated.
+Stages $S_5$ and $S_6$ therefore inherit a point-error model selection, which
+is a plausible part of why the calibration results of
+Section~\ref{sec:res-scores} are mixed --- the predictive distribution is a
+by-product of a selection that never scored it. Selecting on validation NLL or
+CRPS instead is the natural remedy and would require re-running the ladder; we
+state the limitation rather than claim the current numbers are the best the
+parameterization can do. This is also why the proper-score comparisons of
+Section~\ref{sec:res-scores} use an oracle-fitted constant $\sigma$ as the
+reference: the constant is fitted on the same evaluation subset, so it faces
+the same selection advantage, and the comparison does not reward the
+heteroscedastic model merely for being tuned on the outcome.
+}\DIFaddend 
+
+
+\subsection{Evaluation Scenarios}
+The evaluation consists of five complementary studies\DIFdelbegin \DIFdel{:
+}%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{.
+}\DIFaddend \emph{Study 1\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Cross-Network Evaluation\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Evaluates }\DIFdelend \DIFaddbegin \DIFadd{, covers }\DIFaddend the level-to-$\Delta$
+transition and \DIFaddbegin \DIFadd{the }\DIFaddend cumulative $S_1$--$S_6$ configurations across the four
+\DIFdelbegin \DIFdel{network
+environments. }%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{environments. }\DIFaddend \emph{Study 2\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Conditional Benefit and Heterogeneity\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Examines }\DIFdelend \DIFaddbegin \DIFadd{, examines
+}\DIFaddend the association between forecasting headroom and $\Delta$-series benefit across
+\DIFdelbegin \DIFdel{traffic }\DIFdelend series, networks \DIFdelbegin \DIFdel{, and forecasting architectures. }%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{and architectures. }\DIFaddend \emph{Study 3\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Shock-Threshold
+Sensitivity\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Retrains }\DIFdelend \DIFaddbegin \DIFadd{, retrains the }\DIFaddend shock-dependent configurations \DIFdelbegin \DIFdel{for each shock thresholdto evaluate sensitivity }\DIFdelend \DIFaddbegin \DIFadd{at each threshold, so
+sensitivity is measured }\DIFaddend without post hoc relabeling. \DIFdelbegin %DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \emph{Study 4\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{,
+}\DIFaddend Uncertainty and Decision-Oriented Evaluation\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Assesses
+}\DIFdelend \DIFaddbegin \DIFadd{, assesses }\DIFaddend uncertainty ranking,
+shock discrimination, \DIFdelbegin \DIFdel{predictive-interval coverage , }\DIFdelend \DIFaddbegin \DIFadd{interval coverage }\DIFaddend and risk-conditioned inference under
+asymmetric costs. \DIFdelbegin %DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \emph{Study 5\DIFdelbegin \DIFdel{--- }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend Multi-Horizon Evaluation\DIFdelbegin \DIFdel{:}\DIFdelend }\DIFdelbegin \DIFdel{Evaluates }\DIFdelend \DIFaddbegin \DIFadd{, evaluates }\DIFaddend direct
+forecasting at $H \in \{1, 6, 24\}$ \DIFdelbegin \DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{with }\DIFaddend horizon-specific targets and models
+while retaining a common one-step shock definition.
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+
+\subsection{Cross-Network Behavior of $\Delta$-Series Forecasting}
+\label{sec:res-delta}
+Table~\ref{tab:crossnet} summarizes the cross-network effect of $\Delta$-series
+forecasting for the primary shock-eligible series. The benefit is highly
+heterogeneous: pooled MAE decreases by 66.3\% for KOSPO, 12.8\% for G\'EANT,
+3.1\% for CESNET, and 1.7\% for Abilene. The largest gain occurs for KOSPO,
+which also exhibits the greatest level-model headroom, whereas the three public
+backbone networks show substantially smaller gains.
+
+\begin{table}[!t]
+\caption{Cross-Network Effect of $\Delta$-Series Forecasting\label{tab:crossnet}}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrcr}
+\toprule
+        & MAE            & $\Delta$ Better & Level-Model \\
+Network & Reduction (\%) & ($k/n$)         & Headroom \\
+\midrule
+KOSPO   & $+66.3$ & 50/50 & 2.00 \\
+G\'EANT & $+12.8$ & 50/50 & 0.90 \\
+CESNET  & $+3.1$  & 44/50 & 0.71 \\
+Abilene & $+1.7$  & 41/50 & 0.87 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize
+$k/n$ denotes the number of architecture--window combinations in which
+$\Delta$-series forecasting yields lower MAE.
+\end{minipage}
+\end{table}
+
+Across the common population of 84 shock-eligible traffic series,
+$\Delta$-series forecasting improves global MAE in 54 series and degrades it in
+30. The directional advantage is significant under the exact sign test
+($p = 0.012$) and Wilcoxon signed-rank test ($p = 5.3 \times 10^{-4}$), with a
+median improvement of 1.33\%. In contrast, shock-region MAE improves in only 45
+of 84 series and shows no significant directional advantage ($p = 0.586$). For
+KOSPO, none of the seven eligible series improves in shock-region MAE, despite
+its large global benefit. Thus, $\Delta$-series reformulation provides a modest
+but significant overall advantage in global accuracy, while its effect on
+rare-shock forecasting remains heterogeneous.
+
+\DIFaddbegin \subsubsection{Dependence, replication unit, and what carries the benefit}
+\label{sec:res-dependence}
+\DIFadd{Four qualifications bound that statement, each developed in
+Section~S-II of the supplementary material.
+}
+
+\DIFadd{First, the pooled count is dominated by one network: $58$ of the $84$ series
+are CESNET, whose per-series gains are the smallest. Weighting each network
+once raises the global benefit from $1.33\%$ to an equal-weight median of
+$3.99\%$, positive on four of four networks, with a cluster bootstrap over
+networks giving $[+0.91, +7.07]$. Series within a network may also respond to
+the same events; a Kish effective count gives about $41$ independent series in
+place of $84$, at which the pooled sign test reads $p = 0.117$ rather than
+$0.012$. That correction is a conservative bound rather than a test, so we also
+resample contiguous \emph{blocks of time} on a per-network calendar, which
+preserves same-moment dependence between series. The conclusion survives: over
+block lengths from $1$ to $48$ observations the equal-weight median holds at
+$+3.99\%$ with interval $[+2.42, +5.29]$ and $p \le 0.0005$ throughout, and the
+positive fraction holds at $0.643$ with interval $[0.560, 0.702]$, excluding
+$0.5$ at every length. On the shock subset the same bootstrap gives $-1.33\%$
+with intervals spanning zero, consistent with the absence of a shock-region
+advantage.
+}
+
+\DIFadd{Second, the benefit is unevenly distributed and the replication unit decides
+the interval. In display units the $S_1 \rightarrow S_2$ step moves KOSPO from
+$165$ to $69.3$ ($-58.0\%$) but Abilene, CESNET and G\'EANT by only $8.4$,
+$3.1$ and $9.3\%$, so the pooled $-19.6\%$ is the mean of
+$\{-8, -3, -9, -58\}\%$ rather than a typical effect. Over matched seeds that
+step is $-19.56\%$ with interval $[-26.85, -12.27]$; over networks weighted
+once the point estimate is the same but the interval is $[-60.44, +21.32]$. No
+cumulative contrast that is significant at the seed level remains so at the
+network level. We therefore report the seed-level interval as run-to-run
+variability and phrase the contributions against the network-level one. Three
+independent scale normalizations agree with this ordering, so it is not an
+artifact of the MASE denominator: over $S_1 \rightarrow S_2$, sMAPE falls
+$8.32 \rightarrow 3.66$ on KOSPO against $5.21 \rightarrow 4.77$,
+$23.32 \rightarrow 22.43$ and $20.10 \rightarrow 16.48$ on the others, nMAE
+falls $8.11 \rightarrow 3.40\%$ against $5.19 \rightarrow 4.76$,
+$23.74 \rightarrow 23.01$ and $15.63 \rightarrow 14.17\%$, and seasonal MASE
+falls $1.806 \rightarrow 0.758$ on KOSPO but by $0.03$ or less elsewhere.
+}
+
+\DIFadd{Third, the gain belongs to the predicted quantity rather than to the inputs.
+Differencing the \emph{target} alone, with the level window unchanged, recovers
+$27\%$, $35\%$ and $52\%$ of the gap on KOSPO, Abilene and CESNET and beats
+$S_2$ outright on G\'EANT; differencing the \emph{input} alone is destructive
+everywhere. This is the matched residual control the baseline-weakness
+objection calls for, and NLinear --- a linear map on the level anchored at the
+last observation --- recovers $75.3\%$ of the KOSPO gap by the same mechanism.
+}
+
+\DIFadd{Fourth, a MASE-1 below one does not mean the model beats persistence on the
+test period, because the denominator is a development-period reference. Scored
+against test-period persistence, all six stages are significantly worse on
+G\'EANT, and a seasonal naive beats every stage on KOSPO's shock subset.
+}\DIFaddend \subsection{Conditional Benefit and Forecasting Headroom}
+\DIFaddbegin \label{sec:res-headroom}
+\DIFaddend Fig.~\ref{fig_headroom} shows that larger $\Delta$-series gains are generally
+associated with greater forecasting headroom. Across the 84 shock-eligible
+series, the within-network pooled association is significant
+($\rho = 0.448$, $p = 1.9 \times 10^{-5}$), while the architecture-level
+association across 20 network--architecture combinations is stronger
+($\rho = 0.808$, $p = 1.7 \times 10^{-5}$). However, series-level associations
+vary across networks, including a non-positive relationship within CESNET,
+indicating that headroom is not a universal predictor of $\Delta$-series
+benefit.
+
+\begin{figure}[!t]
+\centering
+\figorbox{fig2_headroom_vs_gain}{\columnwidth}
+\caption{Forecasting headroom versus realized $\Delta$-series MAE reduction\DIFdelbeginFL \DIFdelFL{across }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{.
+Each point is one of the $84$ shock-eligible traffic series, at the single
+architecture--window configuration released for it, with the ten seeds
+averaged; the four }\DIFaddendFL networks \DIFaddbeginFL \DIFaddFL{are distinguished by marker. Headroom is
+$H_i = \mathrm{MASE}_{i,\mathrm{level}}$ as defined in~\eqref{eq:headroom} }\DIFaddendFL and
+\DIFdelbeginFL \DIFdelFL{architectures}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{the ordinate is $B_{\Delta,i}$ of~\eqref{eq:benefit}}\DIFaddendFL . The vertical dotted line
+marks \DIFdelbeginFL \DIFdelFL{$\mathrm{MASE} = 1$: series to its right have }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{$\mathrm{MASE}\text{-}1 = 1$, that is, }\DIFaddendFL a \DIFaddbeginFL \DIFaddFL{one-step MASE at which the }\DIFaddendFL level
+model\DIFdelbeginFL \DIFdelFL{whose }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{'s test-period }\DIFaddendFL error \DIFdelbeginFL \DIFdelFL{exceeds that of }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{equals }\DIFaddendFL the
+\DIFdelbeginFL \DIFdelFL{no-change }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{\emph{development-period} naive scaling reference of~\eqref{eq:mase}. It is a
+scaling landmark, not a comparison against a naive }\DIFaddendFL forecast \DIFaddbeginFL \DIFaddFL{evaluated on the
+test period; the two differ whenever the test period is easier or harder than
+the development period, and both are reported separately in
+Table~S-IV}\DIFaddendFL . The dashed line denotes the OLS fit.}
+\label{fig_headroom}
+\end{figure}
+
+The association is not explained solely by simple first-order temporal
+dependence. Lag-1 autocorrelation is significant only in the pooled analysis
+and becomes non-significant after accounting for network-level differences,
+whereas forecasting headroom remains significant in the within-network pooled
+and architecture-level analyses. A two-descriptor OLS model explains
+$R^2 = 0.457$ of the variation in $\Delta$-series benefit, with headroom
+showing the stronger association.
+
+A reparameterization control further supports this interpretation. On the
+primary KOSPO series, the level GRU yields MAE 162.0, compared with 69.0 for
+the $\Delta$-series GRU, while NLinear achieves 91.9 and recovers 75.3\% of the
+gap. This suggests that KOSPO represents a high-headroom regime in which
+reparameterization is particularly beneficial.
+\DIFdelbegin \DIFdel{Because headroom }\DIFdelend \DIFaddbegin 
+
+\subsubsection{How much of the association is the shared denominator}
+\DIFadd{The permutation null of Section~\ref{sec:res-headroom} isolates the
+contribution of the shared $E_{\mathrm{level},i}$. Its distribution is centered
+at $\rho = 0.046$ with a $95\%$ range of $[-0.130, +0.211]$, against an observed
+within-network $\rho = 0.448$ that lies far outside it (permutation
+$p < 5 \times 10^{-4}$). The definitions alone therefore account for roughly a
+tenth of the observed association. The two contrasts that share no term with
+$\mathcal{H}_i$ fall on the null as expected ($p = 0.30$ }\DIFaddend and \DIFdelbegin \DIFdel{relative
+$\Delta$-series benefit
+share the level-model error in their definitions, however, }\DIFdelend \DIFaddbegin \DIFadd{$0.35$), which
+validates the construction. The reviewer-identified mechanism is thus real but
+small.
+}
+
+\subsubsection{The association does not transfer out of period}
+\DIFadd{Replacing the retrospective headroom with the prospective
+$\mathcal{H}_i^{\mathrm{val}}$ of~\eqref{eq:headroom-val}, which shares no
+observation with the outcome, reduces the within-network association from
+$\rho = 0.448$ ($p = 1.9 \times 10^{-5}$) to $\rho = 0.210$
+($p = 0.056$) --- no longer significant at the conventional level --- and }\DIFaddend the
+\DIFdelbegin \DIFdel{observed relationship should be interpreted as descriptive and condition-dependent rather than causal or universally predictive}\DIFdelend \DIFaddbegin \DIFadd{two-descriptor model from $R^2 = 0.457$ to $0.187$. The drop is larger than the
+permutation null can explain, and is attributable instead to headroom's own
+period-to-period instability: development-period headroom predicts test-period
+headroom at only $\rho = 0.335$ ($p = 0.0018$). The association is consequently
+reported as a within-period description, not as a predictive relationship.
+}
+
+\DIFadd{What does transfer is weaker but directly usable. Development-period benefit
+predicts test-period benefit at $\rho = 0.416$ ($p = 8.2 \times 10^{-5}$), and
+applying a threshold to $\mathcal{H}_i^{\mathrm{val}}$ as a deployment rule
+yields the behavior in Table~\ref{tab:screen}. At
+$\mathcal{H}_i^{\mathrm{val}} \ge 1$ --- the level model failing to beat
+no-change on the series' own development period --- all seven selected series
+improved on the test period, against a base rate of $0.643$, with a median gain
+of $18.6\%$ versus $0.9\%$ for the rejected series
+($p = 1.9 \times 10^{-5}$). Recall is low by construction, which is the
+appropriate trade for a conservative switch-over rule, and the rule is
+presented as a high-precision filter rather than as a general predictor: the
+underlying prospective association is significant only on G\'EANT
+($\rho = 0.661$, $p = 0.038$) and is essentially absent on the largest network
+($\rho = 0.070$ on CESNET)}\DIFaddend .
+
+\DIFaddbegin \begin{table}[!t]
+\caption{\DIFaddFL{Prospective Screening on $\mathcal{H}^{\mathrm{val}}$, Applied to
+Development Data Only}\label{tab:screen}}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrrr}
+\toprule
+$\mathcal{H}^{\mathrm{val}}$ & Sel. & Precision & Gain, sel.
+ & Gain, rej. & MW \\
+threshold & series & (base 0.643) & (\%) & (\%) & $p$ \\
+\midrule
+0.80 & 60 & 0.617 & 2.04 & 0.74 & 0.312 \\
+0.90 & 23 & 0.739 & 3.55 & 0.76 & 0.021 \\
+1.00 &  7 & \textbf{1.000} & \textbf{18.63} & 0.90 & $1.9\times10^{-5}$ \\
+1.10 &  4 & 1.000 & 20.29 & 1.17 & 0.003 \\
+1.25 &  2 & 1.000 & 22.72 & 1.24 & 0.083 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DIFaddend \subsection{Effects of Successive Risk-Aware Configurations}
+Fig.~\ref{fig_components} summarizes the marginal effect of each successive
+configuration on global and shock-region MAE. Adaptive shock-aware learning
+($S_3$ vs. $S_2$) produces the clearest trade-off: shock-region MAE improves in
+66 of 84 series, with a median improvement of 1.02\% and significant sign and
+Wilcoxon tests, whereas global MAE worsens in 66 of 84 series, with a median
+change of $-0.82\%$. Thus, emphasizing rare shocks improves shock-specific
+accuracy at the expense of global performance.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Global MAE]{\figorbox{fig3a_component_effect_global_mae}{0.48\textwidth}%
+\label{fig_comp_global}}
+\hfil
+\subfloat[Shock-region MAE]{\figorbox{fig3b_component_effect_shock_mae}{0.48\textwidth}%
+\label{fig_comp_shock}}
+\caption{Marginal effects of successive forecasting configurations across
+network environments: (a) relative change in global MAE and (b) relative change
+in shock-region MAE compared with the preceding configuration. Negative values
+indicate lower error and therefore improved forecasting performance.}
+\label{fig_components}
+\end{figure*}
+
+The auxiliary shock-probability head ($S_4$ vs. $S_3$) does not provide an
+additional point-forecasting benefit: both global and shock-region MAE improve
+in only 28 of 84 series, with significant directional degradation.
+Heteroscedastic regression ($S_5$ vs. $S_4$) shows heterogeneous effects
+without a consistent point-accuracy improvement. These results confirm that the
+successive risk-aware components serve different roles rather than providing
+monotonically additive gains. \DIFaddbegin \DIFadd{Both head results are, however, carried by a
+single network: neither survives the removal of CESNET ($p = 0.845$ globally
+and $0.327$ on shocks), and the shock-region cluster bootstrap over networks
+includes zero. They are reported as CESNET-specific rather than general.
+}\DIFaddend 
+
+\DIFaddbegin \subsubsection{The shock weight, selected rather than annealed}
+\label{sec:res-alphaval}
+\DIFadd{Because $\alpha$ is annealed rather than fitted, its effect is reported as a
+sweep over fixed values with the epoch budget held constant, and then as a
+hyperparameter selected on the held-out slice. Section~S-III of the
+supplementary material gives both; Fig.~S-1 and Table~S-V show the
+trajectories and their endpoints, and Table~S-VI the stage-by-stage result.
+}
+
+\DIFadd{Holding the epoch budget fixed matters, because a weighted objective degrades
+the monitored loss sooner: on Abilene the mean stopping epoch falls from $55.8$
+at $\alpha = 0$ to $14.8$ at $\alpha = 8$, and what looks like a collapse under
+the released rule ($+18.6\%$ shock-region MASE-1) reverses to $-12.5\%$ once
+every cell receives the same number of steps. With the budget fixed, $21$ of
+$48$ global cells are significant and \emph{all} are degradations, while $21$
+of $48$ shock-region cells are significant and $17$ are improvements.
+}
+
+\DIFadd{Selected on validation, the weight is criterion-dependent and unstable:
+validation global error chooses small weights and validation shock error large
+ones (per-network means $0.05$ against $1.48$ on Abilene, $0.98$ against
+$4.00$ on KOSPO), G\'EANT's global selection spans the entire grid across
+seeds, and KOSPO's shock selection sits at the grid maximum on all five. We
+therefore report selected weights as ranges and treat the protocol, not the
+value, as the contribution. $S_2$ is carried through the grid as a control and
+is invariant in all $20$ cells.
+}
+
+\DIFadd{The selection splits the components. Against $S_2$ at the shock-selected
+weight, $S_3$ improves shock-region MASE-1 on all four networks by $3.09\%$ on
+average, against $1.24\%$ at the released weight --- the measured benefit more
+than doubles --- while its global error rises from $+0.48\%$ to $+4.78\%$ above
+$S_2$. The released annealed weight was sitting where the component does little
+in either direction; selected honestly, the weighted loss is a real exchange of
+global accuracy for rare-event accuracy. No such rescue is available for the
+rest: $S_5$ stays worse than $S_2$ on shock-region accuracy on three of four
+networks and $S_6$ on all four by $12.0\%$, every network significant. A
+well-chosen weight does not make an auxiliary head, a heteroscedastic
+objective, or a risk-conditioned inference rule earn its place.
+}
+
+\DIFadd{Crossing the three components in the backbone-controlled
+$2 \times 2 \times 2$ design of Section~\ref{sec:factorial} agrees: the shock
+weighting costs $+1.16\%$ of global MAE ($p = 4.9 \times 10^{-5}$) and the head
+$+1.46\%$, the heteroscedastic objective alone costs $+5.04\%$ of shock-region
+MASE-1 ($p = 4.2 \times 10^{-4}$), and none of the three two-way interactions
+is significant, so the cumulative ordering does not rescue any component
+through its companions.
+}\DIFaddend \subsection{Uncertainty Quality, Shock-Threshold Sensitivity, and
+Decision-Oriented Value}
+The heteroscedastic uncertainty produced by $S_5$ provides useful relative
+ranking information. Across all four networks, predicted standard deviation is
+positively associated with absolute forecasting error, with mean Spearman
+correlations ranging from 0.185 to 0.441. It also discriminates shock from
+normal targets in Abilene, CESNET, and G\'EANT (AUC 0.802, 0.921, and 0.678,
+respectively), whereas KOSPO is close to chance (0.509). \DIFdelbegin %DIFDELCMD < 
+%DIFDELCMD < \begin{figure*}[!t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \subfloat[Reliability: all targets (solid) vs. shocks (dotted)]{%
+%DIFDELCMD <   \figorbox{fig4a_reliability}{0.44\textwidth}\label{fig_unc_cov}}
+%DIFDELCMD < \hfil
+%DIFDELCMD < \subfloat[Does $\hat{\sigma}$ order the targets?]{%
+%DIFDELCMD <   \figorbox{fig4b_sigma_ranking}{0.44\textwidth}\label{fig_unc_rank}}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Uncertainty quality of $S_5$: (a) empirical interval coverage for all
+and shock targets, with the diagonal indicating perfect calibration; (b)
+error-ranking correlation and shock-discrimination AUC relative to chance.}}
+%DIFAUXCMD
+%DIFDELCMD < \label{fig_uncertainty}
+%DIFDELCMD < \end{figure*}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{Fig.~S-3 of the
+supplementary material plots both the reliability curves and the
+error-ranking statistics.
+}\DIFaddend 
+
+
+Despite this ranking utility, uncertainty is substantially less reliable as a
+calibrated probabilistic quantity during shocks. \DIFaddbegin \DIFadd{Central $(1-a)$ intervals are
+formed as
+$\hat{y}_{t+H} \pm \Phi^{-1}\!\left(0.5 + (1-a)/2\right)
+\hat{\sigma}_t^{\mathrm{level}}$, with the predictive standard deviation
+converted to the level scale as in~\eqref{eq:quantile-level}; the standardized
+residual has a standard deviation of $1.02$, $0.82$, $0.97$ and $2.08$ over all
+targets, which confirms that the two are on one scale. }\DIFaddend The empirical coverage
+of nominal 90\% intervals is 0.922--0.964 over all test observations but
+decreases to 0.575, 0.597, 0.240, and 0.150 for shock targets in Abilene,
+CESNET, G\'EANT, and KOSPO, respectively.
+\DIFdelbegin \DIFdel{Thus, $S_5$ is better interpreted as an
+informative relative uncertainty signal than as a calibrated predictive
+distribution in the rare-event regime. }\DIFdelend 
+
+\DIFdelbegin \DIFdel{Threshold sensitivity further confirms that shock-aware effects depend on the adopted shock definition. After regenerating labels and retraining the shock-dependent configurations for }\DIFdelend \DIFaddbegin \subsubsection{Proper scores}
+\label{sec:res-scores}
+\DIFadd{Coverage alone cannot settle whether this is miscalibration, because the shock
+subset is selected by the outcome being extreme; a correctly calibrated
+forecaster would also under-cover such a subset. Two strictly proper scores
+resolve it, each against the constant predictive standard deviation that
+minimizes the same score \emph{on the same subset} and therefore faces the same
+selection. Over all targets the interval score favors the heteroscedastic
+model in $34$ of $40$ network--seed cells
+($p = 8.4 \times 10^{-6}$) while the continuous ranked probability score is
+indistinguishable ($19$ of $40$, $p = 0.87$); on the shock subset both scores
+reject it in $0$ of $40$ cells ($p = 1.8 \times 10^{-12}$). The constant
+reference is fitted on the evaluation subset itself, so the shock-region result
+is not explained by outcome-conditioned selection --- the defense that coverage
+alone would invite. Section~S-IV of the supplementary material gives the
+per-network scores, the interval widths, and the comparison against an
+unweighted ($\alpha = 0$) variant, which the learned weighting beats on all
+four shock-region metrics on four of four networks while widening intervals
+everywhere.
+}
+
+\subsubsection{Sensitivity to the shock threshold}
+\DIFadd{Study~3 regenerates the labels at }\DIFaddend each $\tau$ \DIFdelbegin \DIFdel{, both }\DIFdelend \DIFaddbegin \DIFadd{and retrains every
+shock-dependent configuration, so this is not a post-hoc relabeling of one set
+of fits. Both }\DIFaddend the magnitude and \DIFdelbegin \DIFdel{direction of }\DIFdelend \DIFaddbegin \DIFadd{the direction of the }\DIFaddend shock-region changes \DIFdelbegin \DIFdel{vary across networks and thresholds.
+Risk-conditioned inference ($S_6$ vs. $S_5$) is the most consistent case ,
+increasing }\DIFdelend \DIFaddbegin \DIFadd{move
+with the network and the threshold, which is itself the finding: the
+shock-aware effects above are properties of the adopted shock definition rather
+than of the traffic alone. The one consistent case is risk-conditioned
+inference, which increases }\DIFaddend shock-region MAE in \DIFdelbegin \DIFdel{15 of 16 }\DIFdelend \DIFaddbegin \DIFadd{$15$ of the $16$
+}\DIFaddend threshold--network combinations\DIFdelbegin \DIFdel{.
+}%DIFDELCMD < 
+%DIFDELCMD < \begin{figure*}[!t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \figorbox{fig5_threshold_sensitivity}{\textwidth}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Shock-region MAE sensitivity to threshold $\tau$ after retraining
+shock-dependent configurations. Positive values indicate degradation.}}
+%DIFAUXCMD
+%DIFDELCMD < \label{fig_tau}
+%DIFDELCMD < \end{figure*}
+%DIFDELCMD < 
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{, the conclusion the decision analysis below
+reaches by another route. Fig.~S-2 of the supplementary material plots the
+sweep.
+}\subsubsection{Decision-oriented value and the choice of decision rule}
+\label{sec:res-cost}
+\DIFaddend Despite this shock-region degradation, $S_6$ \DIFdelbegin \DIFdel{can improve decision-oriented
+performance under sufficiently asymmetric costs. When }\DIFdelend \DIFaddbegin \DIFadd{does reduce asymmetric cost
+relative to $S_5$: when }\DIFaddend underprediction is weighted 5:1 relative to
+overprediction, global cost decreases in all four networks by 7.6\%\DIFdelbegin \DIFdel{on average; }\DIFdelend \DIFaddbegin \DIFadd{, and }\DIFaddend at
+10:1 \DIFdelbegin \DIFdel{, the average reduction is }\DIFdelend \DIFaddbegin \DIFadd{by }\DIFaddend 8.7\%, with the largest reduction of 29.4\% for KOSPO. \DIFaddbegin \DIFadd{Costs are
+averaged over observations within a network--seed cell and then over cells, so
+each network contributes equally and none dominates through its test length;
+every cost figure in this section follows that convention. }\DIFaddend These cost ratios
+are sensitivity settings rather than empirically calibrated operator costs.
+\DIFdelbegin \DIFdel{Overall, the
+results distinguish uncertainty
+ranking, probabilistic calibration, point
+accuracy, }\DIFdelend \DIFaddbegin 
+
+\DIFadd{That comparison, however, is against the mean forecast rather than against the
+rule the same predictive distribution implies. Table~S-VIII of the
+supplementary material adds four controls. $S_6$ clears the floor, beating
+test-period persistence by $7.9$--$15.9\%$ globally, and the uncertainty
+ordering carries information, since permuting it removes most of the gain
+($-2.9$ to $-8.7\%$ becomes $-0.7$ to $-0.3\%$). But the cost-optimal quantile
+of~\eqref{eq:quantile-level} --- one closed-form expression in the quantities
+$S_5$ already produces --- dominates $S_6$ at exactly the asymmetries the claim
+concerns, reaching $-17.5\%$ at 5:1 }\DIFaddend and \DIFdelbegin \DIFdel{decision-oriented utility: }\DIFdelend \DIFaddbegin \DIFadd{$-40.0\%$ at 10:1 against }\DIFaddend $S_6$\DIFdelbegin \DIFdel{should be justified by an
+explicit asymmetric decision objective rather than by improved shock-region
+point accuracy}\DIFdelend \DIFaddbegin \DIFadd{'s
+$-7.6\%$ and $-8.7\%$. On the shock subset it wins on all four networks at both
+ratios ($p < 0.001$ throughout), where $S_6$ is in fact \emph{more expensive}
+than the plain mean forecast ($+7.1$, $+3.9$, $+1.2$ and $+0.0\%$ at
+$\kappa = 1, 2, 5, 10$, significantly so at the first three). Across the full
+grid $S_6$ is significantly cheaper than a control in $6$ of $24$
+rule--ratio cells and significantly more expensive in $14$}\DIFaddend .
+
+\DIFaddbegin \DIFadd{The ordering holds on every network individually, which the pooled table
+conceals. At $\kappa = 10$ the quantile reduces global cost by $52.7$, $40.2$,
+$25.7$ and $41.2\%$ on Abilene, CESNET, G\'EANT and KOSPO against $1.1$, $2.6$,
+$1.8$ and $29.4\%$ for $S_6$, and shock-subset cost by $52.9$, $46.6$, $46.2$
+and $20.7\%$ while $S_6$ \emph{increases} it on three of the four. Per-network
+costs for every rule and ratio are released with the result files.
+}
+
+\DIFadd{Two qualifications keep this from being stated more broadly than the evidence
+allows. The quantile's global advantage is a property of strong asymmetry: at
+$\kappa = 10$ it is decisive on all four networks, but at $\kappa = 5$ the
+pooled margin over $S_6$ is not significant ($-9.3\%$, $p = 0.35$) because
+G\'EANT and KOSPO favor $S_6$ there, and at $\kappa = 2$ the quantile is
+globally \emph{worse} ($+9.2\%$). On the shock subset, in contrast, it wins on
+all four networks at every ratio from 2 upward ($-9.1\%$, $-28.7\%$, $-43.1\%$
+at $\kappa = 2, 5, 10$). The claim this paper makes is therefore the narrower
+one: for rare-event decisions at any meaningful asymmetry, and for global
+decisions at strong asymmetry, the quantile is the better rule.
+}
+
+\DIFadd{The reason is visible in the controls. The best constant shrinkage stays near
+$0.64$ for every $\kappa$ from 1 to 10, so shrinkage simply does not respond to
+asymmetry: contracting the predicted change toward zero reduces its magnitude
+without displacing it in the direction the loss rewards. Notably, the one
+network on which $S_6$ looks strongest, KOSPO at $-26$ to $-29\%$, is the
+network whose predictive distribution is worst calibrated, which weakens rather
+than supports the case for it.
+}
+
+\subsubsection{Why the remaining advantage is not uncertainty}
+\label{sec:res-direction}
+\DIFadd{Two further controls, developed in Section~S-V of the supplementary material
+with the full cost table, remove what is left of the case for $S_6$.
+}
+
+\DIFadd{The first gives the rule its fairest hearing by selecting
+$(\gamma, \tau_\sigma)$ on the asymmetric cost itself rather than on validation
+MAE. The criterion does matter --- at $\kappa = 10$ the two validation surfaces
+rank the grid with Spearman $0.873$, $-0.730$, $0.727$ and $-0.462$ on
+Abilene, CESNET, G\'EANT and KOSPO, in opposite directions on two of them ---
+but it buys almost nothing: $-0.64\%$ of global cost at $\kappa = 10$ and a
+significant $+0.46\%$ on the shock subset. Widening the grid from $3 \times 3$
+to $7 \times 6$ changes the selected values substantially and the outcome
+hardly at all, and leaves the quantile ahead by $-32.2\%$ globally and
+$-43.1\%$ on shocks. A margin that moves by at most $1.1$ percentage points
+when the grid grows fivefold is not a property of the grid.
+}
+
+\DIFadd{The second asks what the residual reduction is made of. Shrinking a predicted
+change toward zero lowers the forecast where an increase is predicted and
+\emph{raises} it where a decrease is predicted, and under an underprediction
+penalty raising a forecast is cheap insurance. Splitting by the sign of the
+predicted change --- not of the realized one --- shows that this, and not
+uncertainty, is what remains. At $\kappa = 10$ the predicted-decrease subset
+accounts for $118\%$ of $S_6$'s total global reduction, the excess being the
+damage done on the other half, which is uniform across networks ($+3.2$,
+$+3.7$, $+3.0$ and $+3.4\%$). The share rises with the asymmetry --- $87$,
+$108$, $116$ and $118\%$ at $\kappa = 1, 2, 5, 10$ --- and a constant
+shrinkage, which receives no uncertainty input whatsoever, reproduces the
+signature. Cost-based selection makes the asymmetry larger, not smaller: the
+decrease subset then accounts for $111$ to $233\%$ of the change. The quantile
+behaves as its derivation predicts, improving \emph{both} subsets on every
+network. We therefore do not claim that $S_6$ extracts decision value from
+uncertainty.
+}\DIFaddend \subsection{Multi-Horizon Behavior}
+Finally, we examine whether the conditional benefit of $\Delta$-series
+forecasting persists across direct forecasting horizons
+$H \in \{1, 6, 24\}$. As shown in Table~\ref{tab:horizon}, the effect is
+non-monotonic and network-dependent. KOSPO retains a substantial advantage
+across all horizons, whereas G\'EANT and Abilene degrade at $H = 24$, and
+CESNET reverses its $H = 6$ degradation to a 7.1\% improvement at $H = 24$.
+\DIFaddbegin \DIFadd{The horizons are not comparable across resolutions: $H = 24$ spans one day on
+the three hourly networks and twenty-four days on KOSPO, where it also exceeds
+that series' own input window by a factor of $3.4$.
+}
+
+\DIFadd{Two limits bound how far the shock-region results at long horizons can be read.
+First, the number of evaluable shock targets is small and falls quickly with the
+threshold --- $70$, $32$, $10$ and $5$ on Abilene and $16$, $10$, $9$ and $5$ on
+KOSPO at $\tau = 1.5$, $2.0$, $2.5$ and $3.0$ --- so that $12$ of the $48$
+network--horizon--threshold cells rest on fewer than ten observations. Counts
+are reported with every shock-region figure for this reason. Second, as
+Section~\ref{sec:shock} notes, the shock label attached to an $H$-step target is
+that of the final one-step change into the target, which at $H = 24$ overlaps
+the $H$-step-change definition by only $0.015$ to $0.283$. Long-horizon
+shock-region numbers therefore describe performance on targets preceded by a
+large single step rather than the forecasting of large multi-step movements.
+}
+
+\DIFadd{Scoring instead on whether a shock occurred \emph{anywhere} in the intervening
+horizon asks a different question, and at long horizons it is no longer a
+rare-event one: that definition covers $61.0$, $55.9$, $44.5$ and $17.7\%$ of
+all evaluable targets at $H = 24$ on KOSPO, Abilene, G\'EANT and CESNET,
+against $10$, $32$, $25$ and $37$ targets under the endpoint definition. We
+therefore score both populations from one set of fits rather than defending
+one, because the choice is not presentational
+(Table~S-VII of the supplementary material). At $H = 24$ on KOSPO they
+disagree with significance on both sides and with non-overlapping intervals:
+the endpoint population says the reformulation costs $8.34\%$ of shock-region
+accuracy ($p = 2.0\times10^{-5}$), the within-horizon population that it gains
+$8.67\%$ ($p = 0.0056$). Of the $60$ network--horizon--contrast cells, $11$
+change sign between the two. Most of the disagreement follows from difficulty:
+the within-horizon population is not selected on the quantity being predicted,
+so the level model's shock-region MASE-1 on it is only $0.45$ to $0.79$ times
+its endpoint value at $H = 24$. The endpoint definition is the harder test and
+the one aligned with the forecast target, and it is what the long-horizon
+numbers here use; the two coincide exactly at $H = 1$, which is the
+construction check.
+}\DIFaddend 
+
+
+\begin{table}[!t]
+\caption{Multi-Horizon $\Delta$-Series Performance\label{tab:horizon}}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrr}
+\toprule
+Network & $H = 1$ & $H = 6$ & $H = 24$ \\
+\midrule
+KOSPO   & $+61.8\%$ & $+49.0\%$ & $+37.1\%$ \\
+G\'EANT & $+10.5\%$ & $+0.9\%$  & $-2.7\%$ \\
+Abilene & $+4.4\%$  & $-0.9\%$  & $-6.6\%$ \\
+CESNET  & $+1.5\%$  & $-2.2\%$  & $+7.1\%$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize
+Positive values indicate MAE reduction under $\Delta$-series forecasting.
+Results are pooled across architectures within each horizon; $H = 1$ therefore
+differs from Table~\ref{tab:crossnet}, which additionally pools across
+input-window settings.
+\end{minipage}
+\end{table}
+
+\DIFaddbegin \DIFadd{The multi-horizon study uses three seeds per series rather than the five of the
+cross-series study, so its $H = 1$ counts are re-estimated on a smaller seed
+set and need not reproduce those of Section~\ref{sec:res-delta} exactly; the
+manifest of Table~S-III states the seed count of each block.
+}\DIFaddend Across the 84 eligible series, global MAE improves in 51, 38, and 54 series at
+$H = 1$, 6, and 24, respectively. The directional advantage is significant only
+at $H = 24$ (54/84, $p = 0.012$; median improvement 3.42\%), driven primarily
+by CESNET (42/58, $p = 8.6 \times 10^{-4}$). In contrast, shock-region MAE at
+$H = 24$ improves in only 27 of 84 series ($p = 0.0014$; median change
+$-1.97\%$), indicating significant degradation despite the global improvement.
+
+The headroom--benefit association remains significant at the architecture level
+across all horizons ($\rho = 0.854$, $0.621$, $0.787$) and within networks
+($\rho = 0.405$, $0.270$, $0.253$ for $H = 1$, 6, 24, respectively). In
+contrast, the between-network association changes from $\rho = 1.00$ at
+$H = 1$ to $-0.40$ and $-0.60$ at $H = 6$ and $H = 24$. Thus, forecasting
+headroom remains informative within a given horizon but does not provide a
+horizon-invariant ranking of network-level $\Delta$-series benefit.
+
+Overall, $\Delta$-series benefit is horizon-, network-, and
+evaluation-region-dependent rather than monotonically decreasing with
+forecasting horizon. In particular, its global advantage re-emerges at
+$H = 24$, while shock-region performance significantly deteriorates. For the
+hourly datasets, however, $H = 24$ coincides with the daily seasonal cycle; the
+re-emergence of global benefit at this horizon should therefore be interpreted
+in conjunction with this periodic alignment rather than attributed solely to
+increasing forecast horizon.
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+This study \DIFdelbegin \DIFdel{investigated risk-aware network traffic forecasting from a
+conditional perspective, examining }\DIFdelend \DIFaddbegin \DIFadd{examined }\DIFaddend when forecasting representations and risk-aware mechanisms
+provide measurable benefits and what trade-offs they introduce\DIFdelbegin \DIFdel{. The framework was evaluated }\DIFdelend \DIFaddbegin \DIFadd{, }\DIFaddend across
+heterogeneous network environments, traffic series, \DIFdelbegin \DIFdel{forecasting }\DIFdelend architectures, shock
+definitions \DIFdelbegin \DIFdel{, }\DIFdelend and prediction horizons.
+
+The results show that $\Delta$-series forecasting is condition-dependent rather
+than universally beneficial. It provides a significant overall advantage in
+global accuracy across the shock-eligible series \DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{--- positive on all four
+networks when each is weighted once --- }\DIFaddend but no corresponding overall advantage
+in shock-region accuracy\DIFaddbegin \DIFadd{, and the benefit is attributable to differencing the
+prediction target rather than the input window}\DIFaddend . Forecasting headroom is
+\DIFdelbegin \DIFdel{significantly
+associated with $\Delta$-series benefit in the within-network pooled and
+architecture-level analyses, although this relationship varies across
+individual networks. Headroom should therefore be interpreted as a descriptive
+indicator of potential representation benefit }\DIFdelend \DIFaddbegin \DIFadd{associated with that benefit within the evaluation period, and only about a
+tenth of the association is produced by the level-model error the two
+definitions share. The association nonetheless does not survive being measured
+prospectively, so headroom is reported as a within-period description }\DIFaddend rather
+than a \DIFdelbegin \DIFdel{universal
+predictor. }\DIFdelend \DIFaddbegin \DIFadd{predictor. What does survive is narrower and more useful: a threshold
+applied to a held-out headroom selects, in advance, series on which the
+reformulation pays, at high precision and deliberately low recall.
+}\DIFaddend 
+
+The risk-aware components exhibit distinct trade-offs\DIFdelbegin \DIFdel{. Adaptive shock-aware
+learning improves }\DIFdelend \DIFaddbegin \DIFadd{, and are weaker than the
+cumulative presentation suggests. The shock weighting is an annealed schedule
+rather than a learned quantity, and when it is treated as a hyperparameter the
+sweep shows it exchanging global accuracy for }\DIFaddend shock-region accuracy \DIFdelbegin \DIFdel{while degrading global accuracy ,
+whereas the auxiliary shock-probability }\DIFdelend \DIFaddbegin \DIFadd{without
+ever improving the former. Selected on validation rather than annealed, it is
+the one component that earns its place: it beats the plain $\Delta$-series
+model on rare-event accuracy on all four networks, by twice the margin the
+released configuration reports, and the global cost that purchases it becomes
+visible at the same time. The selection is criterion-dependent and unstable
+across seeds, so the protocol rather than the value is what we offer. The
+auxiliary }\DIFaddend head does not improve point forecasting \DIFdelbegin \DIFdel{under the evaluated configuration. Heteroscedastic regression provides }\DIFdelend \DIFaddbegin \DIFadd{and its apparent effect is
+carried by one network; heteroscedastic regression gives }\DIFaddend useful relative
+uncertainty \DIFdelbegin \DIFdel{information, but its probabilistic calibration
+deteriorates substantially during shocks . Risk-conditioned inference likewise
+does not generally improve shock-region point accuracy, yet can reduce
+}\DIFdelend \DIFaddbegin \DIFadd{but during shocks is worse than a constant variance under two
+strictly proper scores, which outcome-conditioned selection does not explain.
+In a backbone-controlled factorial none of the three improves either metric on
+the primary series and no interaction is significant, so they should be
+credited only with what the 84-series evidence supports.
+}
+
+\DIFadd{The }\DIFaddend decision-oriented \DIFdelbegin \DIFdel{cost when underprediction is sufficiently more costly than overprediction. These results distinguish global accuracy, rare-event accuracy, uncertainty quality, and decision utility as separate forecasting objectives}\DIFdelend \DIFaddbegin \DIFadd{result is the clearest. Uncertainty-conditioned
+shrinkage reduces asymmetric cost relative to the mean forecast, but on the
+shock subset it is more expensive than doing nothing, and it is beaten on all
+four networks by the cost-optimal quantile of the same predictive distribution
+--- at every asymmetry from 2:1 upward on the shock subset, and at 10:1
+globally. This survives giving the rule its fairest hearing: selecting its
+parameters on the asymmetric cost itself buys under one percent globally, is
+significantly worse on shocks, and widening the grid fivefold moves the
+quantile's margin by less than a percentage point. Nor is the residual
+reduction informational. Contracting a forecast toward no change raises it
+where a decrease is predicted and lowers it where an increase is; splitting by
+that sign shows the predicted-decrease subset accounting for all of the gain
+and more while the other half is uniformly worse, a constant shrinkage with no
+uncertainty input reproduces the pattern, and cost-based selection makes it
+more directional rather than less. A quantile responds to the asymmetry itself
+and improves both directions on every network. Decision-oriented value
+therefore comes from a calibrated predictive distribution read through a
+standard decision rule, not from an additional inference stage}\DIFaddend .
+
+Multi-horizon evaluation \DIFdelbegin \DIFdel{further shows }\DIFdelend \DIFaddbegin \DIFadd{adds }\DIFaddend that $\Delta$-series benefit is non-monotonic \DIFdelbegin \DIFdel{with forecasting horizon : }\DIFdelend \DIFaddbegin \DIFadd{in
+the horizon --- }\DIFaddend its global advantage weakens at the intermediate horizon \DIFdelbegin \DIFdel{but }\DIFdelend \DIFaddbegin \DIFadd{and
+}\DIFaddend re-emerges \DIFdelbegin \DIFdel{significantly }\DIFdelend at $H = 24$ \DIFdelbegin \DIFdel{, }\DIFdelend while shock-region performance deteriorates \DIFdelbegin \DIFdel{at the same horizon. Collectively, these findings indicate that forecasting }\DIFdelend \DIFaddbegin \DIFadd{--- and that
+at long horizons the conclusion can depend on which shock population is
+scored. Together these results distinguish global accuracy, rare-event
+accuracy, uncertainty quality and decision utility as separate objectives, and
+indicate that }\DIFaddend mechanisms should be selected \DIFdelbegin \DIFdel{according to
+measurable forecasting conditions,
+prediction horizon , and operational objectives }\DIFdelend \DIFaddbegin \DIFadd{against measurable conditions,
+horizon and operational objective }\DIFaddend rather than assumed to \DIFdelbegin \DIFdel{provide universally additiveimprovements}\DIFdelend \DIFaddbegin \DIFadd{be additive}\DIFaddend .
+
+The study is limited by the shock-eligible series selection, \DIFaddbegin \DIFadd{the }\DIFaddend scarcity of
+rare-event observations \DIFdelbegin \DIFdel{, possible within-network dependence, the use of }\DIFdelend \DIFaddbegin \DIFadd{--- several shock-region cells rest on fewer than ten
+evaluable targets --- and }\DIFaddend a normalized rather than operator-calibrated \DIFdelbegin \DIFdel{asymmetric cost
+model, and the limited }\DIFdelend \DIFaddbegin \DIFadd{cost
+model. The binding limitation is the }\DIFaddend number of network environments\DIFdelbegin \DIFdel{. In addition, forecasting headroom and
+relative $\Delta$-series benefit share the }\DIFdelend \DIFaddbegin \DIFadd{: with four,
+the replication unit that matches the claims cannot yield a tight interval, and
+no cumulative contrast significant across seeds remains so across networks. The
+conclusions above are therefore stated at the level the design supports ---
+consistency of direction across all four networks together with resampling
+intervals that exclude zero --- rather than as population-level inference, and
+the headroom association retains a share attributable to the shared
+}\DIFaddend level-model error\DIFdelbegin \DIFdel{in their
+definitions, preventing a causal interpretation of their association.
+}\DIFdelend \DIFaddbegin \DIFadd{, bounded at roughly a tenth but not eliminated.
+}
+
+\DIFaddend Future work will \DIFdelbegin \DIFdel{investigate independently defined prospective headroom measures,
+improved }\DIFdelend \DIFaddbegin \DIFadd{extend the prospective screening rule to more environments,
+where its precision can be estimated rather than demonstrated; improve
+}\DIFaddend shock-regime \DIFdelbegin \DIFdel{uncertainty calibration, deployment-specific cost models,
+broader network environments, and }\DIFdelend \DIFaddbegin \DIFadd{calibration, which no component evaluated here repairs; replace
+the cost proxy with operator-calibrated models; and examine }\DIFaddend adaptation under
+distribution shift.
+
+\DIFdelbegin %DIFDELCMD < \begin{thebibliography}{40}
+%DIFDELCMD < %%%
+\DIFdelend %DIF >  =====================================================================
+\DIFaddbegin \section*{\DIFadd{Code and Data Availability}}
+%DIF >  =====================================================================
+\DIFadd{Code, data-preparation scripts, and aggregated results are available at
+}\url{https://github.com/DoctorPeper/Risk-Aware-Time-Series}\DIFadd{, where
+\texttt{RELEASE.md} enumerates series identifiers, date ranges, dataset
+versions, preprocessing masks, model configurations, seed sets, and selection
+results. The enterprise backbone measurements (KOSPO) are proprietary
+operational data and are not released; the three public benchmarks are
+redistributed as the scripts that rebuild them from their original sources.
+}
+
+\begin{thebibliography}{41}
+
+\bibitem{gneiting2011}
+\DIFadd{T.~Gneiting, ``Making and evaluating point forecasts,'' \emph{J. Amer. Statist.
+Assoc.}, vol.~106, no.~494, pp.~746--762, 2011,
+doi: 10.1198/jasa.2011.r10138.
+}\DIFaddend 
+
+\bibitem{ref1}
+J.~Koumar, T.~Smole\v{n}, K.~Je\v{r}\'abek, and T.~\v{C}ejka, ``Comparative
+analysis of deep learning models for real-world ISP network traffic
+forecasting,'' \emph{IEEE Trans. Netw. Service Manag.}, vol.~23, pp.~715--728,
+2025, doi: 10.1109/TNSM.2025.3636557.
+
+\bibitem{ref2}
+L.~Nie, X.~Wang, S.~Wang, Z.~Ning, M.~S. Obaidat, B.~Sadoun, and S.~Li,
+``Network traffic prediction in industrial Internet of Things backbone
+networks: A multitask learning mechanism,'' \emph{IEEE Trans. Ind. Informat.},
+vol.~17, pp.~7123--7132, 2021, doi: 10.1109/TII.2021.3050041.
+
+\bibitem{ref3}
+S.~Agarwal, S.~Chakraborty, S.~Garg, S.~Bisht, C.~Jain, A.~Gonuguntla, and
+S.~Saini, ``Outage-watch: Early prediction of outages using extreme event
+regularizer,'' in \emph{Proc. 31st ACM Joint Eur. Softw. Eng. Conf. Symp.
+Found. Softw. Eng.}, Athens, Greece, 2023, pp.~682--694, doi:
+10.1145/3611643.3616316.
+
+\bibitem{ref4}
+X.~Lian, C.~Cao, Y.~Liu, X.~Xu, Y.~Zheng, and F.~Zhou, ``Facing anomalies
+head-on: Network traffic anomaly detection via uncertainty-inspired
+inter-sample differences,'' in \emph{Proc. ACM Web Conf.}, Sydney, Australia,
+2025, pp.~3908--3917, doi: 10.1145/3696410.3714621.
+
+\bibitem{ref5}
+P.~Zhang, J.~Li, D.~Ding, H.~Wang, K.~Wang, and X.~Wang, ``A two-step cellular
+network traffic forecasting method integrating decomposition and deep neural
+networks based on Bayesian joint parameter optimization,'' \emph{IEEE Trans.
+Netw. Service Manag.}, vol.~22, no.~5, pp.~4274--4287, 2025, doi:
+10.1109/TNSM.2025.3582533.
+
+\bibitem{ref6}
+A.~L. Portela, S.~E. Ribeiro, R.~A. Menezes, T.~P. de Ara\'ujo, and R.~L.
+Gomes, ``T-for: An adaptable forecasting model for throughput performance,''
+\emph{IEEE Trans. Netw. Service Manag.}, vol.~21, no.~3, pp.~2791--2801, 2024,
+doi: 10.1109/TNSM.2024.3349701.
+
+\bibitem{ref7}
+A.~Gorshenin, A.~Kozlovskaya, S.~Gorbunov, and I.~Kochetkova, ``Mobile network
+traffic analysis based on probability-informed machine learning approach,''
+\emph{Comput. Netw.}, vol.~247, Art. no.~110433, 2024, doi:
+10.1016/j.comnet.2024.110433.
+
+\bibitem{ref8}
+Y.~Gal and Z.~Ghahramani, ``Dropout as a Bayesian approximation: Representing
+model uncertainty in deep learning,'' in \emph{Proc. 33rd Int. Conf. Mach.
+Learn. (ICML)}, New York, NY, USA, 2016, pp.~1050--1059.
+
+\bibitem{ref9}
+A.~Kendall and Y.~Gal, ``What uncertainties do we need in Bayesian deep
+learning for computer vision?'' in \emph{Adv. Neural Inf. Process. Syst.},
+vol.~30, 2017, pp.~5574--5584.
+
+\bibitem{ref10}
+C.~Shyalika, R.~Wickramarachchi, and A.~P. Sheth, ``A comprehensive survey on
+rare event prediction,'' \emph{ACM Comput. Surv.}, vol.~57, no.~3, pp.~1--39,
+2024, doi: 10.1145/3699955.
+
+\bibitem{ref11}
+J.~M. Johnson and T.~M. Khoshgoftaar, ``Survey on deep learning with class
+imbalance,'' \emph{J. Big Data}, vol.~6, pp.~1--54, 2019, doi:
+10.1186/s40537-019-0192-5.
+
+\bibitem{ref12}
+Y.~Zhu, L.~Feng, F.~Zhou, and W.~Li, ``An adaptive ensemble learning paradigm
+with spatial-temporal feature extraction for wireless traffic prediction,''
+\emph{IEEE Trans. Netw. Service Manag.}, vol.~22, no.~2, pp.~1727--1743, 2025,
+doi: 10.1109/TNSM.2024.3522115.
+
+\bibitem{ref13}
+C.~Li, L.~Feng, W.~Li, and F.~Zhou, ``Long-term traffic flow prediction: A
+knowledge-driven graph attention spatio-temporal network,'' \emph{IEEE Trans.
+Netw. Service Manag.}, 2025, doi: 10.1109/TNSM.2025.3595919.
+
+\bibitem{ref14}
+J.~Koumar, K.~Hynek, T.~\v{C}ejka, and P.~\v{S}i\v{s}ka,
+``CESNET-TimeSeries24: Time series dataset for network traffic anomaly
+detection and forecasting,'' \emph{Sci. Data}, vol.~12, no.~1, Art. no.~338,
+2025, doi: 10.1038/s41597-025-04603-x.
+
+\bibitem{ref15}
+B.~Lakshminarayanan, A.~Pritzel, and C.~Blundell, ``Simple and scalable
+predictive uncertainty estimation using deep ensembles,'' in \emph{Adv. Neural
+Inf. Process. Syst.}, vol.~30, 2017, pp.~6405--6416.
+
+\bibitem{ref16}
+G.~E.~P. Box, G.~M. Jenkins, G.~C. Reinsel, and G.~M. Ljung, \emph{Time Series
+Analysis: Forecasting and Control}. Hoboken, NJ, USA: Wiley, 2015.
+
+\bibitem{ref17}
+R.~J. Hyndman and G.~Athanasopoulos, \emph{Forecasting: Principles and
+Practice}. Melbourne, Australia: OTexts, 2018.
+
+\bibitem{ref18}
+C.~Zhang, P.~Patras, and H.~Haddadi, ``Deep learning in mobile and wireless
+networking: A survey,'' \emph{IEEE Commun. Surveys Tuts.}, vol.~21,
+pp.~2224--2287, 2019, doi: 10.1109/COMST.2019.2904897.
+
+\bibitem{ref19}
+W.~Jiang and J.~Luo, ``Graph neural network for traffic forecasting: A
+survey,'' \emph{Expert Syst. Appl.}, vol.~207, Art. no.~117921, 2022, doi:
+10.1016/j.eswa.2022.117921.
+
+\bibitem{ref20}
+X.~Wang, L.~Nie, Z.~Ning, L.~Guo, G.~Wang, X.~Gao, and N.~Kumar, ``Deep
+learning-based network traffic prediction for secure backbone networks in
+Internet of Vehicles,'' \emph{ACM Trans. Internet Technol.}, vol.~22,
+pp.~1--20, 2022, doi: 10.1145/3433548.
+
+\bibitem{ref21}
+Y.~Yang, S.~Geng, B.~Zhang, J.~Zhang, Z.~Wang, Y.~Zhang, and D.~Doermann,
+``Long-term 5G network traffic forecasting via modeling non-stationarity with
+deep learning,'' \emph{Commun. Eng.}, vol.~2, Art. no.~33, 2023, doi:
+10.1038/s44172-023-00081-4.
+
+\bibitem{ref22}
+H.~Ismail Fawaz, G.~Forestier, J.~Weber, L.~Idoumghar, and P.~A. Muller, ``Deep
+learning for time series classification: A review,'' \emph{Data Min. Knowl.
+Discov.}, vol.~33, pp.~917--963, 2019, doi: 10.1007/s10618-019-00619-1.
+
+\bibitem{ref23}
+D.~Ding, M.~Zhang, X.~Pan, M.~Yang, and X.~He, ``Modeling extreme events in
+time series prediction,'' in \emph{Proc. 25th ACM SIGKDD Int. Conf. Knowl.
+Discovery Data Mining}, Anchorage, AK, USA, 2019, pp.~1114--1122, doi:
+10.1145/3292500.3330896.
+
+\bibitem{ref24}
+M.~Abdulrazaq, ``Rare-event prediction in imbalanced data: A unified evaluation
+and optimization framework for high-risk systems,'' \emph{Commun. Phys. Sci.},
+vol.~9, pp.~968--979, 2023.
+
+\bibitem{ref25}
+W.~Chen, K.~Yang, Z.~Yu, Y.~Shi, and C.~P. Chen, ``A survey on imbalanced
+learning: Latest research, applications and future directions,'' \emph{Artif.
+Intell. Rev.}, vol.~57, Art. no.~137, 2024, doi: 10.1007/s10462-024-10759-6.
+
+\bibitem{ref26}
+S.~Makridakis, E.~Spiliotis, V.~Assimakopoulos, A.~A. Semenoglou, G.~Mulder,
+and K.~Nikolopoulos, ``Statistical, machine learning and deep learning
+forecasting methods: Comparisons and ways forward,'' \emph{J. Oper. Res. Soc.},
+vol.~74, pp.~840--859, 2023, doi: 10.1080/01605682.2022.2118629.
+
+\bibitem{ref27}
+E.~Spiliotis, ``Time series forecasting with statistical, machine learning, and
+deep learning methods: Past, present, and future,'' in \emph{Forecasting with
+Artificial Intelligence: Theory and Applications}. Cham, Switzerland: Springer
+Nature, 2023, pp.~49--75, doi: 10.1007/978-3-031-35879-1\_3.
+
+\bibitem{ref28}
+X.~Qiu, X.~Wu, H.~Cheng, X.~Liu, C.~Guo, J.~Hu, and B.~Yang, ``DBLoss:
+Decomposition-based loss function for time series forecasting,'' in \emph{Adv.
+Neural Inf. Process. Syst.}, vol.~38, 2026, pp.~27741--27768, doi:
+10.52202/085713-0936.
+
+\bibitem{ref29}
+G.~Woo, C.~Liu, D.~Sahoo, A.~Kumar, and S.~Hoi, ``ETSformer: Exponential
+smoothing transformers for time-series forecasting,'' in \emph{Proc. 11th Int.
+Conf. Learn. Representations (ICLR)}, Kigali, Rwanda, 2023.
+
+\bibitem{ref30}
+Y.~Nie, N.~H. Nguyen, P.~Sinthong, and J.~Kalagnanam, ``A time series is worth
+64 words: Long-term forecasting with transformers,'' in \emph{Proc. 11th Int.
+Conf. Learn. Representations (ICLR)}, Kigali, Rwanda, 2023.
+
+\bibitem{ref31}
+H.~Zhou, S.~Zhang, J.~Peng, S.~Zhang, J.~Li, H.~Xiong, and W.~Zhang,
+``Informer: Beyond efficient transformer for long sequence time-series
+forecasting,'' in \emph{Proc. AAAI Conf. Artif. Intell.}, vol.~35, 2021,
+pp.~11106--11115, doi: 10.1609/aaai.v35i12.17325.
+
+\bibitem{ref32}
+H.~Wu, J.~Xu, J.~Wang, and M.~Long, ``Autoformer: Decomposition transformers
+with auto-correlation for long-term series forecasting,'' in \emph{Adv. Neural
+Inf. Process. Syst.}, vol.~34, 2021, pp.~22419--22430.
+
+\bibitem{ref33}
+A.~Zeng, M.~Chen, L.~Zhang, and Q.~Xu, ``Are transformers effective for time
+series forecasting?'' in \emph{Proc. AAAI Conf. Artif. Intell.}, vol.~37, 2023,
+pp.~11121--11128, doi: 10.1609/aaai.v37i9.26317.
+
+\bibitem{ref34}
+N.~Tagasovska and D.~Lopez-Paz, ``Single-model uncertainties for deep
+learning,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol.~32, 2019.
+
+\bibitem{ref35}
+D.~Salinas, V.~Flunkert, J.~Gasthaus, and T.~Januschowski, ``DeepAR:
+Probabilistic forecasting with autoregressive recurrent networks,'' \emph{Int.
+J. Forecast.}, vol.~36, pp.~1181--1191, 2020, doi:
+10.1016/j.ijforecast.2019.07.001.
+
+\bibitem{ref36}
+T.~Mallick, J.~Macfarlane, and P.~Balaprakash, ``Uncertainty quantification for
+traffic forecasting using deep-ensemble-based spatiotemporal graph neural
+networks,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~25, no.~8,
+pp.~9141--9152, 2024, doi: 10.1109/TITS.2024.3381099.
+
+\bibitem{ref37}
+P.~Wiessner, G.~Bezirganyan, S.~Sellami, R.~Chbeir, and H.-J. Bungartz,
+``Uncertainty-aware time series anomaly detection,'' \emph{Future Internet},
+vol.~16, Art. no.~403, 2024, doi: 10.3390/fi16110403.
+
+\bibitem{ref38}
+H.~Du, S.~Du, and W.~Li, ``Probabilistic time series forecasting with deep
+non-linear state space models,'' \emph{CAAI Trans. Intell. Technol.}, vol.~8,
+pp.~3--13, 2023, doi: 10.1049/cit2.12085.
+
+\bibitem{ref39}
+K.~Hundman, V.~Constantinou, C.~Laporte, I.~Colwell, and T.~Soderstrom,
+``Detecting spacecraft anomalies using LSTMs and nonparametric dynamic
+thresholding,'' in \emph{Proc. 24th ACM SIGKDD Int. Conf. Knowl. Discovery Data
+Mining}, London, U.K., 2018, pp.~387--395, doi: 10.1145/3219819.3219845.
+
+\bibitem{ref40}
+S.~Schmidl, P.~Wenig, and T.~Papenbrock, ``Anomaly detection in time series: A
+comprehensive evaluation,'' \emph{Proc. VLDB Endow.}, vol.~15, pp.~1779--1797,
+2022, doi: 10.14778/3538598.3538602.
+
+\end{thebibliography}
+
+% IEEEtran puts "\vskip 4\baselineskip plus 1fil" above every biography. The
+% stretch is infinite, so whatever vertical slack is left in the column gets
+% poured into those gaps -- which is why a half-empty closing column pushes the
+% author photos far apart, and why \raggedbottom alone cannot help: its own
+% filler is order-1 glue too, with a coefficient ten thousand times smaller.
+% Removing the stretch fixes the gap at its nominal size and lets the leftover
+% space collect at the foot of the column, where it belongs.
+\makeatletter
+\expandafter\patchcmd\csname\string\IEEEbiography\endcsname
+  {\vskip \@IEEEBIOskipN plus 1fil minus 0\baselineskip}
+  {\vskip \@IEEEBIOskipN}
+  {\typeout{IEEEtran biography skip: patched}}
+  {\typeout{** IEEEtran biography skip: PATCH FAILED **}}
+%DIF >  With the stretch gone, what is left is the nominal gap, 4\baselineskip.
+%DIF >  Halve it. The macro is redefined rather than the \vskip patched again
+%DIF >  because IEEEtran also uses it to decide whether a biography still fits in
+%DIF >  the current column (IEEEtran.cls l.5993); changing only the skip would make
+%DIF >  that test disagree with the space actually inserted.
+\DIFaddbegin \def\@IEEEBIOskipN{2\baselineskip}
+\DIFaddend \makeatother
+\raggedbottom
+
+\newcommand{\authphoto}[1]{%
+  \includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/#1}}
+
+\begin{IEEEbiography}[{\authphoto{swpark.jpg}}]{Seok Woo Park}
+received the B.S. degree in computer information and communication engineering
+and the M.S. degree in electronic information engineering from Kunsan National
+University, Gunsan, South Korea, in 2017 and 2019, respectively, and the Ph.D.
+degree in electronic and radio engineering from the same university in 2024. He
+was a Lecturer with Jeonbuk National University, Jeonju, South Korea, in 2024.
+He is currently a Senior Researcher with the Corporate Research and Development
+Laboratory, JLT Company, Ltd., South Korea. His research interests include
+network traffic forecasting, network slicing and resource management, deep
+learning, physical AI, and intelligent robotic systems.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\authphoto{sskim.jpg}}]{Sung Sik Kim}
+received the M.S. degree in artificial intelligence from Soongsil University, Seoul, 
+South Korea, in 2024. He previously worked with ArtLab Soft and E-Commerce Tech, 
+Seoul, South Korea. He is currently a Senior Researcher with JLT Company, Ltd., 
+South Korea. His research interests include large language models (LLMs), deep learning, 
+retrieval-augmented generation (RAG), security and cryptography, data modeling, 
+and application development.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\authphoto{Thiru.png}}]{Thiruvenkadam Srinivasan}
+(Senior Member, IEEE) was born in India. He received the B.E. degree in
+electrical and electronics engineering from Bharathiar University, in 1999, the
+M.E. degree in power systems from Annamalai University, in 2004, and the Ph.D.
+degree in power distribution system reconfiguration from Anna University,
+India, in 2011. Currently, he is a Professor with the School of Electrical
+Engineering, Vellore Institute of Technology, Vellore, India. He was a Visiting
+Professor with Kunsan National University, Gunsan, South Korea, from September
+2019 to October 2022. His research interests include smart grids, microgrids,
+wireless networks, and machine learning. He is a Life Member of ISTE.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\authphoto{HyungJinKim.png}}]{Hyung-Jin Kim}
+received the M.S. and Ph.D. degrees in information and telecommunication
+engineering from Kunsan National University, Kunsan, South Korea, in 1999 and
+2004, respectively. He is currently a Professor with the Department of IT
+Applied System Engineering, Jeonbuk National University, Jeonju,
+South Korea.
+His research interests include multimedia systems, sensor networks, image
+processing, cross-layer design, robot vision, and human--robot interaction.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\authphoto{InHoRa.png}}]{In-Ho Ra}
+(Member, IEEE) received the Ph.D. degree in computer engineering from Chung-Ang
+University, Seoul, South Korea, in 1995. From February 2007 to August 2008, he
+was a Visiting Scholar with the University of South Florida, Tampa, FL, USA. He
+has been with the Department of Artificial Intelligence Convergence, Kunsan
+National University, where he is currently a Professor. His
+research interests include wireless ad hoc and sensor networks, blockchain, the
+IoT, PS-LTE, and microgrids.
+\end{IEEEbiography}
+
+\vfill
+
+\end{document}

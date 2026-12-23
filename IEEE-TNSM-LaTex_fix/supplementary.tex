@@ -1,0 +1,67 @@
+% =====================================================================
+% Supplementary material for
+% "Risk-Aware Network Traffic Forecasting under Rare Shock Events"
+% Compiled in the same directory as manuscript.tex: it reuses
+% figures/ and tables/.
+% =====================================================================
+\documentclass[journal,letterpaper]{IEEEtran}
+
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{xcolor}
+% Pulls the main manuscript's labels, so references to its sections,
+% equations and tables resolve to the numbers it actually prints.
+\usepackage{xr}
+\externaldocument{manuscript}
+\graphicspath{{figures/}}
+
+% Shared with the main manuscript's preamble; the related-work table uses them.
+\newcommand{\yes}{\checkmark}
+\newcommand{\part}{$\triangle$}
+\newcommand{\no}{---}
+
+% Floats are numbered S-I, S-II, ... and S-1, S-2, ... so that references
+% from the main text are unambiguous.
+\renewcommand{\thetable}{S-\Roman{table}}
+\renewcommand{\thefigure}{S-\arabic{figure}}
+\renewcommand{\theequation}{S-\arabic{equation}}
+\renewcommand{\thesection}{S-\Roman{section}}
+
+% Mirrors the main manuscript's helper, so a missing figure degrades to a
+% labelled box rather than a build failure.
+\newcommand{\figorbox}[2]{%
+  \IfFileExists{figures/#1.pdf}{\includegraphics[width=#2]{#1}}{%
+    \IfFileExists{figures/#1.png}{\includegraphics[width=#2]{#1}}{%
+      \fbox{\parbox[c][0.28\columnwidth][c]{#2}{\centering\texttt{#1}}}}}}
+
+\begin{document}
+
+\title{Supplementary Material for\\
+``Risk-Aware Network Traffic Forecasting under Rare Shock Events:
+Conditional Benefits of $\Delta$-Series Representation and
+Uncertainty-Aware Learning''}
+
+\author{Seok~Woo~Park, Sung~Sik~Kim, Thiruvenkadam~Srinivasan,~\IEEEmembership{Senior~Member,~IEEE,}
+        Hyung-Jin~Kim, and In-Ho~Ra,~\IEEEmembership{Member,~IEEE}}
+
+\maketitle
+
+\noindent
+This document holds the supporting detail for results that are summarized in
+the main manuscript: the per-network breakdowns, the control conditions, the
+construction checks, and the settings tables. Section numbers below follow the
+main text. Every number here is reproduced by the verification script released
+with the code.
+
+\tableofcontents
+
+\input{supp_body}
+
+\end{document}
