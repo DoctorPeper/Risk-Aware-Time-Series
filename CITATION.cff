@@ -6,29 +6,35 @@ license: MIT
 authors:
   - family-names: Park
     given-names: Seok Woo
-    affiliation: "Department of Artificial Intelligence Convergence, Kunsan National University"
-    email: p_sw@kunsan.ac.kr
+    affiliation: "Corporate Research and Development Laboratory, JLT Company, Ltd., Incheon 22013, Republic of Korea"
+    email: swpark@jltx.ai
+  - family-names: Kim
+    given-names: Sung Sik
+    affiliation: "Corporate Research and Development Laboratory, JLT Company, Ltd., Incheon 22013, Republic of Korea"
+    email: sskim@jltx.ai
   - family-names: Srinivasan
     given-names: Thiruvenkadam
-    affiliation: "School of Electrical Engineering, Vellore Institute of Technology"
+    affiliation: "School of Electrical Engineering, Vellore Institute of Technology, Vellore 632014, India"
     email: thiruvenkadam.s@vit.ac.in
   - family-names: Kim
     given-names: Hyung-Jin
-    affiliation: "Department of IT Applied System Engineering, Jeonbuk National University"
+    affiliation: "Department of IT Applied System Engineering, Jeonbuk National University, Jeonju 54896, Republic of Korea"
     email: kim@jbnu.ac.kr
   - family-names: Ra
     given-names: In-Ho
-    affiliation: "Department of Artificial Intelligence Convergence, Kunsan National University"
+    affiliation: "Department of Artificial Intelligence Convergence, Kunsan National University, Gunsan 54150, Republic of Korea"
     email: ihra@kunsan.ac.kr
 preferred-citation:
   type: article
   title: "Risk-Aware Network Traffic Forecasting under Rare Shock Events: Conditional Benefits of Delta-Series Representation and Uncertainty-Aware Learning"
-  journal: Technologies
-  year: 2025
-  notes: "Submitted"
+  journal: "IEEE Transactions on Network and Service Management"
+  year: 2026
+  notes: "Manuscript TNSM-2026-12112, under review"
   authors:
     - family-names: Park
       given-names: Seok Woo
+    - family-names: Kim
+      given-names: Sung Sik
     - family-names: Srinivasan
       given-names: Thiruvenkadam
     - family-names: Kim

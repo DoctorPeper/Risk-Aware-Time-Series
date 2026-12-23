@@ -3,16 +3,17 @@
 ### Conditional Benefits of Δ-Series Representation and Uncertainty-Aware Learning
 
 Reference implementation and complete experimental artifacts for the manuscript
-submitted to *Technologies* (MDPI).
+under review at *IEEE Transactions on Network and Service Management*
+(TNSM-2026-12112).
 
-**Seok Woo Park**¹, **Thiruvenkadam Srinivasan**², **Hyung-Jin Kim**³\*, **In-Ho Ra**⁴\*
+**Seok Woo Park**¹, **Sung Sik Kim**¹, **Thiruvenkadam Srinivasan**², **Hyung-Jin Kim**³\*, **In-Ho Ra**⁴\*
 
-¹ Department of Artificial Intelligence Convergence, Kunsan National University — `p_sw@kunsan.ac.kr`
-² School of Electrical Engineering, Vellore Institute of Technology — `thiruvenkadam.s@vit.ac.in`
-³ Department of IT Applied System Engineering, Jeonbuk National University — `kim@jbnu.ac.kr`
-⁴ Department of Artificial Intelligence Convergence, Kunsan National University — `ihra@kunsan.ac.kr`
+¹ Corporate Research and Development Laboratory, JLT Company, Ltd., Incheon 22013, Republic of Korea — `swpark@jltx.ai`, `sskim@jltx.ai`
+² School of Electrical Engineering, Vellore Institute of Technology, Vellore 632014, India — `thiruvenkadam.s@vit.ac.in`
+³ Department of IT Applied System Engineering, Jeonbuk National University, Jeonju 54896, Republic of Korea — `kim@jbnu.ac.kr`
+⁴ Department of Artificial Intelligence Convergence, Kunsan National University, Gunsan 54150, Republic of Korea — `ihra@kunsan.ac.kr`
 
-\* Correspondence: `kim@jbnu.ac.kr`, `ihra@kunsan.ac.kr`
+\* Corresponding authors: `kim@jbnu.ac.kr`, `ihra@kunsan.ac.kr`
 
 ---
 
@@ -204,15 +205,15 @@ Details in [`DATA.md`](DATA.md).
 ## Citation
 
 ```bibtex
-@article{park2025riskaware,
+@article{park2026riskaware,
   title   = {Risk-Aware Network Traffic Forecasting under Rare Shock Events:
              Conditional Benefits of {$\Delta$}-Series Representation and
              Uncertainty-Aware Learning},
-  author  = {Park, Seok Woo and Srinivasan, Thiruvenkadam and
+  author  = {Park, Seok Woo and Kim, Sung Sik and Srinivasan, Thiruvenkadam and
              Kim, Hyung-Jin and Ra, In-Ho},
-  journal = {Technologies},
-  year    = {2025},
-  note    = {Submitted}
+  journal = {IEEE Transactions on Network and Service Management},
+  year    = {2026},
+  note    = {Manuscript TNSM-2026-12112, under review}
 }
 ```
 
