@@ -100,9 +100,11 @@ headroom is measured prospectively on held-out data; what does transfer is a
 conservative screening rule that selects, before any test observation is seen,
 series on which the reformulation pays. The shock weighting is shown to be an
 annealed schedule rather than a learned quantity, and is accordingly reported
-as a validation-selected hyperparameter that exchanges global accuracy for
-shock-region accuracy; a crossed factorial finds no component interaction and
-no component benefit on the primary series. Heteroscedastic uncertainty ranks
+as a validation-selected hyperparameter. Selected that way it exchanges global
+accuracy for rare-event accuracy, more than doubling the measured shock-region
+benefit of the weighted loss over the plain $\Delta$-series model while raising
+its global error; the remaining three components are not rescued by a
+well-chosen weight, and a crossed factorial finds no component interaction. Heteroscedastic uncertainty ranks
 errors usefully but is worse than a constant variance under strictly proper
 scores during shocks, which outcome-conditioned selection does not explain. For
 asymmetric costs, the cost-optimal predictive quantile beats
@@ -1647,6 +1649,90 @@ control. A validation-selected $\alpha$ is therefore a genuine
 accuracy-exchange knob, not a universal gain, and the released configuration's
 implicit value of $0.20$ to $0.63$ sits where its effect is smallest.
 
+\subsubsection{Selecting the weight on validation, and repeating the
+comparisons}
+\label{sec:res-alphaval}
+The remedy the sweep points to is to choose $\alpha$ on the held-out slice and
+re-run every comparison that depends on it. We do so over
+$\alpha \in \{0, 0.25, 0.5, \ln 2, 1, 2, 4\}$ with the epoch budget fixed,
+selecting once per network and seed on the monitoring slice --- the same slice
+early stopping already uses, so selection costs no additional training --- and
+reading the test metrics only afterwards. $S_2$ is carried through the grid as
+a control and is invariant in all $20$ cells, confirming that the sweep varies
+the weight and nothing else.
+
+Two findings about the selection itself come before any result it produces.
+First, the criterion decides the answer: selecting on validation global error
+chooses small weights and selecting on validation shock-region error chooses
+large ones, with per-network means of $0.05$ against $1.48$ on Abilene, $0.65$
+against $2.80$ on CESNET, and $0.98$ against $4.00$ on KOSPO. There is no
+single $\alpha$; there is an $\alpha$ for an objective. Second, the selection is
+unstable at five seeds. G\'EANT's global selection spans the entire grid across
+seeds ($0$, $0.5$, $1$, $1$, $4$), and KOSPO's shock selection sits at the grid
+maximum on all five. We therefore report selected weights as ranges and treat
+the protocol, not the number, as the contribution.
+
+Selection does transfer to the test period on the criterion it was made for.
+Against the released learned-$\alpha$ configuration, selecting on validation
+shock error improves test shock-region MASE-1 on all four networks for $S_3$
+($-1.86\%$ on average) and $S_4$ ($-1.62\%$, $p = 0.018$ across networks), and
+on three of four for $S_5$, where three of the four are individually
+significant ($-6.8\%$ on Abilene, $-3.1\%$ on CESNET, $-0.8\%$ on KOSPO).
+Selecting on validation global error, by contrast, buys almost nothing:
+$-1.21\%$ for $S_3$ with one network significant, and under a percentage point
+either way for $S_4$ to $S_6$.
+
+The comparison that matters is against $S_2$, not against the released weight,
+because that is the contrast the ladder claims. Table~\ref{tab:alphaval} gives
+it. Honest selection substantially strengthens the case for the shock-aware
+loss and leaves the other three components where they were. At the
+shock-selected weight, $S_3$ beats $S_2$ on shock-region accuracy on all four
+networks by $3.09\%$ on average, against $1.24\%$ at the released weight --- the
+measured benefit more than doubles. Its cost becomes explicit at the same time:
+$S_3$'s global error rises from $+0.48\%$ to $+4.78\%$ above $S_2$, worse on
+four of four networks. The released annealed weight was sitting near the point
+where the component does little in either direction, which is why the paper
+reported a small benefit and a small cost; selected honestly, the weighting is a
+real exchange of global accuracy for rare-event accuracy.
+
+No such rescue is available for the rest. Under either criterion $S_5$ remains
+worse than $S_2$ on shock-region accuracy on three of four networks, and $S_6$
+is worse on all four by $12.0\%$ on average, every network significant. A
+weight chosen well does not make an auxiliary head, a heteroscedastic
+objective, or a risk-conditioned inference rule earn its place.
+
+\begin{table}[!t]
+\caption{Stage Against $S_2$ at the Validation-Selected Weight, Shock-Region
+MASE-1 (\%)\label{tab:alphaval}}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Selected on shock}
+ & \multicolumn{2}{c}{Selected on global}
+ & \multicolumn{2}{c}{Released} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Stage & Mean & Better & Mean & Better & Mean & Better \\
+\midrule
+$S_3$ & $\mathbf{-3.09}$ & $4/4$ & $-0.19$ & $3/4$ & $-1.24$ & $4/4$ \\
+$S_4$ & $-0.91$ & $2/4$ & $+1.97$ & $1/4$ & $+0.73$ & $2/4$ \\
+$S_5$ & $+2.37$ & $1/4$ & $+4.85$ & $1/4$ & $+5.12$ & $1/4$ \\
+$S_6$ & $+11.95$ & $0/4$ & $+12.44$ & $0/4$ & $+12.46$ & $0/4$ \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize
+Negative means the stage is better than $S_2$. ``Mean'' averages the
+per-network paired change, each network weighted once; ``Better'' counts
+networks on which the stage beats $S_2$. Paired over five seeds within each
+network, at the weight selected for that network and seed. The companion
+global-accuracy figures are $+4.78$, $+5.68$, $+4.86$ and $+1.08\%$ under
+shock selection, against $+0.48$, $+2.19$, $+3.64$ and $+0.22\%$ at the
+released weight.
+\end{minipage}
+\end{table}
+
 \subsubsection{Standalone and crossed component controls}
 The cumulative design observes each component only in the company of those
 before it. Crossing the three shock-aware components in the
@@ -2138,7 +2224,12 @@ The risk-aware components exhibit distinct trade-offs, and are weaker than the
 cumulative presentation suggests. The shock weighting is an annealed schedule
 rather than a learned quantity, and when it is treated as a hyperparameter the
 sweep shows it exchanging global accuracy for shock-region accuracy without
-ever improving the former. The auxiliary shock-probability head does not
+ever improving the former. Selected on validation rather than annealed, it is
+the one component that earns its place: it beats the plain $\Delta$-series
+model on rare-event accuracy on all four networks, by twice the margin the
+released configuration reports, and the global cost that purchases it becomes
+visible at the same time. The selection is criterion-dependent and unstable
+across seeds, so the protocol rather than the value is what we offer. The auxiliary shock-probability head does not
 improve point forecasting, and its apparent effect is carried by a single
 network. Heteroscedastic regression provides useful relative uncertainty
 information, but during shocks it is worse than a constant variance under two
